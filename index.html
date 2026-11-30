@@ -470,8 +470,15 @@
     }
     #vo3d-overlay.is-fullscreen {
       position: fixed; inset: 0; width: 100vw; height: 100vh;
-      min-height: 100vh; max-height: none; border-radius: 0; border: none; z-index: 900;
+      min-height: 100vh; max-height: none; border-radius: 0; border: none; z-index: 9999;
     }
+    body.vo3d-fullscreen-active #vo3d-section { z-index: 9999 !important; }
+    body.vo3d-fullscreen-active header,
+    body.vo3d-fullscreen-active .ad-rail-left,
+    body.vo3d-fullscreen-active .ad-rail-right,
+    body.vo3d-fullscreen-active .wa-float,
+    body.vo3d-fullscreen-active #dpdp-cookie-bar { display: none !important; }
+    #vo3d-overlay.is-fullscreen .vo3d-hide-in-fs { display: none !important; }
     #vo3d-canvas-wrap { position: absolute; inset: 0; width: 100%; height: 100%; cursor: grab; }
     #vo3d-canvas-wrap:active { cursor: grabbing; }
 
@@ -703,7 +710,7 @@
           <button type="button" class="vo3d-top-btn" onclick="vo3dAction('zoom',-3)" title="Zoom In">➕</button>
           <button type="button" class="vo3d-top-btn" onclick="vo3dAction('zoom',3)" title="Zoom Out">➖</button>
           <button type="button" id="vo3d-fs-btn" class="vo3d-top-btn fs-btn" onclick="toggleVirtualOfficeFullscreen()">⛶ Full Screen</button>
-          <button type="button" class="vo3d-top-btn" onclick="document.getElementById('sec-tools-hub').scrollIntoView({behavior:'smooth'})">⬇️ Free Tools</button>
+          <button type="button" class="vo3d-top-btn vo3d-hide-in-fs" onclick="document.getElementById('sec-tools-hub').scrollIntoView({behavior:'smooth'})">⬇️ Free Tools</button>
         </div>
       </div>
 
@@ -1449,12 +1456,12 @@
 <div id="login-modal" class="modal-bg">
   <div class="modal-box">
     <div class="modal-hdr">
-      <h3>🔓 Free 1-Time Account (Unlock 3 Crops / Day)</h3>
+      <h3 id="login-modal-title">🔓 Free 1-Time Account (Unlock 3 Crops / Day)</h3>
       <button class="modal-close" onclick="closeModal('login-modal')">×</button>
     </div>
     <div class="modal-body">
       <p style="font-size:0.86rem;color:#475569;margin-bottom:14px;">
-        Aaj ka <strong>1 Free Guest Crop</strong> use ho gaya! Sirf <strong>1 baar</strong> apni Free ID banayein (roz login nahi karna padega) aur rozana <strong>3 baar free crop</strong> karein!
+        <span id="login-modal-sub">Aaj ka <strong>1 Free Guest Crop</strong> use ho gaya! Sirf <strong>1 baar</strong> apni Free ID banayein (roz login nahi karna padega) aur rozana <strong>3 baar free crop</strong> karein!</span>
       </p>
       <form id="login-form" onsubmit="submitCustomerLogin(event)">
         <div class="f-group">
@@ -1517,12 +1524,12 @@
 <div id="limit-modal" class="modal-bg">
   <div class="modal-box">
     <div class="modal-hdr" style="background:linear-gradient(135deg,#7c2d12,#ea580c);">
-      <h3>🚀 Aaj Ke 3 Free Crops Complete Ho Gaye!</h3>
+      <h3 id="limit-modal-title">🚀 Aaj Ke 3 Free Crops Complete Ho Gaye!</h3>
       <button class="modal-close" onclick="closeModal('limit-modal')">×</button>
     </div>
     <div class="modal-body" style="text-align:center;">
       <p style="font-size:0.94rem;color:#334155;margin-bottom:14px;">
-        Aapne aaj ke <strong>3/3 Free Online Crops</strong> use kar liye hain. Kal subah limit automatic reset ho jayegi!
+        <span id="limit-modal-sub">Aapne aaj ke <strong>3/3 Free Online Crops</strong> use kar liye hain. Kal subah limit automatic reset ho jayegi!</span>
       </p>
       <div style="background:#eff6ff;border:1px solid #bfdbfe;border-radius:12px;padding:14px;margin-bottom:16px;text-align:left;font-size:0.86rem;color:#1e3a8a;">
         <strong>🔥 Unlimited Crops + 1-Click Bots Chahiye?</strong><br/>
@@ -1688,14 +1695,25 @@
       badge.textContent = `${left}/${limit} Today`;
     } else {
       pill.classList.remove("logged");
-      utxt.textContent = "🔓 Free Login (3/Day)";
+      utxt.textContent = `🔓 Free Login (${USER_DAILY_LIMIT}/Day)`;
       badge.textContent = `${left}/${limit} Free`;
     }
 
     const qMsg = u
       ? `✅ ${u.name.split(" ")[0]} • Free Crops Left Today: ${left} / ${limit}`
-      : `🎁 Guest Free Crop Left Today: ${left} / ${limit} (1-Time Login = 3/Day)`;
+      : `🎁 Guest Free Crop Left Today: ${left} / ${limit} (1-Time Login = ${USER_DAILY_LIMIT}/Day)`;
     document.querySelectorAll(".js-quota-text").forEach(el => { el.textContent = qMsg; });
+
+    const lmTitle = document.getElementById("login-modal-title");
+    if (lmTitle) lmTitle.textContent = `🔓 Free 1-Time Account (Unlock ${USER_DAILY_LIMIT} Crops / Day)`;
+    const lmSub = document.getElementById("login-modal-sub");
+    if (lmSub) lmSub.innerHTML = `Aaj ka <strong>${GUEST_DAILY_LIMIT} Free Guest Crop</strong> use ho gaya! Sirf <strong>1 baar</strong> apni Free ID banayein (roz login nahi karna padega) aur rozana <strong>${USER_DAILY_LIMIT} baar free crop</strong> karein!`;
+    const uBtn = document.getElementById("u-signup-btn");
+    if (uBtn) uBtn.textContent = `✅ Create Free ID & Unlock ${USER_DAILY_LIMIT} Crops/Day`;
+    const limT = document.getElementById("limit-modal-title");
+    if (limT) limT.textContent = `🚀 Aaj Ke ${USER_DAILY_LIMIT} Free Crops Complete Ho Gaye!`;
+    const limS = document.getElementById("limit-modal-sub");
+    if (limS) limS.innerHTML = `Aapne aaj ke <strong>${USER_DAILY_LIMIT}/${USER_DAILY_LIMIT} Free Online Crops</strong> use kar liye hain. Kal subah limit automatic reset ho jayegi!`;
   }
 
   function checkQuotaBeforeCrop(continueFn) {
@@ -3686,7 +3704,7 @@
         }
         if (msg) msg.textContent = "Building Modern Office, Receptionist & Smart Warehouse…";
         if (!window.SandipVirtualOffice3D) {
-          await loadExternalScriptOnce("./virtual-office-3d.js?v=20", false);
+          await loadExternalScriptOnce("./virtual-office-3d.js?v=21", false);
         }
         _vo3dScriptLoaded = true;
       } catch (err) {
@@ -3711,6 +3729,7 @@
     if (!ov) return;
     const goFull = (typeof forceOpen === "boolean") ? forceOpen : !ov.classList.contains("is-fullscreen");
     ov.classList.toggle("is-fullscreen", goFull);
+    document.body.classList.toggle("vo3d-fullscreen-active", goFull);
     document.body.style.overflow = goFull ? "hidden" : "";
     if (btn) btn.textContent = goFull ? "↙ Exit Full Screen" : "⛶ Full Screen";
     if (window.SandipVirtualOffice3D) {

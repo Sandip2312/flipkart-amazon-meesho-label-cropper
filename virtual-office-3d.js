@@ -2049,7 +2049,10 @@
     stopVoice();
     const ov = document.getElementById("vo3d-overlay");
     if (ov) ov.classList.remove("is-fullscreen");
+    document.body.classList.remove("vo3d-fullscreen-active");
     document.body.style.overflow = "";
+    const fsBtn = document.getElementById("vo3d-fs-btn");
+    if (fsBtn) fsBtn.textContent = "⛶ Full Screen";
     setTimeout(onResize3D, 60);
   }
 
