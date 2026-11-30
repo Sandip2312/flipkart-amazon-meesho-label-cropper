@@ -673,7 +673,7 @@
   <a class="es-mob-link" href="#faq" onclick="toggleEsMobileMenu(false);openView('home');"><span>❓ FAQ</span><span>→</span></a>
 </div>
 
-<!-- LEFT FLOATING FEATURED PRODUCT CARD (Auto-Rotates Products OR Fixed Product via Admin Panel!) -->
+<!-- LEFT FLOATING FEATURED PRODUCT CARD (Auto-Rotates Products OR Fixed Product) -->
 <aside id="ad-rail-left" class="ad-rail-left">
   <img id="ad-left-img" src="https://placehold.co/220x130/fff7ed/ea580c?text=Featured+Product" alt="Featured Product" />
   <span id="ad-left-badge" class="ad-left-badge">FEATURED PRODUCT</span>
@@ -1230,7 +1230,7 @@
     </div>
   </section>
 
-  <!-- SECTION 9: EXISTING 3D COVERFLOW "OUR PRODUCTS" ADS CAROUSEL (ADMIN SYNCED!) -->
+  <!-- SECTION 9: 3D COVERFLOW "OUR PRODUCTS" SHOWCASE CAROUSEL -->
   <section id="products-carousel-sec" class="prod-showcase-sec es-sec-white" style="max-width:none;padding:64px 5%;">
     <div class="es-container">
       <h2 class="sec-title">Our <span class="es-italic-accent" style="color:var(--indigo);font-size:1.15em;">Products.</span></h2>
@@ -1672,6 +1672,9 @@
   <p style="margin-top:5px;">WhatsApp Support &amp; Custom Software: <strong id="dyn-footer-phone">+91 9724747690</strong> &nbsp;|&nbsp; Email: <span id="dyn-footer-email">sandiprajput2312@gmail.com</span></p>
   <p style="margin-top:10px;padding-top:10px;border-top:1px solid #1e293b;font-size:0.8rem;color:#cbd5e1;">
     ⚡ <strong>Powered by Ecom Sandip</strong> — Developed &amp; Managed by <strong>Sandip Rajput</strong> (Ahmedabad, Gujarat, India) &nbsp;|&nbsp; Contact: <a href="https://wa.me/919724747690?text=Hello%20Sandip!%20Website%20ke%20baare%20me%20contact%20karna%20hai." target="_blank" rel="noopener noreferrer" style="color:#38bdf8;font-weight:700;">+91 9724747690</a>
+  </p>
+  <p style="margin-top:6px;font-size:0.72rem;color:#64748b;">
+    Independent Seller Utility: Flipkart, Amazon, and Meesho names &amp; logos are trademarks of their respective owners and are used solely to indicate label-format compatibility.
   </p>
 </footer>
 
@@ -3789,7 +3792,6 @@
     els.forEach(el => {
       if (el.closest("#vo3d-section") || el.closest("#vo3d-overlay") || el.closest("[data-no-ve]") || el.dataset.noVe === "1") return;
       if (el.closest("#cf-track") || el.closest("#ad-right-list")) return; // Managed dynamically by Products tab
-      if (el.getAttribute("href") === "#admin") return; // Keep Admin trigger safe
       if (!el.dataset.editId) {
         el.dataset.editId = el.id ? ("id_" + el.id) : ("el_" + idx);
       }
@@ -3859,7 +3861,7 @@
   }
 
   function applySectionsAndQuotas() {
-    // Sync v24 Luxury Hero & Marketplace CTA Labels (Editable via sandip-hq-portal.html!)
+    // Sync Luxury Hero & Marketplace CTA Labels from cloud site config
     if (SITE_CFG.luxuryHero && typeof SITE_CFG.luxuryHero === "object") {
       const lh = SITE_CFG.luxuryHero;
       const setL = (id, v) => { const e = document.getElementById(id); if (e && v) e.textContent = v; };
