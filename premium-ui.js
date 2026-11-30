@@ -11,16 +11,15 @@
   "use strict";
 
   const MP_LOGO = {
-    fk: `<svg class="mp-svg mp-svg-lg" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#2874F0"/><path d="M12 13.5h16l-1.4 17.2a2.5 2.5 0 0 1-2.5 2.3H15.9a2.5 2.5 0 0 1-2.5-2.3L12 13.5z" fill="#FFE500"/><path d="M16 13.5v-2a4 4 0 0 1 8 0v2" fill="none" stroke="#FFE500" stroke-width="2.4" stroke-linecap="round"/><path d="M21.8 18.2h-2.1c-.9 0-1.3.5-1.3 1.3v1.4h3.1l-.4 2.5h-2.7v6.3h-2.7v-6.3h-1.8v-2.5h1.8v-1.6c0-2.2 1.3-3.5 3.6-3.5h2.5v2.4z" fill="#2874F0"/></svg>`,
-    amz: `<svg class="mp-svg mp-svg-lg" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#131921"/><text x="20" y="23.5" text-anchor="middle" font-family="Arial Black,Segoe UI,sans-serif" font-weight="900" font-size="21" fill="#FFFFFF">a</text><path d="M9.5 28.5c6.2 4.2 14.8 4.2 21 0" fill="none" stroke="#FF9900" stroke-width="2.8" stroke-linecap="round"/><path d="M27.2 27.6l3.8.6-1.6 3.5" fill="none" stroke="#FF9900" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
-    msh: `<svg class="mp-svg mp-svg-lg" viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="mshG" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#57084E"/><stop offset="100%" stop-color="#9B1B70"/></linearGradient></defs><rect width="40" height="40" rx="10" fill="url(#mshG)"/><path d="M8.5 26.5v-8.8c0-2.6 1.8-4.5 4.4-4.5 1.8 0 3.2.8 4 2.1.8-1.3 2.3-2.1 4.1-2.1 2.7 0 4.6 1.9 4.6 4.6v8.7h-3.6v-8.1c0-1.3-.8-2.1-2-2.1s-2 .8-2 2.1v8.1h-3.5v-8.1c0-1.3-.8-2.1-2-2.1s-2 .8-2 2.1v8.1H8.5z" fill="#FF4B9E"/><path d="M26 17.7c0-2.6 1.9-4.5 4.6-4.5.8 0 1.5.2 2 .5v3.2c-.4-.3-1-.5-1.6-.5-1.2 0-1.8.8-1.8 2v8.1H26v-8.8z" fill="#FFB800" opacity="0.95"/></svg>`,
+    fk: `<div class="mp-rail-logo-pill"><img src="./logo-flipkart-wide.png" alt="Flipkart" loading="lazy" /></div>`,
+    amz: `<div class="mp-rail-logo-pill"><img src="./logo-amazon-wide.png" alt="Amazon" loading="lazy" /></div>`,
+    msh: `<div class="mp-rail-logo-pill"><img src="./logo-meesho-wide.png" alt="Meesho" loading="lazy" /></div>`,
     exe: `<svg class="mp-svg mp-svg-lg" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#0F172A"/><rect x="9" y="13" width="22" height="14" rx="3" fill="#38BDF8"/><rect x="13" y="8" width="14" height="6" rx="1.5" fill="#E0F2FE"/><rect x="13" y="21" width="14" height="10" rx="1.5" fill="#FFFFFF"/><line x1="16" y1="24.5" x2="24" y2="24.5" stroke="#0F172A" stroke-width="1.8"/><line x1="16" y1="27.5" x2="22" y2="27.5" stroke="#2563EB" stroke-width="1.8"/></svg>`,
     cust: `<svg class="mp-svg mp-svg-lg" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#D97706"/><path d="M20 9l11 6v10l-11 6-11-6V15l11-6z" fill="#FEF3C7"/><path d="M20 9v22M9 15l11 6 11-6" fill="none" stroke="#92400E" stroke-width="2"/></svg>`,
-    fkSm: `<svg class="mp-svg mp-svg-xs" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#2874F0"/><path d="M12 13.5h16l-1.4 17.2a2.5 2.5 0 0 1-2.5 2.3H15.9a2.5 2.5 0 0 1-2.5-2.3L12 13.5z" fill="#FFE500"/><path d="M16 13.5v-2a4 4 0 0 1 8 0v2" fill="none" stroke="#FFE500" stroke-width="2.4" stroke-linecap="round"/><path d="M21.8 18.2h-2.1c-.9 0-1.3.5-1.3 1.3v1.4h3.1l-.4 2.5h-2.7v6.3h-2.7v-6.3h-1.8v-2.5h1.8v-1.6c0-2.2 1.3-3.5 3.6-3.5h2.5v2.4z" fill="#2874F0"/></svg>`,
-    amzSm: `<svg class="mp-svg mp-svg-xs" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#131921"/><text x="20" y="23.5" text-anchor="middle" font-family="Arial Black,Segoe UI,sans-serif" font-weight="900" font-size="21" fill="#FFFFFF">a</text><path d="M9.5 28.5c6.2 4.2 14.8 4.2 21 0" fill="none" stroke="#FF9900" stroke-width="2.8" stroke-linecap="round"/><path d="M27.2 27.6l3.8.6-1.6 3.5" fill="none" stroke="#FF9900" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
-    mshSm: `<svg class="mp-svg mp-svg-xs" viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="mshG" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#57084E"/><stop offset="100%" stop-color="#9B1B70"/></linearGradient></defs><rect width="40" height="40" rx="10" fill="url(#mshG)"/><path d="M8.5 26.5v-8.8c0-2.6 1.8-4.5 4.4-4.5 1.8 0 3.2.8 4 2.1.8-1.3 2.3-2.1 4.1-2.1 2.7 0 4.6 1.9 4.6 4.6v8.7h-3.6v-8.1c0-1.3-.8-2.1-2-2.1s-2 .8-2 2.1v8.1h-3.5v-8.1c0-1.3-.8-2.1-2-2.1s-2 .8-2 2.1v8.1H8.5z" fill="#FF4B9E"/><path d="M26 17.7c0-2.6 1.9-4.5 4.6-4.5.8 0 1.5.2 2 .5v3.2c-.4-.3-1-.5-1.6-.5-1.2 0-1.8.8-1.8 2v8.1H26v-8.8z" fill="#FFB800" opacity="0.95"/></svg>`
+    fkSm: `<img class="mp-img mp-img-xs" src="./logo-flipkart-icon.png" alt="Flipkart" />`,
+    amzSm: `<img class="mp-img mp-img-xs" src="./logo-amazon-icon.png" alt="Amazon" />`,
+    mshSm: `<img class="mp-img mp-img-xs" src="./logo-meesho-icon.png" alt="Meesho" />`
   };
-
 
   const reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const isTouch = ("ontouchstart" in window) || (navigator.maxTouchPoints > 0);
@@ -300,7 +299,7 @@
         <div class="es-rail-card ${cls}" style="transform:translateX(${tx}px) scale(${sc}) perspective(900px) rotateY(${ry}deg);${vis}" onclick="esRailSelect(${idx})">
           <div class="es-rail-hook"></div>
           <div style="height:122px;border-radius:14px;background:${t.bg};display:flex;flex-direction:column;align-items:center;justify-content:center;margin-bottom:13px;padding:10px;">
-            <div style="margin-bottom:8px;display:flex;align-items:center;justify-content:center;">${t.ico}</div>
+            <div style="display:flex;align-items:center;justify-content:center;">${t.ico}</div>
             <span style="font-size:0.68rem;font-weight:900;letter-spacing:0.08em;color:${t.col};">${t.tag}</span>
           </div>
           <h3 style="font-size:1.12rem;margin-bottom:5px;color:#0f172a;">${t.title}</h3>
