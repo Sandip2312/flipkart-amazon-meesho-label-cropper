@@ -314,7 +314,7 @@
       box-shadow: 0 14px 32px rgba(79,70,229,0.28); z-index: 70;
       border: 2px solid rgba(255,255,255,0.22);
     }
-    .ad-rail-left img { width: 100%; height: 92px; object-fit: cover; border-radius: 10px; background: #fff; margin-bottom: 8px; }
+    .ad-rail-left img { width: 100%; height: 126px; object-fit: contain; padding: 5px; border-radius: 10px; background: #fff; margin-bottom: 8px; display: block; }
     .ad-left-badge { display: inline-block; background: #facc15; color: #1e1b4b; font-size: 0.68rem; font-weight: 900; padding: 2px 9px; border-radius: 999px; margin-bottom: 6px; letter-spacing: 0.3px; }
     .ad-rail-left h4 { font-size: 0.94rem; font-weight: 800; line-height: 1.25; margin-bottom: 5px; }
     .ad-rail-left p { font-size: 0.74rem; color: #e0e7ff; line-height: 1.35; margin-bottom: 9px; }
@@ -335,7 +335,7 @@
     .ad-right-list { flex: 1; padding: 8px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; }
     .ad-mini-prod { border: 1px solid #e2e8f0; border-radius: 11px; padding: 7px; text-align: center; background: #fafafa; transition: transform .2s, border-color .2s; animation: adFadeIn .35s ease; cursor: pointer; }
     .ad-mini-prod:hover { transform: translateY(-2px); border-color: var(--indigo); background: #fff; }
-    .ad-mini-prod img { width: 100%; height: 74px; object-fit: contain; border-radius: 7px; background: #fff; margin-bottom: 5px; }
+    .ad-mini-prod img { width: 100%; height: 82px; object-fit: contain; padding: 4px; border-radius: 7px; background: #fff; margin-bottom: 5px; }
     .ad-mini-prod .mp-name { font-size: 0.74rem; font-weight: 800; color: #0f172a; line-height: 1.25; margin-bottom: 2px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
     .ad-mini-prod .mp-price { font-size: 0.72rem; font-weight: 800; color: #16a34a; margin-bottom: 4px; }
     .ad-mini-prod .mp-btn { display: block; background: #16a34a; color: #fff; font-size: 0.7rem; font-weight: 800; padding: 4px 6px; border-radius: 6px; }
@@ -590,6 +590,169 @@
       .cf-card { width: 220px; min-height: 315px; }
     }
 
+
+    /* ===================================================================== */
+    /*  INTERACTIVE 3D VIRTUAL OFFICE BUTTON & FULL-SCREEN OVERLAY HUD       */
+    /* ===================================================================== */
+    .vo3d-hero-cta {
+      display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+      margin-top: 6px; padding: 13px 26px; border-radius: 999px; border: 2px solid #fde047;
+      background: linear-gradient(135deg, #0d9488 0%, #2563eb 55%, #4f46e5 100%);
+      color: #ffffff; font-weight: 900; font-size: 0.98rem; letter-spacing: 0.4px;
+      cursor: pointer; box-shadow: 0 10px 28px rgba(14,165,233,0.42);
+      transition: transform .18s ease, box-shadow .18s ease;
+    }
+    .vo3d-hero-cta:hover { transform: translateY(-2px) scale(1.02); box-shadow: 0 14px 34px rgba(56,189,248,0.55); }
+
+    #vo3d-overlay {
+      position: fixed; inset: 0; z-index: 900; background: #dce7f3;
+      display: none; overflow: hidden; user-select: none;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    }
+    #vo3d-overlay.open { display: block; }
+    #vo3d-canvas-wrap { position: absolute; inset: 0; width: 100%; height: 100%; cursor: grab; }
+    #vo3d-canvas-wrap:active { cursor: grabbing; }
+
+    /* Loading Overlay */
+    #vo3d-loader {
+      position: absolute; inset: 0; z-index: 960;
+      background: radial-gradient(circle at top right, #1e3a8a, #0b1120 70%);
+      color: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center;
+      text-align: center; padding: 24px;
+    }
+    .vo3d-spinner {
+      width: 54px; height: 54px; border-radius: 50%;
+      border: 4px solid rgba(56,189,248,0.22); border-top-color: #38bdf8;
+      animation: vo3dSpin 0.8s linear infinite; margin-bottom: 16px;
+    }
+    @keyframes vo3dSpin { to { transform: rotate(360deg); } }
+
+    /* Top Bar HUD */
+    .vo3d-hud-top {
+      position: absolute; top: 12px; left: 14px; right: 14px; z-index: 920;
+      display: flex; justify-content: space-between; align-items: center; gap: 10px;
+      pointer-events: none; flex-wrap: wrap;
+    }
+    .vo3d-hud-top > * { pointer-events: auto; }
+    .vo3d-pill-brand {
+      background: rgba(15,23,42,0.88); color: #fff; backdrop-filter: blur(8px);
+      padding: 8px 14px; border-radius: 999px; font-weight: 800; font-size: 0.82rem;
+      border: 1px solid rgba(255,255,255,0.18); display: flex; align-items: center; gap: 8px;
+      box-shadow: 0 6px 20px rgba(15,23,42,0.22);
+    }
+    .vo3d-hud-btns { display: flex; gap: 7px; flex-wrap: wrap; }
+    .vo3d-top-btn {
+      background: rgba(255,255,255,0.94); color: #0f172a; border: 1px solid #cbd5e1;
+      padding: 7px 13px; border-radius: 999px; font-weight: 800; font-size: 0.78rem;
+      cursor: pointer; box-shadow: 0 4px 14px rgba(15,23,42,0.14);
+    }
+    .vo3d-top-btn:hover { background: #fff; transform: translateY(-1px); }
+    .vo3d-top-btn.exit-btn { background: #dc2626; color: #fff; border-color: #ef4444; }
+
+    /* Floating Glassmorphic Status Card (Reference Video Top-Center Style!) */
+    #vo3d-top-card {
+      position: absolute; top: 60px; left: 50%; transform: translateX(-50%);
+      z-index: 915; width: min(440px, 90vw);
+      background: rgba(255,255,255,0.94); backdrop-filter: blur(10px);
+      border: 1px solid rgba(15,23,42,0.08); border-radius: 18px;
+      padding: 13px 20px; text-align: center;
+      box-shadow: 0 14px 36px rgba(15,23,42,0.16); display: none;
+    }
+    #vo3d-card-eye { font-size: 0.68rem; font-weight: 800; letter-spacing: 1.4px; color: #0f766e; text-transform: uppercase; }
+    #vo3d-card-title { font-size: 1.18rem; font-weight: 900; color: #0f172a; margin: 2px 0; }
+    #vo3d-card-sub { font-size: 0.82rem; color: #475569; font-weight: 600; }
+
+    #vo3d-skip-btn {
+      position: absolute; bottom: 24px; left: 50%; transform: translateX(-50%);
+      z-index: 925; display: none; align-items: center; gap: 6px;
+      background: rgba(255,255,255,0.95); color: #0f172a; border: 1.5px solid #cbd5e1;
+      padding: 9px 18px; border-radius: 999px; font-weight: 800; font-size: 0.84rem;
+      cursor: pointer; box-shadow: 0 8px 22px rgba(15,23,42,0.2);
+    }
+    #vo3d-skip-btn:hover { background: #0f172a; color: #fff; border-color: #0f172a; }
+
+    /* Reception Interactive 8-Department Menu (Reference Video Card!) */
+    #vo3d-reception-menu {
+      position: absolute; right: 20px; top: 50%; transform: translateY(-50%);
+      z-index: 930; width: min(390px, 92vw); max-height: 78vh; overflow-y: auto;
+      background: rgba(255,255,255,0.97); backdrop-filter: blur(12px);
+      border: 1.5px solid #cbd5e1; border-radius: 20px; padding: 18px 18px 16px;
+      box-shadow: 0 22px 54px rgba(15,23,42,0.25); display: none;
+    }
+    .vo3d-rec-eyebrow { font-size: 0.7rem; font-weight: 900; letter-spacing: 1.3px; color: #0f766e; text-transform: uppercase; }
+    .vo3d-rec-title { font-size: 1.15rem; font-weight: 900; color: #0f172a; margin: 3px 0 4px; }
+    .vo3d-rec-sub { font-size: 0.8rem; color: #475569; margin-bottom: 12px; }
+    .vo3d-dept-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .vo3d-dept-btn {
+      background: #f8fafc; border: 1.5px solid #cbd5e1; border-radius: 12px;
+      padding: 10px 10px; text-align: left; cursor: pointer;
+      font-weight: 800; font-size: 0.79rem; color: #0f172a; line-height: 1.3;
+      transition: all .15s ease; display: flex; flex-direction: column; gap: 3px;
+    }
+    .vo3d-dept-btn span.sub-d { font-size: 0.69rem; font-weight: 600; color: #64748b; }
+    .vo3d-dept-btn:hover { background: #eef2ff; border-color: #4f46e5; transform: translateY(-1px); }
+
+    /* Department Info Popup Modal */
+    #vo3d-dept-popup {
+      position: absolute; left: 50%; bottom: 24px; transform: translateX(-50%);
+      z-index: 935; width: min(590px, 94vw); max-height: 74vh; overflow-y: auto;
+      background: rgba(255,255,255,0.98); backdrop-filter: blur(12px);
+      border: 1.5px solid #cbd5e1; border-radius: 20px; padding: 20px 22px;
+      box-shadow: 0 24px 64px rgba(15,23,42,0.32); display: none;
+    }
+    .vo3d-pop-badge { display: inline-block; color: #fff; font-size: 0.72rem; font-weight: 900; padding: 4px 11px; border-radius: 999px; margin-bottom: 8px; }
+    #vo3d-pop-title { font-size: 1.25rem; font-weight: 900; color: #0f172a; margin-bottom: 4px; }
+    #vo3d-pop-sub { font-size: 0.85rem; color: #475569; margin-bottom: 12px; }
+    .vo3d-feat-list { list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 7px 14px; margin-bottom: 16px; }
+    .vo3d-feat-list li { font-size: 0.84rem; font-weight: 700; color: #1e293b; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 9px; padding: 7px 10px; }
+    .vo3d-feat-list li::before { content: "✓ "; color: #16a34a; font-weight: 900; }
+    .vo3d-price-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; margin-bottom: 14px; }
+    .vo3d-pcard { background: #f8fafc; border: 1.5px solid #cbd5e1; border-radius: 12px; padding: 10px; text-align: center; }
+    .vo3d-pbadge { font-size: 0.64rem; font-weight: 900; color: #2563eb; }
+    .vo3d-ptitle { font-size: 0.84rem; font-weight: 800; color: #0f172a; margin-top: 2px; }
+    .vo3d-pamt { font-size: 1.15rem; font-weight: 900; color: #15803d; margin: 3px 0; }
+    .vo3d-pdesc { font-size: 0.7rem; color: #475569; line-height: 1.3; }
+    .vo3d-pop-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+    .vo3d-btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 10px 16px; border-radius: 10px; font-weight: 800; font-size: 0.85rem;
+      border: none; cursor: pointer; text-decoration: none;
+    }
+    .vo3d-btn-primary { background: linear-gradient(135deg, #4f46e5, #2563eb); color: #fff; }
+    .vo3d-btn-wa { background: #25D366; color: #052e16; }
+    .vo3d-btn-ghost { background: #e2e8f0; color: #0f172a; }
+    .vo3d-btn-soft { background: #eef2ff; color: #4338ca; border: 1px solid #c7d2fe; }
+
+    /* Controls Hint & Mobile Virtual Joystick */
+    .vo3d-ctrl-hint {
+      position: absolute; right: 16px; bottom: 14px; z-index: 912;
+      background: rgba(15,23,42,0.78); color: #e2e8f0; font-size: 0.72rem; font-weight: 700;
+      padding: 7px 12px; border-radius: 10px; backdrop-filter: blur(6px);
+    }
+    #vo3d-joystick {
+      position: absolute; left: 20px; bottom: 22px; z-index: 925;
+      width: 96px; height: 96px; border-radius: 50%;
+      background: rgba(15,23,42,0.34); border: 2px solid rgba(255,255,255,0.65);
+      display: flex; align-items: center; justify-content: center; touch-action: none;
+    }
+    #vo3d-joy-knob {
+      width: 40px; height: 40px; border-radius: 50%;
+      background: rgba(255,255,255,0.92); box-shadow: 0 4px 12px rgba(0,0,0,0.28);
+      pointer-events: none;
+    }
+
+    /* WebGL Fallback 2D Interactive Office Map */
+    #vo3d-fallback {
+      position: absolute; inset: 0; z-index: 955; background: #f8fafc; overflow-y: auto;
+      padding: 70px 5% 36px; display: none;
+    }
+
+    @media (max-width: 720px) {
+      #vo3d-reception-menu { right: 50%; top: auto; bottom: 14px; transform: translateX(50%); max-height: 54vh; }
+      .vo3d-ctrl-hint { display: none; }
+      .vo3d-dept-grid { grid-template-columns: 1fr; }
+    }
+
   </style>
 </head>
 <body>
@@ -598,6 +761,7 @@
   <div id="dyn-brand-logo" class="logo" onclick="openView('home')">⚡ ECOM SANDIP</div>
   <nav class="nav-links">
     <button class="nav-btn-link" onclick="openView('home')">Home</button>
+    <button class="nav-btn-link" style="color:#fde047;" onclick="launchVirtualOffice3D()">🏢 3D Virtual Office</button>
     <button class="nav-btn-link" onclick="openView('flipkart')">🟦 Flipkart Crop</button>
     <button class="nav-btn-link" onclick="openView('amazon')">🟧 Amazon Crop</button>
     <button class="nav-btn-link" onclick="openView('meesho')">🟪 Meesho Crop</button>
@@ -643,6 +807,9 @@
     <div id="dyn-hero-badge" class="badge">🇮🇳 100% Free Online Browser Cropper + Windows .EXE Automation Suite</div>
     <h1 id="dyn-hero-title">Ecom Sandip — Free Flipkart Label Crop, Meesho QR Sticker &amp; Amazon Label Crop</h1>
     <p id="dyn-hero-sub">Online bina login ke rozana <strong>1 baar free crop</strong> karein, aur 1-time free ID banakar <strong>3 baar/day</strong> crop karein — 100% offline browser speed ke sath!</p>
+    <div style="margin-top:6px;">
+      <button type="button" id="enter-virtual-office-btn" class="vo3d-hero-cta" onclick="launchVirtualOffice3D()">🏢 ENTER VIRTUAL OFFICE — Interactive 3D Tour →</button>
+    </div>
   </div>
 
 
@@ -1275,6 +1442,9 @@
   </div>
   <p><strong id="dyn-footer-brand">Ecom Sandip</strong> — Free Flipkart Label Crop, Meesho QR Sticker &amp; Amazon Label Crop + Windows Seller Software</p>
   <p style="margin-top:5px;">WhatsApp Support &amp; Custom Software: <strong id="dyn-footer-phone">+91 9724747690</strong> &nbsp;|&nbsp; Email: <span id="dyn-footer-email">sandiprajput2312@gmail.com</span> &nbsp;|&nbsp; <a href="#admin" onclick="openAdminGate(event)" style="color:#64748b;font-weight:700;">⚙️ Admin</a></p>
+  <p style="margin-top:10px;padding-top:10px;border-top:1px solid #1e293b;font-size:0.8rem;color:#cbd5e1;">
+    ⚡ <strong>Powered by Ecom Sandip</strong> — Developed &amp; Managed by <strong>Sandip Rajput</strong> (Ahmedabad, Gujarat, India) &nbsp;|&nbsp; Contact: <a href="https://wa.me/919724747690?text=Hello%20Sandip!%20Website%20ke%20baare%20me%20contact%20karna%20hai." target="_blank" rel="noopener noreferrer" style="color:#38bdf8;font-weight:700;">+91 9724747690</a>
+  </p>
 </footer>
 
 <!-- Floating Big WhatsApp Button -->
@@ -1286,6 +1456,128 @@
 <!-- ====================================================================== -->
 <!--  MODAL 4: ADMIN PIN GATE                                               -->
 <!-- ====================================================================== -->
+
+<!-- ====================================================================== -->
+<!--  FULL-SCREEN INTERACTIVE 3D VIRTUAL OFFICE & SMART WAREHOUSE (LAZY)    -->
+<!-- ====================================================================== -->
+<div id="vo3d-overlay" aria-label="Ecom Sandip 3D Virtual Office">
+  <div id="vo3d-canvas-wrap"></div>
+
+  <!-- Smooth Loading Screen -->
+  <div id="vo3d-loader">
+    <div class="vo3d-spinner"></div>
+    <h2 style="font-size:1.35rem;font-weight:900;margin-bottom:6px;">🏢 Opening SANDIP ECOMM SANDIP 3D Office…</h2>
+    <p id="vo3d-loader-msg" style="color:#94a3b8;font-size:0.9rem;max-width:420px;">Loading 3D Office, Receptionist, Flipkart/Amazon/Meesho Departments &amp; Live Smart Warehouse…</p>
+  </div>
+
+  <!-- Top HUD Bar -->
+  <div class="vo3d-hud-top">
+    <div class="vo3d-pill-brand">
+      <span style="color:#38bdf8;">⚡ SANDIP ECOMM SANDIP</span>
+      <span style="font-size:0.7rem;background:#16a34a;color:#fff;padding:2px 8px;border-radius:999px;">3D OFFICE LIVE</span>
+    </div>
+    <div class="vo3d-hud-btns">
+      <button type="button" class="vo3d-top-btn" onclick="vo3dAction('reception')">🏢 Reception Menu</button>
+      <button type="button" class="vo3d-top-btn" onclick="vo3dAction('visit','warehouse')">📦 Live Warehouse</button>
+      <button type="button" class="vo3d-top-btn" onclick="vo3dAction('exit')">🏁 Final Demo / Exit</button>
+      <button type="button" class="vo3d-top-btn exit-btn" onclick="closeVirtualOfficeOverlay()">✕ Exit Virtual Office</button>
+    </div>
+  </div>
+
+  <!-- Reference-Video Style Top Floating Welcome / Status Card -->
+  <div id="vo3d-top-card">
+    <div id="vo3d-card-eye">WELCOME</div>
+    <div id="vo3d-card-title">Welcome to ECOMM SANDIP</div>
+    <div id="vo3d-card-sub">Namaste! Welcome to our E-Commerce Automation Office.</div>
+  </div>
+
+  <!-- Skip Intro / Skip Walk Button -->
+  <button type="button" id="vo3d-skip-btn">Skip Intro ↗</button>
+
+  <!-- SCENE 2: Receptionist Greeting & 8 Interactive Department Buttons -->
+  <div id="vo3d-reception-menu">
+    <div class="vo3d-rec-eyebrow">👩‍💼 RECEPTIONIST</div>
+    <div class="vo3d-rec-title">Hello! Which Department Would You Like to Visit?</div>
+    <div class="vo3d-rec-sub">Click any department below — our Receptionist will guide you there!</div>
+    <div class="vo3d-dept-grid">
+      <button type="button" class="vo3d-dept-btn" onclick="vo3dAction('visit','flipkart')">
+        <span>1. 🟦 Flipkart Automation</span>
+        <span class="sub-d">Thermal Crop • Seller API • FM Scan</span>
+      </button>
+      <button type="button" class="vo3d-dept-btn" onclick="vo3dAction('visit','amazon')">
+        <span>2. 🟧 Amazon Automation</span>
+        <span class="sub-d">3X Bold SKU • Easy Ship 3K+ Bot</span>
+      </button>
+      <button type="button" class="vo3d-dept-btn" onclick="vo3dAction('visit','meesho')">
+        <span>3. 🟪 Meesho Automation</span>
+        <span class="sub-d">700+ Crop • Brand Logo &amp; Store QR</span>
+      </button>
+      <button type="button" class="vo3d-dept-btn" onclick="vo3dAction('visit','custom')">
+        <span>4. 👑 Custom Software</span>
+        <span class="sub-d">Boss Cabin • Tailor-Made Apps</span>
+      </button>
+      <button type="button" class="vo3d-dept-btn" onclick="vo3dAction('visit','pricing')">
+        <span>5. 💳 Pricing &amp; Plans</span>
+        <span class="sub-d">Wallet ₹0.20 • ₹499/mo • Yearly</span>
+      </button>
+      <button type="button" class="vo3d-dept-btn" onclick="vo3dAction('visit','support')">
+        <span>6. 🎧 Demo &amp; Support</span>
+        <span class="sub-d">Free Setup • WhatsApp 9724747690</span>
+      </button>
+      <button type="button" class="vo3d-dept-btn" onclick="vo3dAction('visit','warehouse')">
+        <span>7. 📦 Visit Warehouse</span>
+        <span class="sub-d">Live LED Packing &amp; Courier Trucks</span>
+      </button>
+      <button type="button" class="vo3d-dept-btn" onclick="vo3dAction('visit','wms')">
+        <span>8. 📊 WMS System</span>
+        <span class="sub-d">Barcode Rack Picking &amp; Inventory</span>
+      </button>
+    </div>
+    <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap;">
+      <button type="button" class="vo3d-btn vo3d-btn-soft" style="flex:1;padding:8px 10px;font-size:0.78rem;" onclick="vo3dAction('exit')">🏁 Office Exit &amp; Free Demo</button>
+      <button type="button" class="vo3d-btn vo3d-btn-ghost" style="padding:8px 10px;font-size:0.78rem;" onclick="document.getElementById('vo3d-reception-menu').style.display='none'">🚶 Free Roam</button>
+    </div>
+  </div>
+
+  <!-- SCENES 3–8: Dynamic Department Information Popup -->
+  <div id="vo3d-dept-popup">
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;">
+      <div>
+        <span id="vo3d-pop-badge" class="vo3d-pop-badge" style="background:#2563eb;">DEPARTMENT</span>
+        <h3 id="vo3d-pop-title">Department</h3>
+      </div>
+      <button type="button" onclick="vo3dAction('close_popup')" style="background:#f1f5f9;border:none;width:30px;height:30px;border-radius:50%;font-size:1.1rem;cursor:pointer;font-weight:800;">×</button>
+    </div>
+    <p id="vo3d-pop-sub"></p>
+    <div id="vo3d-pop-body"></div>
+    <div id="vo3d-pop-actions" class="vo3d-pop-actions"></div>
+  </div>
+
+  <!-- Virtual Touch Joystick (Mobile / Touch Movement) -->
+  <div id="vo3d-joystick" title="Drag to Walk">
+    <div id="vo3d-joy-knob"></div>
+  </div>
+
+  <!-- Desktop Controls Hint -->
+  <div class="vo3d-ctrl-hint">🖱️ Drag: Rotate &nbsp;|&nbsp; Scroll: Zoom &nbsp;|&nbsp; WASD / Arrows: Walk &nbsp;|&nbsp; Click Room to Visit</div>
+
+  <!-- WebGL Unsupported Clean Alternative 2D Interactive Office Map -->
+  <div id="vo3d-fallback">
+    <div style="max-width:860px;margin:0 auto;background:#fff;border:1.5px solid #cbd5e1;border-radius:18px;padding:26px;">
+      <h2 style="color:#0f172a;margin-bottom:6px;">🏢 SANDIP ECOMM SANDIP — Interactive Office Directory</h2>
+      <p style="color:#475569;font-size:0.9rem;margin-bottom:18px;">Aapke browser me WebGL 3D disabled hai, isliye humne fast Interactive Office Map open kiya hai. Kisi bhi department par click karein:</p>
+      <div class="vo3d-dept-grid" style="gap:12px;">
+        <button type="button" class="vo3d-dept-btn" onclick="closeVirtualOfficeOverlay();openView('flipkart');"><span>1. 🟦 Flipkart Automation Department</span><span class="sub-d">Open Flipkart Label Cropper →</span></button>
+        <button type="button" class="vo3d-dept-btn" onclick="closeVirtualOfficeOverlay();openView('amazon');"><span>2. 🟧 Amazon Automation Department</span><span class="sub-d">Open Amazon 3X Big SKU Cropper →</span></button>
+        <button type="button" class="vo3d-dept-btn" onclick="closeVirtualOfficeOverlay();openView('meesho');"><span>3. 🟪 Meesho Automation Department</span><span class="sub-d">Open Meesho Crop + QR + Logo →</span></button>
+        <a class="vo3d-dept-btn" style="text-decoration:none;" href="https://wa.me/919724747690?text=Hello%20Sandip!%20Mujhe%20Custom%20Software%20ke%20baare%20me%20baat%20karni%20hai." target="_blank" rel="noopener noreferrer"><span>4. 👑 Custom Software Cabin</span><span class="sub-d">Contact Boss on WhatsApp →</span></a>
+        <button type="button" class="vo3d-dept-btn" onclick="closeVirtualOfficeOverlay();openView('home');setTimeout(()=>document.getElementById('pricing').scrollIntoView({behavior:'smooth'}),150);"><span>5. 💳 Pricing &amp; Plans</span><span class="sub-d">Wallet ₹0.20 • ₹499/mo • Yearly →</span></button>
+        <a class="vo3d-dept-btn" style="text-decoration:none;" href="https://wa.me/919724747690?text=Hello%20Sandip!%20Mujhe%20Live%20Demo%20aur%20Warehouse%20WMS%20details%20chahiye." target="_blank" rel="noopener noreferrer"><span>6–8. 📦 Warehouse, WMS &amp; Demo Support</span><span class="sub-d">Get Live Demo on WhatsApp →</span></a>
+      </div>
+    </div>
+  </div>
+</div>
+
 <div id="admin-pin-modal" class="modal-bg">
   <div class="modal-box" style="max-width:390px;">
     <div class="modal-hdr">
@@ -3808,7 +4100,7 @@
     const els = document.querySelectorAll(scopeSelectors);
     let idx = 1;
     els.forEach(el => {
-      if (el.closest("#admin-panel-modal") || el.closest("#admin-pin-modal") || el.closest("#ve-top-bar") || el.closest("#ve-inspector")) return;
+      if (el.closest("#admin-panel-modal") || el.closest("#admin-pin-modal") || el.closest("#ve-top-bar") || el.closest("#ve-inspector") || el.closest("#vo3d-overlay")) return;
       if (el.closest("#cf-track") || el.closest("#ad-right-list")) return; // Managed dynamically by Products tab
       if (el.getAttribute("href") === "#admin") return; // Keep Admin trigger safe
       if (!el.dataset.editId) {
@@ -4902,6 +5194,99 @@
     }
   });
 
+
+  // ============================================================================
+  //  LAZY LOADER FOR 3D VIRTUAL OFFICE (LOADS THREE.JS ONLY WHEN CLICKED!)
+  // ============================================================================
+  let _vo3dScriptLoaded = false;
+
+  function hasWebGLSupport() {
+    try {
+      const c = document.createElement("canvas");
+      return Boolean(window.WebGLRenderingContext && (c.getContext("webgl") || c.getContext("experimental-webgl")));
+    } catch (e) { return false; }
+  }
+
+  function loadExternalScriptOnce(src, crossOrigin) {
+    return new Promise((resolve, reject) => {
+      const existing = document.querySelector(`script[src="${src}"]`);
+      if (existing && existing.dataset.loaded === "1") { resolve(); return; }
+      const s = document.createElement("script");
+      s.src = src;
+      if (crossOrigin) { s.crossOrigin = "anonymous"; s.referrerPolicy = "no-referrer"; }
+      s.onload = () => { s.dataset.loaded = "1"; resolve(); };
+      s.onerror = () => reject(new Error("Script load failed: " + src));
+      document.head.appendChild(s);
+    });
+  }
+
+  async function launchVirtualOffice3D() {
+    const ov = document.getElementById("vo3d-overlay");
+    const loader = document.getElementById("vo3d-loader");
+    const fb = document.getElementById("vo3d-fallback");
+    const msg = document.getElementById("vo3d-loader-msg");
+    if (!ov) return;
+
+    ov.classList.add("open");
+    document.body.style.overflow = "hidden";
+
+    if (!hasWebGLSupport()) {
+      if (loader) loader.style.display = "none";
+      if (fb) fb.style.display = "block";
+      return;
+    }
+
+    if (fb) fb.style.display = "none";
+    if (!_vo3dScriptLoaded) {
+      if (loader) loader.style.display = "flex";
+      try {
+        if (msg) msg.textContent = "Loading Three.js 3D Engine (100% Free Static WebGL)…";
+        if (!window.THREE) {
+          await loadExternalScriptOnce("https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js", true);
+        }
+        if (msg) msg.textContent = "Building Modern E-Commerce Office & Smart Warehouse…";
+        if (!window.SandipVirtualOffice3D) {
+          await loadExternalScriptOnce("./virtual-office-3d.js?v=19", false);
+        }
+        _vo3dScriptLoaded = true;
+      } catch (err) {
+        if (loader) loader.style.display = "none";
+        if (fb) fb.style.display = "block";
+        return;
+      }
+    }
+
+    if (window.SandipVirtualOffice3D) {
+      window.SandipVirtualOffice3D.start();
+      setTimeout(() => { if (loader) loader.style.display = "none"; }, 350);
+    } else {
+      if (loader) loader.style.display = "none";
+      if (fb) fb.style.display = "block";
+    }
+  }
+
+  function closeVirtualOfficeOverlay() {
+    if (window.SandipVirtualOffice3D) {
+      window.SandipVirtualOffice3D.close();
+    } else {
+      const ov = document.getElementById("vo3d-overlay");
+      if (ov) ov.classList.remove("open");
+      document.body.style.overflow = "";
+    }
+  }
+
+  function vo3dAction(cmd, arg) {
+    const api = window.SandipVirtualOffice3D;
+    if (!api) return;
+    if (cmd === "visit") api.visit(arg);
+    else if (cmd === "reception") api.backToReception();
+    else if (cmd === "exit") api.openExit();
+    else if (cmd === "close_popup") {
+      const p = document.getElementById("vo3d-dept-popup");
+      if (p) p.style.display = "none";
+    }
+  }
+
   loadLocalSiteCfg();
   applySiteConfigToDOM();
   fetchCloudSiteCfg();
@@ -4913,6 +5298,7 @@
   else if (initHash.includes("amazon")) openView("amazon");
   else if (initHash.includes("meesho")) openView("meesho");
   else if (initHash === "#admin") openAdminGate();
+  else if (initHash.includes("office") || initHash.includes("3d")) launchVirtualOffice3D();
 </script>
 </body>
 </html>
