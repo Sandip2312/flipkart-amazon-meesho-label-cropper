@@ -13,6 +13,124 @@
 (function () {
   "use strict";
 
+
+  // ============================================================================
+  //  FREE WEB SPEECH API VOICE ENGINE (RECEPTIONIST & DEPARTMENT VOICEOVER!)
+  // ============================================================================
+  let voiceEnabled = true;
+  let voiceUnlocked = false;
+  let pendingVoiceText = "";
+  let selectedVoice = null;
+
+  function pickPreferredVoice() {
+    if (!("speechSynthesis" in window)) return null;
+    const voices = window.speechSynthesis.getVoices() || [];
+    if (!voices.length) return null;
+    // Prefer warm Indian English female voice, then any en-IN, then clear English female
+    return (
+      voices.find(v => /en[-_]IN/i.test(v.lang) && /(heera|neerja|priya|aditi|raveena|female|google)/i.test(v.name)) ||
+      voices.find(v => /en[-_]IN/i.test(v.lang)) ||
+      voices.find(v => /en[-_](GB|US)/i.test(v.lang) && /(google|samantha|zira|aria|jenny|female)/i.test(v.name)) ||
+      voices.find(v => /^en/i.test(v.lang)) ||
+      voices[0]
+    );
+  }
+
+  if ("speechSynthesis" in window) {
+    try {
+      selectedVoice = pickPreferredVoice();
+      window.speechSynthesis.onvoiceschanged = () => { selectedVoice = pickPreferredVoice(); };
+    } catch (e) {}
+  }
+
+  function updateVoiceBtnUI(isSpeaking) {
+    const btn = document.getElementById("vo3d-voice-btn");
+    if (!btn) return;
+    if (!voiceEnabled) {
+      btn.textContent = "🔇 Voice OFF";
+      btn.style.background = "#fee2e2";
+      btn.style.color = "#991b1b";
+    } else if (isSpeaking) {
+      btn.textContent = "🔊 Speaking…";
+      btn.style.background = "#dcfce7";
+      btn.style.color = "#166534";
+    } else {
+      btn.textContent = "🔊 Voice ON";
+      btn.style.background = "rgba(255,255,255,0.95)";
+      btn.style.color = "#0f172a";
+    }
+  }
+
+  function stopVoice() {
+    if ("speechSynthesis" in window) {
+      try { window.speechSynthesis.cancel(); } catch (e) {}
+    }
+    updateVoiceBtnUI(false);
+  }
+
+  function speakText(text) {
+    const clean = String(text || "").replace(/[⚡🟦🟧🟪👑💳🎧📦📊🏁🙏💬🚀↩️]/g, "").trim();
+    if (!clean || !("speechSynthesis" in window)) return;
+    pendingVoiceText = clean;
+    if (!voiceEnabled) return;
+
+    if (!voiceUnlocked) {
+      const hint = document.getElementById("vo3d-voice-unlock");
+      if (hint) hint.style.display = "inline-flex";
+      return;
+    }
+
+    try {
+      window.speechSynthesis.cancel();
+      const utt = new SpeechSynthesisUtterance(clean);
+      if (!selectedVoice) selectedVoice = pickPreferredVoice();
+      if (selectedVoice) utt.voice = selectedVoice;
+      utt.lang = (selectedVoice && selectedVoice.lang) ? selectedVoice.lang : "en-IN";
+      utt.rate = 0.98;
+      utt.pitch = 1.06;
+      utt.volume = 1.0;
+      utt.onstart = () => updateVoiceBtnUI(true);
+      utt.onend = () => updateVoiceBtnUI(false);
+      utt.onerror = () => updateVoiceBtnUI(false);
+      window.speechSynthesis.speak(utt);
+    } catch (e) {}
+  }
+
+  function unlockVoiceOnGesture(replayPending) {
+    if (voiceUnlocked) return;
+    voiceUnlocked = true;
+    const hint = document.getElementById("vo3d-voice-unlock");
+    if (hint) hint.style.display = "none";
+    if (replayPending && voiceEnabled && pendingVoiceText) {
+      const msg = pendingVoiceText;
+      pendingVoiceText = "";
+      speakText(msg);
+    }
+  }
+
+  function toggleVoiceMute() {
+    voiceUnlocked = true;
+    const hint = document.getElementById("vo3d-voice-unlock");
+    if (hint) hint.style.display = "none";
+    voiceEnabled = !voiceEnabled;
+    if (!voiceEnabled) {
+      stopVoice();
+    } else {
+      updateVoiceBtnUI(false);
+      if (pendingVoiceText) speakText(pendingVoiceText);
+      else speakText("Voice enabled! Welcome to Ecom Sandip Virtual Office.");
+    }
+  }
+
+  function zoomCameraBy(delta) {
+    camState.dist = Math.max(camState.minDist, Math.min(camState.maxDist, camState.dist + delta));
+  }
+
+  function isFullscreenMode() {
+    const ov = document.getElementById("vo3d-overlay");
+    return Boolean(ov && ov.classList.contains("is-fullscreen"));
+  }
+
   let initialized = false;
   let running = false;
   let rafId = null;
@@ -148,6 +266,7 @@
       badge: "🟦 FLIPKART AUTOMATION",
       color: "#2563eb",
       title: "Welcome to Flipkart Automation Department",
+      voiceText: "Welcome to the Flipkart Automation Department! Here you get exact thermal label cropping, Flipkart Seller API automation, accept pack and dispatch, direct thermal printing, and cancelled F M barcode scanner.",
       subtitle: "High-speed Flipkart shipping label cropping, API order processing & thermal dispatch suite.",
       features: [
         "Exact Thermal Label Cropping",
@@ -169,6 +288,7 @@
       badge: "🟧 AMAZON AUTOMATION",
       color: "#ea580c",
       title: "Welcome to Amazon Automation Department",
+      voiceText: "Welcome to the Amazon Automation Department! Enjoy instant Amazon label cropping, 3 X big bold S K U, one-click Easy Ship bot, and quantity-wise box size and weight rules.",
       subtitle: "Remove Tax Invoices automatically, print 3X Big Bold SKU & process 3,000+ Easy Ship orders fast.",
       features: [
         "API Order Process",
@@ -190,6 +310,7 @@
       badge: "🟪 MEESHO AUTOMATION",
       color: "#9333ea",
       title: "Welcome to Meesho Automation Department",
+      voiceText: "Welcome to the Meesho Automation Department! Crop 700 plus labels with courier-wise and S K U sorting, custom brand logo on labels, and Follow Our Store Q R code.",
       subtitle: "Ultra-fast Meesho cropping with Courier+SKU sorting, Brand Logo & Follow Our Store QR stickers.",
       features: [
         "700+ Labels Cropping",
@@ -211,6 +332,7 @@
       badge: "👑 PREMIUM BOSS CABIN",
       color: "#d97706",
       title: "Need Custom Software for Your Business?",
+      voiceText: "Welcome to the Custom Software Boss Cabin! Need custom label design, custom S K U rules, Excel and Tally reports, or custom automation bots? Click Contact Us on WhatsApp.",
       subtitle: "Hum customer ke warehouse aur exact business workflow ke hisaab se tailor-made app banate hain.",
       features: [
         "Custom Label Design",
@@ -234,6 +356,7 @@
       badge: "💳 PRICING & PLANS",
       color: "#008060",
       title: "Ecom Sandip — Existing Plans & Pricing",
+      voiceText: "Welcome to the Pricing and Plans room! Choose from our pay-per-label wallet at 20 paise per label, 1 month at 499 rupees, 6 months at 2499 rupees, 12 months at 4499 rupees, or request a custom quote.",
       subtitle: "Website par rozana free crop karein (1x Guest / 3x Free Login) — aur Unlimited Desktop .EXE plans neeche dekhein:",
       isPricing: true,
       primaryBtn: {
@@ -250,6 +373,7 @@
       badge: "🎧 DEMO & SUPPORT",
       color: "#16a34a",
       title: "Live Demo & Direct WhatsApp Support",
+      voiceText: "Welcome to Demo and Support! Get a free Windows software trial, thermal printer setup, and direct WhatsApp support on 9 7 2 4 7 4 7 6 9 0.",
       subtitle: "Free Windows .EXE trial, AnyDesk setup assistance aur direct technical support.",
       features: [
         "Free Online Browser Tools (Zero Server PDF Upload)",
@@ -273,6 +397,7 @@
       badge: "📦 LIVE SMART WAREHOUSE",
       color: "#0284c7",
       title: "Welcome to Smart Warehouse & Packing Desk",
+      voiceText: "Welcome to our Smart Warehouse! Watch our packing desk scan shipping labels while the live L E D screen shows exact items to pack, and Flipkart, Amazon, and Meesho delivery vans wait outside for loading.",
       subtitle: "Live LED-guided packing table, Ekart/Amazon/Meesho courier barcode scanning & waiting loading trucks!",
       features: [
         "Packing Table Barcode Scan -> Live LED Screen shows exact Item & QTY to pack",
@@ -296,6 +421,7 @@
       badge: "📊 WMS CONTROL ZONE",
       color: "#7c3aed",
       title: "WMS (Warehouse Management System)",
+      voiceText: "Welcome to our Warehouse Management System zone! Pick products accurately with barcode rack scanning, bin location mapping, and live stock tracking.",
       subtitle: "Barcode-guided rack picking, live inventory accuracy & automated multi-marketplace dispatch.",
       features: [
         "Barcode Scan Based Product Picking from Storage Racks",
@@ -319,6 +445,7 @@
       badge: "🙏 THANK YOU FOR VISITING",
       color: "#4f46e5",
       title: "Thank You For Visiting Sandip E-Com Master Suite!",
+      voiceText: "Thank you for visiting Sandip E-Com Master Suite! Let us automate your e-commerce business together. Click Get Free Demo or Contact Us on WhatsApp.",
       subtitle: "Let's Automate Your E-Commerce Business Together.",
       isExit: true
     }
@@ -1332,6 +1459,7 @@
     if (popBox) popBox.style.display = "none";
     if (recBox) recBox.style.display = "block";
     setTopCard("RECEPTION AREA", "Welcome to ECOMM SANDIP", "Namaste! Welcome to our E-Commerce Automation Office. How can I help you today?", "", null);
+    speakText("Hello! Namaste! Welcome to Ecom Sandip. How can I help you today? Which department would you like to visit?");
   }
 
   function hideAllPopups() {
@@ -1448,6 +1576,7 @@
 
     popBox.style.display = "block";
     setTopCard("CURRENT LOCATION", dept.label, "Use Mouse/Touch to look around, or choose another department.", "", null);
+    if (dept.voiceText) speakText(dept.voiceText);
   }
 
   // ============================================================================
@@ -1466,10 +1595,11 @@
     setTopCard(
       "WELCOME TO ECOMM SANDIP",
       "Welcome to ECOMM SANDIP",
-      "Security is opening the gate… Namaste! Walking to Reception.",
+      "Namaste! Welcome to our E-Commerce Automation Office. Walking to Reception…",
       "Skip Intro ↗",
       skipToReceptionNow
     );
+    speakText("Namaste! Welcome to Ecom Sandip, our E-Commerce Automation Office. Security is opening the gate. Please step inside to Reception.");
 
     playerPath = computePathNodes("entrance_out", "reception");
     playerArrivalCb = () => {
@@ -1498,6 +1628,7 @@
     bossDoorTarget = 0;
     const curNode = findNearestWaypoint(playerChar.position.x, playerChar.position.z);
     setTopCard("WALKING", "Returning to Reception", "Follow the office corridor back to Reception Desk…", "Skip Walk ↗", skipToReceptionNow);
+    speakText("Returning to Reception.");
     playerPath = computePathNodes(curNode, "reception");
     playerArrivalCb = () => {
       currentScene = "reception";
@@ -1542,6 +1673,8 @@
       "Skip Walk ↗",
       instantArrive
     );
+    unlockVoiceOnGesture(false);
+    speakText("Sure! Please follow me to the " + dept.label + ".");
 
     // Receptionist escorts visitor to the department entrance, knocks on Boss Cabin door, then returns!
     recPath = computePathNodes(startR, dept.escortNode || dept.node);
@@ -1553,6 +1686,7 @@
         receptionistChar.add(kb);
         knockTimer = 1.6;
         setTopCard("YOUR VISIT", "Custom Software Cabin", "Knocking on the Boss Cabin door… Please step inside!", "Skip ↗", instantArrive);
+        speakText("Knock knock! Boss, a visitor is here for Custom Software. Please step inside.");
         setTimeout(() => {
           receptionistChar.remove(kb);
           bossDoorTarget = 1;
@@ -1585,6 +1719,7 @@
     let downX = 0, downY = 0;
 
     canvas.addEventListener("mousedown", e => {
+      unlockVoiceOnGesture(true);
       camState.isDragging = true;
       camState.lastX = downX = e.clientX;
       camState.lastY = downY = e.clientY;
@@ -1609,6 +1744,8 @@
 
     canvas.addEventListener("wheel", e => {
       if (!running) return;
+      // In embedded preview mode, allow smooth page scrolling unless user holds Ctrl or enters Fullscreen!
+      if (!isFullscreenMode() && !e.ctrlKey) return;
       e.preventDefault();
       camState.dist = Math.max(camState.minDist, Math.min(camState.maxDist, camState.dist + e.deltaY * 0.015));
     }, { passive: false });
@@ -1616,6 +1753,7 @@
     // Touch Camera Orbit + Pinch Zoom on Canvas
     canvas.addEventListener("touchstart", e => {
       if (!running) return;
+      unlockVoiceOnGesture(true);
       if (e.touches.length === 1) {
         camState.isDragging = true;
         camState.lastX = downX = e.touches[0].clientX;
@@ -1720,12 +1858,20 @@
     }
   }
 
+  function getStageSize() {
+    const wrap = document.getElementById("vo3d-canvas-wrap");
+    if (wrap && wrap.clientWidth > 50 && wrap.clientHeight > 50) {
+      return { w: wrap.clientWidth, h: wrap.clientHeight };
+    }
+    return { w: window.innerWidth, h: Math.max(520, Math.round(window.innerHeight * 0.74)) };
+  }
+
   function onResize3D() {
     if (!renderer || !camera) return;
-    const w = window.innerWidth, h = window.innerHeight;
-    camera.aspect = w / Math.max(1, h);
+    const sz = getStageSize();
+    camera.aspect = sz.w / Math.max(1, sz.h);
     camera.updateProjectionMatrix();
-    renderer.setSize(w, h);
+    renderer.setSize(sz.w, sz.h);
   }
 
   // ============================================================================
@@ -1871,11 +2017,12 @@
     if (!wrap || !window.THREE) return;
 
     clock = new THREE.Clock();
-    camera = new THREE.PerspectiveCamera(44, window.innerWidth / Math.max(1, window.innerHeight), 0.5, 180);
+    const initSz = getStageSize();
+    camera = new THREE.PerspectiveCamera(44, initSz.w / Math.max(1, initSz.h), 0.5, 180);
 
     renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: "high-performance" });
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-    renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.setSize(initSz.w, initSz.h);
     renderer.shadowMap.enabled = true;
     renderer.shadowMap.type = THREE.PCFSoftShadowMap;
     renderer.outputEncoding = THREE.sRGBEncoding;
@@ -1899,11 +2046,11 @@
   }
 
   function closeVirtualOffice3D() {
-    running = false;
-    if (rafId) { cancelAnimationFrame(rafId); rafId = null; }
+    stopVoice();
     const ov = document.getElementById("vo3d-overlay");
-    if (ov) ov.classList.remove("open");
+    if (ov) ov.classList.remove("is-fullscreen");
     document.body.style.overflow = "";
+    setTimeout(onResize3D, 60);
   }
 
   window.SandipVirtualOffice3D = {
@@ -1913,6 +2060,11 @@
     backToReception: navigateToReception,
     skipIntro: skipToReceptionNow,
     openReceptionMenu: showReceptionMenu,
-    openExit: () => visitDepartment("exit")
+    openExit: () => visitDepartment("exit"),
+    toggleVoice: toggleVoiceMute,
+    unlockVoice: () => unlockVoiceOnGesture(true),
+    stopVoice: stopVoice,
+    zoom: zoomCameraBy,
+    resize: onResize3D
   };
 })();
