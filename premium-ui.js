@@ -1,8 +1,11 @@
 /* ============================================================================
- *  ECOM SANDIP — INTERACTIVE LUXURY UI ENGINE (v22)
- *  Handles: Magnetic Buttons, Click Ripples, 3D Card Tilt, Sticky Pill Navbar,
- *           Active Section Scrollspy, Mobile Drawer, Scroll Reveal,
- *           "TRY THE WORKFLOW" Interactive Preview, & Draggable Product Rail.
+ *  ECOM SANDIP — LUXURY EDITORIAL INTERACTIVE ENGINE (v23)
+ *  Modeled directly on Reference Video's Signature Micro-Interactions:
+ *   1. Magnetic Buttons, Click Ripples, 3D Tilt, Sticky Pill Navbar & Scrollspy
+ *   2. "Try the Workflow" Interactive Hotspots + Synced Breakdown Drawer (00:04-00:08)
+ *   3. "Every Tool, on the Rail" Depth-Blurred Hanging Focus Carousel (00:12-00:18)
+ *   4. "Feel the Power of Automation" Bento Thumbnail Switcher (00:22-00:24)
+ *   5. "Three Marketplaces, One Suite" Interactive Flowing Ribbon Weave (00:34-00:40)
  * ============================================================================ */
 (function () {
   "use strict";
@@ -11,7 +14,7 @@
   const isTouch = ("ontouchstart" in window) || (navigator.maxTouchPoints > 0);
 
   // --------------------------------------------------------------------------
-  // 1. CLICK RIPPLE ON ALL .es-btn BUTTONS
+  // 1. CLICK RIPPLE + MAGNETIC PHYSICS + 3D PERSPECTIVE TILT
   // --------------------------------------------------------------------------
   document.addEventListener("click", function (ev) {
     const btn = ev.target.closest(".es-btn");
@@ -27,9 +30,6 @@
     setTimeout(() => rip.remove(), 650);
   });
 
-  // --------------------------------------------------------------------------
-  // 2. MAGNETIC CURSOR PHYSICS ON .js-magnetic BUTTONS (DESKTOP ONLY)
-  // --------------------------------------------------------------------------
   if (!reducedMotion && !isTouch) {
     document.querySelectorAll(".js-magnetic").forEach(btn => {
       btn.addEventListener("mousemove", e => {
@@ -38,57 +38,42 @@
         const y = (e.clientY - r.top - r.height / 2) * 0.28;
         btn.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px)`;
       });
-      btn.addEventListener("mouseleave", () => {
-        btn.style.transform = "";
-      });
+      btn.addEventListener("mouseleave", () => { btn.style.transform = ""; });
     });
 
-    // ------------------------------------------------------------------------
-    // 3. 3D PERSPECTIVE TILT ON .js-tilt CARDS
-    // ------------------------------------------------------------------------
     document.querySelectorAll(".js-tilt").forEach(card => {
       card.addEventListener("mousemove", e => {
         const r = card.getBoundingClientRect();
         const px = (e.clientX - r.left) / r.width - 0.5;
         const py = (e.clientY - r.top) / r.height - 0.5;
-        const rx = (-py * 10).toFixed(2);
-        const ry = (px * 10).toFixed(2);
-        card.style.transform = `perspective(1000px) rotateX(${rx}deg) rotateY(${ry}deg) translateY(-6px)`;
+        card.style.transform = `perspective(1000px) rotateX(${(-py * 9).toFixed(2)}deg) rotateY(${(px * 9).toFixed(2)}deg) translateY(-6px)`;
       });
-      card.addEventListener("mouseleave", () => {
-        card.style.transform = "";
-      });
+      card.addEventListener("mouseleave", () => { card.style.transform = ""; });
     });
   }
 
   // --------------------------------------------------------------------------
-  // 4. STICKY PILL NAVBAR TRANSFORM + ACTIVE SECTION SCROLLSPY
+  // 2. FLOATING PILL NAVBAR + SCROLLSPY + MOBILE DRAWER
   // --------------------------------------------------------------------------
   const navbar = document.getElementById("es-navbar");
   const navLinks = Array.from(document.querySelectorAll(".es-nav-link[data-spy]"));
-  const spySections = ["es-hero", "choose-marketplace", "powerful-tools", "pricing", "faq"];
+  const spySections = ["es-hero", "vo3d-band", "try-workflow", "choose-marketplace", "powerful-tools", "pricing", "faq"];
 
   function onScrollUpdateNav() {
-    if (navbar) {
-      navbar.classList.toggle("is-scrolled", window.scrollY > 36);
-    }
+    if (navbar) navbar.classList.toggle("is-scrolled", window.scrollY > 36);
     const homeView = document.getElementById("view-home");
     if (!homeView || !homeView.classList.contains("active")) return;
-
     let current = "es-hero";
-    const mid = window.scrollY + 210;
+    const mid = window.scrollY + 220;
     for (const id of spySections) {
       const sec = document.getElementById(id);
       if (sec && sec.offsetTop <= mid) current = id;
     }
-    navLinks.forEach(lk => {
-      lk.classList.toggle("is-active", lk.dataset.spy === current);
-    });
+    navLinks.forEach(lk => lk.classList.toggle("is-active", lk.dataset.spy === current));
   }
   window.addEventListener("scroll", onScrollUpdateNav, { passive: true });
   onScrollUpdateNav();
 
-  // Mobile Drawer Menu Controls
   window.toggleEsMobileMenu = function (forceState) {
     const dr = document.getElementById("es-mobile-drawer");
     if (!dr) return;
@@ -97,207 +82,340 @@
     document.body.style.overflow = open ? "hidden" : "";
   };
 
-  // --------------------------------------------------------------------------
-  // 5. SCROLL REVEAL OBSERVER (FADE-IN & SLIDE-UP)
-  // --------------------------------------------------------------------------
+  // Scroll Reveal
   const revealEls = document.querySelectorAll(".es-reveal");
   if ("IntersectionObserver" in window && !reducedMotion) {
     const io = new IntersectionObserver(entries => {
       entries.forEach(en => {
-        if (en.isIntersecting) {
-          en.target.classList.add("in-view");
-          io.unobserve(en.target);
-        }
+        if (en.isIntersecting) { en.target.classList.add("in-view"); io.unobserve(en.target); }
       });
-    }, { threshold: 0.12 });
+    }, { threshold: 0.1 });
     revealEls.forEach(el => io.observe(el));
   } else {
     revealEls.forEach(el => el.classList.add("in-view"));
   }
 
   // --------------------------------------------------------------------------
-  // 6. "TRY THE WORKFLOW" INTERACTIVE SAMPLE SIMULATOR (CLEARLY MARKED SAMPLE!)
+  // 3. "TRY THE WORKFLOW" — INTERACTIVE HOTSPOTS + SIDE DRAWER (REF 00:04-00:08)
   // --------------------------------------------------------------------------
-  const wfState = {
-    marketplace: "flipkart",
-    step: 1,
-    skuSort: true,
-    sepMulti: true,
-    brandQr: true
-  };
-
-  const WF_DATA = {
+  const lookState = { mp: "flipkart", step: 1, skuSort: true, sepMulti: true, brandQr: true };
+  const LOOK_CFG = {
     flipkart: {
-      name: "Flipkart",
-      accent: "#2563eb",
-      badge: "E-KART • STD",
-      singleSku: "HALDI-500G",
-      multiSku: "COMBO-SPICE-4PK",
-      multiQty: 3,
-      extraNote: "Tax Invoice Removed • Clean 4×6 Thermal Crop"
+      name: "Flipkart", accent: "#2563eb", badge: "E-KART · STD",
+      singleSku: "HALDI-500G", multiSku: "COMBO-SPICE-4PK", multiQty: 3,
+      steps: [
+        { num: "01", title: "Upload Flipkart PDF", desc: "Drag & drop multi-page A4 shipping PDFs locally — zero server upload." },
+        { num: "02", title: "Auto-Strip Tax Invoice", desc: "Detects exact label edges & cleanly cuts off the bottom Tax Invoice." },
+        { num: "03", title: "Clean A→Z SKU Sorting", desc: "Ignores QTY prefixes (2 QTY -, 4 QTY -) for exact packing-desk order." },
+        { num: "04", title: "Single & Multi Separate PDFs", desc: "Downloads 2 crisp 4×6 PDFs (Single QTY + Highlighted Multi-QTY) + CSV." }
+      ]
     },
     amazon: {
-      name: "Amazon",
-      accent: "#ea580c",
-      badge: "EASY SHIP • 3X SKU",
-      singleSku: "RAJWADI-MASALA-1KG",
-      multiSku: "ASSAM-TEA-500G",
-      multiQty: 4,
-      extraNote: "Tax Invoice Auto-Removed • 3X Big Bold SKU Box"
+      name: "Amazon", accent: "#ea580c", badge: "EASY SHIP · 3X SKU",
+      singleSku: "RAJWADI-MASALA-1KG", multiSku: "ASSAM-TEA-500G", multiQty: 4,
+      steps: [
+        { num: "01", title: "Upload Amazon Label + Invoice PDF", desc: "Reads both Shipping Labels & Tax Invoices locally in your browser." },
+        { num: "02", title: "Invoice Auto-Matcher & Remover", desc: "Extracts SKU & QTY from every Tax Invoice, then deletes invoice pages." },
+        { num: "03", title: "3X Big Bold SKU Stamp", desc: "Prints high-contrast SKU & QTY banner directly below every shipping label." },
+        { num: "04", title: "Single & Multi Separate PDFs", desc: "Separates Single-QTY and Multi-QTY orders for zero wrong-item dispatch." }
+      ]
     },
     meesho: {
-      name: "Meesho",
-      accent: "#9333ea",
-      badge: "VALMO • COURIER+SKU",
-      singleSku: "DHANIYA-500G",
-      multiSku: "MIRCHI-COMBO-2PK",
-      multiQty: 2,
-      extraNote: "Brand Logo + Follow Our Store QR Stamped"
+      name: "Meesho", accent: "#9333ea", badge: "VALMO · LOGO + QR",
+      singleSku: "DHANIYA-500G", multiSku: "MIRCHI-COMBO-2PK", multiQty: 2,
+      steps: [
+        { num: "01", title: "Upload Meesho PDFs", desc: "Supports 500–700+ labels locally with zero quality loss on barcodes." },
+        { num: "02", title: "Brand Logo + Follow Store QR", desc: "Auto-trims your Brand Logo & stamps Store QR inside empty Return-To space." },
+        { num: "03", title: "Courier-Wise + SKU Sort", desc: "Groups Valmo, Delhivery, Shadowfax & Xpressbees with A→Z SKU sort inside." },
+        { num: "04", title: "Master + Per-Courier PDFs", desc: "Downloads 1 Master Sorted PDF + individual Courier PDFs + SKU Excel CSV." }
+      ]
     }
   };
 
-  function renderWorkflowPreview() {
+  function renderTryWorkflow() {
     const canvas = document.getElementById("es-wf-canvas");
-    const statusBar = document.getElementById("es-wf-status");
+    const drawer = document.getElementById("es-wf-drawer-list");
     const realBtn = document.getElementById("es-wf-real-btn");
-    if (!canvas) return;
+    const subTitle = document.getElementById("es-wf-drawer-sub");
+    if (!canvas || !drawer) return;
 
-    const d = WF_DATA[wfState.marketplace] || WF_DATA.flipkart;
+    const cfg = LOOK_CFG[lookState.mp] || LOOK_CFG.flipkart;
 
-    // Sync tab & step active classes
-    document.querySelectorAll(".es-wf-tab").forEach(b => {
-      b.classList.toggle("active", b.dataset.wfMp === wfState.marketplace);
-    });
-    document.querySelectorAll(".es-wf-step").forEach(s => {
-      s.classList.toggle("active", Number(s.dataset.wfStep) === wfState.step);
-    });
+    document.querySelectorAll(".es-look-tab").forEach(b => b.classList.toggle("active", b.dataset.wfMp === lookState.mp));
     const tSku = document.getElementById("wf-tog-sku");
     const tMulti = document.getElementById("wf-tog-multi");
     const tQr = document.getElementById("wf-tog-qr");
-    if (tSku) tSku.classList.toggle("on", wfState.skuSort);
-    if (tMulti) tMulti.classList.toggle("on", wfState.sepMulti);
+    if (tSku) tSku.classList.toggle("on", lookState.skuSort);
+    if (tMulti) tMulti.classList.toggle("on", lookState.sepMulti);
     if (tQr) {
-      tQr.classList.toggle("on", wfState.brandQr);
-      tQr.style.display = wfState.marketplace === "meesho" ? "inline-flex" : "none";
+      tQr.classList.toggle("on", lookState.brandQr);
+      tQr.style.display = lookState.mp === "meesho" ? "inline-flex" : "none";
     }
+    if (subTitle) subTitle.textContent = `SAMPLE ${cfg.name.toUpperCase()} BREAKDOWN · STEP 0${lookState.step} OF 04`;
     if (realBtn) {
-      realBtn.textContent = `⚡ Upload Real ${d.name} PDF Now`;
-      realBtn.onclick = () => {
-        if (typeof window.openView === "function") window.openView(wfState.marketplace);
-      };
+      realBtn.innerHTML = `<span class="es-ico-pill">⚡</span><span>Launch Real ${cfg.name} PDF Cropper</span>`;
+      realBtn.onclick = () => { if (typeof window.openView === "function") window.openView(lookState.mp); };
     }
 
-    const stepLabels = {
-      1: `STEP 01 — Sample ${d.name} A4 PDF loaded (Includes Shipping Label + Tax Invoice).`,
-      2: `STEP 02 — Smart Processing: Auto-detecting exact label border & stripping Tax Invoice locally.`,
-      3: `STEP 03 — ${wfState.skuSort ? "SKU Wise A-Z Sorting ACTIVE" : "Original Page Order"} · ${wfState.sepMulti ? "Splitting Single & Multi-QTY into 2 Separate PDFs" : "Combined Single PDF"}.`,
-      4: `STEP 04 — Ready for 4×6 Thermal Printer! (${d.extraNote})`
-    };
-    if (statusBar) statusBar.textContent = stepLabels[wfState.step] || "";
+    // Sync Right-Side Breakdown Drawer (Reference Video 00:06-00:08!)
+    drawer.innerHTML = cfg.steps.map((st, idx) => {
+      const n = idx + 1;
+      const act = lookState.step === n ? "active" : "";
+      return `
+        <button type="button" class="es-drawer-item ${act}" onclick="esSetWfStep(${n})">
+          <span class="es-drawer-num">${st.num}</span>
+          <div>
+            <h4>${st.title}</h4>
+            <p>${st.desc}</p>
+          </div>
+        </button>`;
+    }).join("");
 
-    const qrStrip = (wfState.marketplace === "meesho" && wfState.brandQr && wfState.step >= 2)
-      ? `<div style="margin-top:7px;padding:5px;border-top:1.5px solid #0f172a;display:flex;justify-content:space-between;align-items:center;font-size:0.65rem;font-weight:900;"><span>🏷️ YOUR LOGO</span><span>▣ FOLLOW QR</span></div>`
+    // Render Interactive Hotspot Label Stage on Left!
+    const qrStrip = (lookState.mp === "meesho" && lookState.brandQr)
+      ? `<div style="margin-top:7px;padding:5px 6px;border-top:1.5px solid #0f172a;display:flex;justify-content:space-between;align-items:center;font-size:0.65rem;font-weight:900;background:${lookState.step === 2 ? "#fdf2f8" : "#fff"};"><span>🎨 YOUR LOGO</span><span>▣ FOLLOW QR</span></div>`
       : "";
 
-    const amzBigSku = (sku, qty, isM) => (wfState.marketplace === "amazon" && wfState.step >= 2)
-      ? `<div style="margin-top:7px;padding:6px;border:1.5px solid #0f172a;border-radius:6px;background:${isM ? "#fef3c7" : "#ecfdf5"};font-weight:900;font-size:0.74rem;color:${isM ? "#991b1b" : "#166534"};">SKU: ${sku}<br/>QTY: ${qty} ${isM ? "[MULTI]" : "[SINGLE]"}</div>`
-      : `<div style="margin-top:7px;padding:5px 7px;border-radius:6px;background:${isM ? "#fef3c7" : "#f1f5f9"};font-size:0.72rem;font-weight:900;color:${isM ? "#991b1b" : "#0f172a"};">${sku} · QTY ${qty}</div>`;
+    const skuHighlight = (lookState.step === 3 || lookState.step === 4) ? "box-shadow:0 0 0 3px rgba(37,99,235,0.35);" : "";
+    const invCutHighlight = (lookState.step === 2) ? "opacity:0.35;text-decoration:line-through;" : "";
 
-    if (wfState.step === 1) {
-      canvas.innerHTML = `
-        <div class="es-wf-preview-card" style="width:240px;border-style:dashed;border-color:${d.accent};">
-          <div style="display:flex;justify-content:space-between;font-size:0.68rem;font-weight:900;color:${d.accent};margin-bottom:6px;">
-            <span>SAMPLE_RAW_A4.PDF</span><span>${d.name.toUpperCase()}</span>
-          </div>
-          <div style="background:#eff6ff;border:1px solid #bfdbfe;border-radius:6px;padding:8px;margin-bottom:8px;">
-            <div style="font-size:0.7rem;font-weight:900;">📦 Shipping Label (Top Half)</div>
-            <div class="es-lbl-barcode" style="height:22px;margin:5px 0;"></div>
-            <div style="font-size:0.66rem;color:#475569;">AWB + Buyer Address + SKU</div>
-          </div>
-          <div style="background:#fee2e2;border:1px dashed #ef4444;border-radius:6px;padding:8px;text-align:center;">
-            <div style="font-size:0.68rem;font-weight:800;color:#b91c1c;">✂️ Tax Invoice (Bottom Half)</div>
-            <div style="font-size:0.63rem;color:#991b1b;">Auto-removed in Step 02</div>
-          </div>
-        </div>`;
-    } else if (wfState.step === 2) {
-      canvas.innerHTML = `
-        <div class="es-wf-preview-card" style="width:240px;position:relative;overflow:hidden;border-color:${d.accent};">
-          <div class="es-pipe-scanline"></div>
-          <div class="es-lbl-hdr" style="color:${d.accent};"><span>${d.badge}</span><span>CROPPING…</span></div>
-          <div class="es-lbl-barcode"></div>
-          ${amzBigSku(d.singleSku, 1, false)}
-          ${qrStrip}
-          <div style="margin-top:8px;font-size:0.68rem;font-weight:800;color:#15803d;text-align:center;">✓ 100% Local Browser Engine</div>
-        </div>`;
-    } else {
-      const showTwo = wfState.sepMulti;
-      const sortTag = wfState.skuSort ? "A→Z SKU Sorted" : "Original Order";
-      canvas.innerHTML = `
-        <div class="es-wf-preview-card">
-          <div class="es-lbl-hdr" style="color:${d.accent};"><span>${showTwo ? "PDF #1 · SINGLE QTY" : "COMBINED PDF"}</span><span>4×6</span></div>
-          <div class="es-lbl-barcode" style="height:24px;"></div>
-          ${amzBigSku(d.singleSku, 1, false)}
-          ${qrStrip}
-          <div style="margin-top:7px;font-size:0.66rem;font-weight:800;color:#2563eb;">✓ ${sortTag}</div>
+    canvas.innerHTML = `
+      <div class="es-hotspot-label" style="border-color:${cfg.accent};">
+        <button type="button" class="es-hotspot-dot ${lookState.step === 1 ? "active" : ""}" style="top:-12px;left:-12px;" onclick="esSetWfStep(1)" title="Step 1: Upload PDF">1</button>
+        <button type="button" class="es-hotspot-dot ${lookState.step === 2 ? "active" : ""}" style="top:34%;right:-13px;" onclick="esSetWfStep(2)" title="Step 2: Smart Crop">2</button>
+        <button type="button" class="es-hotspot-dot ${lookState.step === 3 ? "active" : ""}" style="bottom:48px;left:-13px;" onclick="esSetWfStep(3)" title="Step 3: SKU Sort">3</button>
+        <button type="button" class="es-hotspot-dot ${lookState.step === 4 ? "active" : ""}" style="bottom:-12px;right:18px;" onclick="esSetWfStep(4)" title="Step 4: Ready to Print">4</button>
+
+        <div class="es-lbl-hdr" style="color:${cfg.accent};"><span>${cfg.badge}</span><span>SAMPLE</span></div>
+        <div class="es-lbl-barcode"></div>
+        <div style="font-size:0.68rem;color:#475569;display:flex;justify-content:space-between;margin-bottom:6px;">
+          <span><strong>SORT:</strong> ${lookState.skuSort ? "SKU A→Z" : "Original"}</span>
+          <span><strong>SPLIT:</strong> ${lookState.sepMulti ? "Single + Multi" : "Combined"}</span>
         </div>
-        ${showTwo ? `
-        <div class="es-wf-preview-card multi-card">
-          <div class="es-lbl-hdr" style="color:#b91c1c;"><span>PDF #2 · MULTI-QTY</span><span>QTY ${d.multiQty}</span></div>
-          <div class="es-lbl-barcode" style="height:24px;"></div>
-          ${amzBigSku(d.multiSku, d.multiQty, true)}
-          ${qrStrip}
-          <div style="margin-top:7px;font-size:0.66rem;font-weight:800;color:#b91c1c;">⚠️ Highlighted for Zero Packing Error</div>
-        </div>` : ""}`;
+        <div style="background:#eff6ff;border:1.5px solid #0f172a;border-radius:7px;padding:7px 8px;font-size:0.74rem;font-weight:900;color:#0f172a;${skuHighlight}">
+          SKU: ${cfg.singleSku} &nbsp;·&nbsp; QTY: 1 [SINGLE]
+        </div>
+        ${qrStrip}
+        ${lookState.step === 1 ? `<div style="margin-top:8px;padding:6px;border-radius:6px;background:#fee2e2;border:1px dashed #ef4444;font-size:0.65rem;font-weight:800;color:#991b1b;text-align:center;${invCutHighlight}">✂️ Bottom Tax Invoice (Auto-Stripped)</div>` : ""}
+      </div>
+      ${(lookState.sepMulti && lookState.step >= 3) ? `
+      <div class="es-hotspot-label" style="width:210px;border-color:#dc2626;background:#fffbeb;">
+        <div class="es-lbl-hdr" style="color:#b91c1c;"><span>PDF #2 · MULTI-QTY</span><span>4×6</span></div>
+        <div class="es-lbl-barcode" style="height:22px;"></div>
+        <div style="background:#fef3c7;border:1.5px solid #b91c1c;border-radius:7px;padding:7px 8px;font-size:0.74rem;font-weight:900;color:#991b1b;text-align:center;">
+          ${cfg.multiSku}<br/>QTY: ${cfg.multiQty} [MULTI-QTY]
+        </div>
+        <div style="margin-top:6px;font-size:0.66rem;font-weight:800;color:#b91c1c;text-align:center;">✓ Separate PDF for Zero Error</div>
+      </div>` : ""}`;
+  }
+
+  window.esSetWfMarketplace = function (mp) { lookState.mp = mp; renderTryWorkflow(); };
+  window.esSetWfStep = function (st) { lookState.step = Number(st) || 1; renderTryWorkflow(); };
+  window.esToggleWfOpt = function (opt) { lookState[opt] = !lookState[opt]; if (lookState.step < 3) lookState.step = 3; renderTryWorkflow(); };
+  renderTryWorkflow();
+
+  // --------------------------------------------------------------------------
+  // 4. "EVERY TOOL, ON THE RAIL." — HANGING DEPTH-BLUR CAROUSEL (REF 00:12-00:18!)
+  // --------------------------------------------------------------------------
+  const RAIL_TOOLS = [
+    {
+      id: "fk", cat: "croppers", title: "Flipkart Label Cropper", tag: "FREE WEB + EXE",
+      ico: "🟦", bg: "linear-gradient(135deg,#dbeafe,#eff6ff)", col: "#1d4ed8",
+      desc: "Exact thermal crop, Tax Invoice remover, A→Z SKU sort, and separate Single + Multi-QTY PDFs.",
+      cta: "Open Flipkart Tool →", action: () => window.openView && window.openView("flipkart")
+    },
+    {
+      id: "amz", cat: "croppers", title: "Amazon Label Cropper", tag: "3X BIG BOLD SKU",
+      ico: "🟧", bg: "linear-gradient(135deg,#ffedd5,#fff7ed)", col: "#c2410c",
+      desc: "Matches & deletes Amazon Tax Invoices, stamps 3X Bold SKU & QTY boxes, splits Multi-QTY.",
+      cta: "Open Amazon Tool →", action: () => window.openView && window.openView("amazon")
+    },
+    {
+      id: "msh", cat: "croppers", title: "Meesho Crop + Logo + QR", tag: "COURIER + SKU SORT",
+      ico: "🟪", bg: "linear-gradient(135deg,#f3e8ff,#fdf2f8)", col: "#7e22ce",
+      desc: "700+ labels fast crop, Courier+SKU sort, auto-trimmed Brand Logo & Follow Store QR sticker.",
+      cta: "Open Meesho Tool →", action: () => window.openView && window.openView("meesho")
+    },
+    {
+      id: "exe", cat: "bots", title: "Windows Automation Suite", tag: "1-CLICK 3-PLATFORM BOT",
+      ico: "🖥️", bg: "linear-gradient(135deg,#0f172a,#1e3a8a)", col: "#38bdf8", dark: true,
+      desc: "Flipkart Seller API, Amazon Easy Ship 3K+ Bot, Meesho Chrome Bot & direct thermal auto-print.",
+      cta: "Download Windows .EXE ↓", action: () => { const s = document.getElementById("download-steps"); if (s) s.scrollIntoView({ behavior: "smooth" }); }
+    },
+    {
+      id: "custom", cat: "custom", title: "Custom Seller Software", tag: "TAILOR-MADE BUILD",
+      ico: "🛠️", bg: "linear-gradient(135deg,#fef3c7,#fffbeb)", col: "#b45309",
+      desc: "Custom label formats, rack mapping, combo SKU rules, Tally/Excel reports & multi-account bots.",
+      cta: "Build Custom Software →", action: () => { const s = document.getElementById("custom-app"); if (s) s.scrollIntoView({ behavior: "smooth" }); }
+    }
+  ];
+
+  let railFilter = "all";
+  let railIdx = 0;
+
+  function getFilteredRail() {
+    return railFilter === "all" ? RAIL_TOOLS : RAIL_TOOLS.filter(t => t.cat === railFilter);
+  }
+
+  function renderFocusRail() {
+    const stage = document.getElementById("es-focus-rail");
+    const caption = document.getElementById("es-rail-caption");
+    if (!stage) return;
+
+    const list = getFilteredRail();
+    const n = list.length;
+    if (!n) return;
+    if (railIdx >= n) railIdx = 0;
+
+    document.querySelectorAll(".es-rail-pill").forEach(p => p.classList.toggle("active", p.dataset.railCat === railFilter));
+
+    stage.innerHTML = list.map((t, idx) => {
+      let off = idx - railIdx;
+      if (n > 2) {
+        if (off > n / 2) off -= n;
+        if (off < -n / 2) off += n;
+      }
+      const cls = off === 0 ? "is-center" : (Math.abs(off) === 1 ? "is-side" : "is-far");
+      const isMob = window.innerWidth < 680;
+      const stepX = isMob ? 205 : 295;
+      const tx = off * stepX;
+      const sc = off === 0 ? 1.03 : (Math.abs(off) === 1 ? 0.84 : 0.68);
+      const ry = off === 0 ? 0 : (off < 0 ? 14 : -14);
+      const vis = Math.abs(off) > 2 ? "opacity:0;pointer-events:none;" : "";
+
+      return `
+        <div class="es-rail-card ${cls}" style="transform:translateX(${tx}px) scale(${sc}) perspective(900px) rotateY(${ry}deg);${vis}" onclick="esRailSelect(${idx})">
+          <div class="es-rail-hook"></div>
+          <div style="height:122px;border-radius:14px;background:${t.bg};display:flex;flex-direction:column;align-items:center;justify-content:center;margin-bottom:13px;padding:10px;">
+            <div style="font-size:2.1rem;margin-bottom:4px;">${t.ico}</div>
+            <span style="font-size:0.68rem;font-weight:900;letter-spacing:0.08em;color:${t.col};">${t.tag}</span>
+          </div>
+          <h3 style="font-size:1.12rem;margin-bottom:5px;color:#0f172a;">${t.title}</h3>
+          <p style="font-size:0.8rem;color:#475569;line-height:1.45;margin-bottom:14px;">${t.desc}</p>
+          <button type="button" class="es-btn btn-es-icon" style="width:100%;font-size:0.8rem;" onclick="event.stopPropagation();esRailAction('${t.id}');">
+            <span class="es-ico-pill">→</span><span>${t.cta}</span>
+          </button>
+        </div>`;
+    }).join("");
+
+    if (caption) {
+      const cur = list[railIdx];
+      caption.textContent = `${cur.title}  ·  ${railIdx + 1} of ${n}`;
     }
   }
 
-  window.esSetWfMarketplace = function (mp) { wfState.marketplace = mp; renderWorkflowPreview(); };
-  window.esSetWfStep = function (st) { wfState.step = Number(st) || 1; renderWorkflowPreview(); };
-  window.esToggleWfOpt = function (opt) {
-    wfState[opt] = !wfState[opt];
-    if (wfState.step < 3) wfState.step = 3;
-    renderWorkflowPreview();
+  window.esRailFilter = function (cat) { railFilter = cat; railIdx = 0; renderFocusRail(); };
+  window.esRailMove = function (dir) {
+    const n = getFilteredRail().length;
+    if (!n) return;
+    railIdx = (railIdx + dir + n) % n;
+    renderFocusRail();
+  };
+  window.esRailSelect = function (idx) { railIdx = idx; renderFocusRail(); };
+  window.esRailAction = function (id) {
+    const item = RAIL_TOOLS.find(t => t.id === id);
+    if (item && typeof item.action === "function") item.action();
   };
 
-  renderWorkflowPreview();
+  // Drag/Swipe Support on Hanging Rail
+  const railEl = document.getElementById("es-focus-rail");
+  if (railEl) {
+    let sx = 0, dragging = false;
+    railEl.addEventListener("mousedown", e => { dragging = true; sx = e.clientX; });
+    window.addEventListener("mouseup", e => {
+      if (!dragging) return;
+      dragging = false;
+      const dx = e.clientX - sx;
+      if (Math.abs(dx) > 45) window.esRailMove(dx < 0 ? 1 : -1);
+    });
+    railEl.addEventListener("touchstart", e => { sx = e.touches[0].clientX; }, { passive: true });
+    railEl.addEventListener("touchend", e => {
+      const dx = (e.changedTouches[0]?.clientX || sx) - sx;
+      if (Math.abs(dx) > 40) window.esRailMove(dx < 0 ? 1 : -1);
+    }, { passive: true });
+  }
+  renderFocusRail();
+  window.addEventListener("resize", renderFocusRail);
 
   // --------------------------------------------------------------------------
-  // 7. HORIZONTAL DRAG-TO-SCROLL + CIRCULAR ARROWS FOR "POWERFUL TOOLS" RAIL
+  // 5. "FEEL THE POWER OF AUTOMATION" — REFERENCE "FEEL THE DRAPE" BENTO (00:22)
   // --------------------------------------------------------------------------
-  const rail = document.getElementById("es-tools-rail");
-  if (rail) {
-    let down = false, startX = 0, scrollLeft = 0;
-    rail.addEventListener("mousedown", e => {
-      down = true; startX = e.pageX - rail.offsetLeft; scrollLeft = rail.scrollLeft;
-    });
-    window.addEventListener("mouseup", () => { down = false; });
-    rail.addEventListener("mousemove", e => {
-      if (!down) return;
-      e.preventDefault();
-      const x = e.pageX - rail.offsetLeft;
-      rail.scrollLeft = scrollLeft - (x - startX) * 1.4;
-    });
-  }
-  window.esScrollToolsRail = function (dir) {
-    if (!rail) return;
-    rail.scrollBy({ left: dir * 355, behavior: "smooth" });
+  const DRAPE_MODES = {
+    flipkart: {
+      badge: "🟦 FLIPKART THERMAL ENGINE",
+      title: "Automatic Tax Invoice Cut + Single & Multi-QTY Split",
+      p1: "Raw Flipkart A4 PDF", p2: "Clean A→Z SKU Sort", p3: "2 Separate 4×6 PDFs",
+      note: "Ignores 2 QTY / 4 QTY prefixes while sorting and highlights Multi-QTY labels in bold.",
+      ctaText: "Launch Flipkart Cropper →", action: () => window.openView && window.openView("flipkart")
+    },
+    amazon: {
+      badge: "🟧 AMAZON 3X BIG SKU ENGINE",
+      title: "Invoice Auto-Matching + High-Contrast 3X Bold SKU Stamp",
+      p1: "Label + Tax Invoice", p2: "Invoice Stripped Locally", p3: "3X Bold SKU + QTY",
+      note: "Reads SKU & QTY straight from Amazon Tax Invoices and deletes invoice pages automatically.",
+      ctaText: "Launch Amazon Cropper →", action: () => window.openView && window.openView("amazon")
+    },
+    meesho: {
+      badge: "🟪 MEESHO BRANDING & COURIER ENGINE",
+      title: "Courier-Wise Sort + Auto-Trim Brand Logo + Follow Store QR",
+      p1: "700+ Meesho Labels", p2: "Valmo / Delhivery Sort", p3: "Logo + Store QR Stamped",
+      note: "Zero overlap on return address — stamps crisp Brand Logo & QR right inside empty label space.",
+      ctaText: "Launch Meesho Cropper →", action: () => window.openView && window.openView("meesho")
+    },
+    thermal: {
+      badge: "🖨️ DIRECT THERMAL & WINDOWS SUITE",
+      title: "100% Local Processing + Direct 203 DPI Thermal Printing",
+      p1: "Zero Server Upload", p2: "TSC / TVS / Zebra / PL70e", p3: "1-Click Desktop Bots",
+      note: "Built for 500–3,000+ daily orders with Flipkart Seller API, Amazon Easy Ship & Meesho bots.",
+      ctaText: "Download Windows .EXE ↓", action: () => { const s = document.getElementById("download-steps"); if (s) s.scrollIntoView({ behavior: "smooth" }); }
+    }
   };
 
+  window.esSetDrapeMode = function (key) {
+    const m = DRAPE_MODES[key] || DRAPE_MODES.flipkart;
+    document.querySelectorAll(".es-drape-thumb").forEach(b => b.classList.toggle("active", b.dataset.drape === key));
+    const setT = (id, v) => { const e = document.getElementById(id); if (e) e.textContent = v; };
+    setT("es-drape-badge", m.badge);
+    setT("es-drape-title", m.title);
+    setT("es-drape-p1", m.p1);
+    setT("es-drape-p2", m.p2);
+    setT("es-drape-p3", m.p3);
+    setT("es-drape-note", m.note);
+    const btn = document.getElementById("es-drape-cta");
+    if (btn) { btn.textContent = m.ctaText; btn.onclick = m.action; }
+  };
+  window.esSetDrapeMode("flipkart");
+
   // --------------------------------------------------------------------------
-  // 8. LIVE AUTOMATION STATUS TICKER INSIDE "FEEL THE POWER OF AUTOMATION"
+  // 6. "THREE MARKETPLACES, ONE SUITE." — WEAVE RIBBON INTERACTION (00:34-00:40)
   // --------------------------------------------------------------------------
-  const tickerEl = document.getElementById("es-auto-live-ticker");
-  if (tickerEl) {
-    const msgs = [
-      "🟦 Flipkart PDF: Tax Invoice Stripped → Single & Multi-QTY Split Ready",
-      "🟧 Amazon PDF: 3X Big Bold SKU & QTY Stamped on Every Label",
-      "🟪 Meesho PDF: Courier + SKU Sorted + Brand Logo & Store QR Applied",
-      "🖨️ Thermal Printer Ready: Crisp 4×6 Vector Output • Zero Server Upload"
-    ];
-    let ti = 0;
-    setInterval(() => {
-      ti = (ti + 1) % msgs.length;
-      tickerEl.textContent = msgs[ti];
-    }, 3200);
+  const WEAVE_ORBS = [
+    { id: "fk", label: "FLIPKART THERMAL CROP & API", grad: "linear-gradient(90deg,#1d4ed8,#38bdf8,#1d4ed8)" },
+    { id: "amz", label: "AMAZON 3X BIG SKU & EASY SHIP BOT", grad: "linear-gradient(90deg,#c2410c,#fb923c,#c2410c)" },
+    { id: "msh", label: "MEESHO COURIER SORT · LOGO & STORE QR", grad: "linear-gradient(90deg,#7e22ce,#ec4899,#7e22ce)" },
+    { id: "wms", label: "CUSTOM WAREHOUSE & THERMAL SUITE", grad: "linear-gradient(90deg,#059669,#10b981,#059669)" }
+  ];
+  const activeWeaves = new Set(["fk", "amz", "msh"]);
+
+  function renderWeaveStage() {
+    const box = document.getElementById("es-weave-ribbons");
+    const status = document.getElementById("es-weave-summary");
+    if (!box) return;
+    document.querySelectorAll(".es-orb-btn").forEach(b => b.classList.toggle("active", activeWeaves.has(b.dataset.weaveId)));
+    const selected = WEAVE_ORBS.filter(o => activeWeaves.has(o.id));
+    box.innerHTML = selected.map((o, i) => `
+      <div class="es-ribbon-strand" style="background:${o.grad};transform:rotate(${(i % 2 === 0 ? -1.1 : 1.1)}deg);">
+        ✦ ${o.label} ✦
+      </div>`).join("");
+    if (status) {
+      status.textContent = `${selected.length} Module${selected.length === 1 ? "" : "s"} Woven Into Your Suite — All Included in Existing Plans Below!`;
+    }
   }
+
+  window.esToggleWeave = function (id) {
+    if (activeWeaves.has(id) && activeWeaves.size > 1) activeWeaves.delete(id);
+    else activeWeaves.add(id);
+    renderWeaveStage();
+  };
+  renderWeaveStage();
 })();
