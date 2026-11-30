@@ -2,38 +2,56 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://sandip2312.github.io/flipkart-amazon-meesho-label-cropper/</loc>
-    <lastmod>2026-11-28</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
     <loc>https://sandip2312.github.io/flipkart-amazon-meesho-label-cropper/flipkart-crop.html</loc>
-    <lastmod>2026-11-28</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://sandip2312.github.io/flipkart-amazon-meesho-label-cropper/meesho-qr-sticker.html</loc>
-    <lastmod>2026-11-28</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://sandip2312.github.io/flipkart-amazon-meesho-label-cropper/meesho-crop.html</loc>
-    <lastmod>2026-11-28</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://sandip2312.github.io/flipkart-amazon-meesho-label-cropper/amazon-crop.html</loc>
-    <lastmod>2026-11-28</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://sandip2312.github.io/flipkart-amazon-meesho-label-cropper/about.html</loc>
-    <lastmod>2026-11-28</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://sandip2312.github.io/flipkart-amazon-meesho-label-cropper/privacy-policy.html</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://sandip2312.github.io/flipkart-amazon-meesho-label-cropper/terms.html</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://sandip2312.github.io/flipkart-amazon-meesho-label-cropper/refund-policy.html</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
   </url>
 </urlset>

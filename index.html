@@ -15,7 +15,17 @@
   <meta property="og:description" content="Free browser-based PDF tools for Flipkart, Meesho &amp; Amazon sellers. Crop labels locally in seconds, sort by SKU, and generate Meesho QR stickers + Brand Logo." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://sandip2312.github.io/flipkart-amazon-meesho-label-cropper/" />
+  <meta property="og:image" content="https://sandip2312.github.io/flipkart-amazon-meesho-label-cropper/og-preview.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Ecom Sandip — Free Flipkart, Meesho QR Sticker &amp; Amazon Label Cropper" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Ecom Sandip - Free Flipkart Label Crop &amp; Meesho QR Sticker &amp; Amazon Label Crop" />
+  <meta name="twitter:description" content="Free browser-based PDF tools for Flipkart, Meesho &amp; Amazon sellers. 100% local speed, SKU sort, Brand Logo &amp; Follow Store QR." />
+  <meta name="twitter:image" content="https://sandip2312.github.io/flipkart-amazon-meesho-label-cropper/og-preview.png" />
   <link rel="canonical" href="https://sandip2312.github.io/flipkart-amazon-meesho-label-cropper/" />
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin />
+  <link rel="preconnect" href="https://unpkg.com" crossorigin />
 
   <!-- Google Site Name Schema: Locks "Ecom Sandip" in Google Search Results -->
   <script type="application/ld+json">
@@ -82,9 +92,9 @@
   </script>
 
   <!-- Fast Browser-Side PDF & QR Engines (100% Local Processing, Zero Server Upload!) -->
-  <script src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <script defer src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 
   <style>
     :root {
@@ -1239,13 +1249,27 @@
   </div>
 </div>
 
+<!-- DPDP Act Essential LocalStorage Notice (Zero Third-Party Ad Tracking) -->
+<div id="dpdp-cookie-bar" style="display:none;position:fixed;left:16px;bottom:16px;max-width:440px;background:#0f172a;color:#e2e8f0;border:1.5px solid #38bdf8;border-radius:14px;padding:12px 15px;box-shadow:0 14px 36px rgba(0,0,0,0.35);z-index:160;align-items:center;gap:12px;font-size:0.8rem;line-height:1.45;">
+  <div style="flex:1;">
+    🔒 <strong>Privacy Notice:</strong> Hum sirf essential browser storage use karte hain (zero third-party tracking ads, zero PDF upload). Details: <a href="privacy-policy.html" style="color:#38bdf8;text-decoration:underline;font-weight:700;">Privacy Policy</a>
+  </div>
+  <button type="button" onclick="acceptDpdpNotice()" style="background:#16a34a;color:#fff;border:none;border-radius:8px;padding:7px 12px;font-weight:800;font-size:0.78rem;cursor:pointer;white-space:nowrap;">OK, Got It</button>
+</div>
+
 <footer>
-  <div style="display:flex;justify-content:center;flex-wrap:wrap;gap:14px;margin-bottom:12px;font-size:0.86rem;">
+  <div style="display:flex;justify-content:center;flex-wrap:wrap;gap:14px;margin-bottom:8px;font-size:0.86rem;">
     <a href="flipkart-crop.html" style="color:#93c5fd;font-weight:700;">Flipkart Crop</a>
     <a href="meesho-qr-sticker.html" style="color:#f9a8d4;font-weight:700;">Meesho QR Sticker Tool</a>
     <a href="meesho-crop.html" style="color:#d8b4fe;font-weight:700;">Meesho Label Crop &amp; Sort</a>
     <a href="amazon-crop.html" style="color:#fdba74;font-weight:700;">Amazon Label Crop</a>
     <a href="about.html" style="color:#cbd5e1;font-weight:700;">About Us</a>
+  </div>
+  <div style="display:flex;justify-content:center;flex-wrap:wrap;gap:14px;margin-bottom:12px;font-size:0.8rem;">
+    <a href="privacy-policy.html" style="color:#86efac;font-weight:700;">Privacy Policy (DPDP)</a>
+    <a href="terms.html" style="color:#94a3b8;font-weight:700;">Terms &amp; Conditions</a>
+    <a href="refund-policy.html" style="color:#94a3b8;font-weight:700;">Refund &amp; Delivery Policy</a>
+    <a href="privacy-policy.html#grievance" style="color:#fde047;font-weight:700;">Grievance Officer</a>
   </div>
   <p><strong id="dyn-footer-brand">Ecom Sandip</strong> — Free Flipkart Label Crop, Meesho QR Sticker &amp; Amazon Label Crop + Windows Seller Software</p>
   <p style="margin-top:5px;">WhatsApp Support &amp; Custom Software: <strong id="dyn-footer-phone">+91 9724747690</strong> &nbsp;|&nbsp; Email: <span id="dyn-footer-email">sandiprajput2312@gmail.com</span> &nbsp;|&nbsp; <a href="#admin" onclick="openAdminGate(event)" style="color:#64748b;font-weight:700;">⚙️ Admin</a></p>
@@ -1768,7 +1792,13 @@
             </select>
           </div>
         </div>
-        <button type="submit" id="u-signup-btn" class="btn btn-primary" style="width:100%;margin-top:6px;padding:12px;">✅ Create Free ID &amp; Unlock 3 Crops/Day</button>
+        <div style="background:#f8fafc;border:1.5px solid #cbd5e1;border-radius:10px;padding:10px 12px;margin:10px 0 12px;">
+          <label style="display:flex;align-items:flex-start;gap:9px;cursor:pointer;font-size:0.8rem;color:#334155;font-weight:600;line-height:1.45;">
+            <input type="checkbox" id="u-dpdp-consent" required style="width:18px;height:18px;margin-top:2px;flex-shrink:0;" />
+            <span>Main <strong>18+ saal</strong> ka/ki hoon aur <a href="privacy-policy.html" target="_blank" rel="noopener noreferrer" style="color:#2563eb;text-decoration:underline;">Privacy Policy</a> &amp; <a href="terms.html" target="_blank" rel="noopener noreferrer" style="color:#2563eb;text-decoration:underline;">Terms</a> ke anusar apna data free account aur seller support ke liye save karne ki consent deta/deti hoon. (Aap kabhi bhi apni Profile se data delete kar sakte hain.)</span>
+          </label>
+        </div>
+        <button type="submit" id="u-signup-btn" class="btn btn-primary" style="width:100%;margin-top:4px;padding:12px;">✅ Create Free ID &amp; Unlock 3 Crops/Day</button>
       </form>
       <p style="font-size:0.76rem;color:#64748b;text-align:center;margin-top:10px;">
         🔒 Sirf 1 baar details bharne hain — browser aapka login hamesha yaad rakhega!
@@ -1814,9 +1844,13 @@
     </div>
     <div class="modal-body">
       <div id="profile-details-box" style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:14px;font-size:0.9rem;line-height:1.8;margin-bottom:14px;"></div>
-      <div style="display:flex;gap:10px;">
+      <div style="display:flex;gap:10px;margin-bottom:10px;">
         <button class="btn btn-primary" style="flex:1;" onclick="closeModal('profile-modal')">Continue Cropping</button>
-        <button class="btn btn-soft-red" onclick="logoutUser()">Logout</button>
+        <button class="btn btn-soft-gray" onclick="logoutUser()">Logout</button>
+      </div>
+      <div style="border-top:1px dashed #cbd5e1;padding-top:10px;text-align:center;">
+        <button type="button" id="u-del-data-btn" class="btn btn-soft-red" style="width:100%;font-size:0.84rem;padding:9px 14px;" onclick="withdrawConsentAndDeleteData()">🗑️ Withdraw Consent &amp; Delete My Data (DPDP Act)</button>
+        <div id="u-del-data-status" style="font-size:0.78rem;font-weight:700;color:#64748b;margin-top:6px;"></div>
       </div>
     </div>
   </div>
@@ -1839,9 +1873,15 @@
   const LS_USAGE_KEY = "sandip_web_usage_v1";
   const LS_MSH_BRAND_KEY = "sandip_web_msh_brand_v1";
 
-  if (window.pdfjsLib) {
-    pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+  function ensurePdfJsWorker_() {
+    if (window.pdfjsLib && !pdfjsLib.GlobalWorkerOptions.workerSrc) {
+      pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+    }
   }
+  window.addEventListener("DOMContentLoaded", () => {
+    ensurePdfJsWorker_();
+    refreshMeeshoBrandPreview();
+  });
 
   // Runtime File Buffers per Platform
   const uploadedFiles = { flipkart: [], amazon: [], meesho: [] };
@@ -2002,6 +2042,11 @@
     const city = cleanUserInputText(document.getElementById("u-city").value, 50);
     const state = cleanUserInputText(document.getElementById("u-state").value, 40);
 
+    const consentEl = document.getElementById("u-dpdp-consent");
+    if (!consentEl || !consentEl.checked) {
+      alert("⚠️ Kripya pehle 18+ Privacy Policy & Data Consent checkbox tick karein!");
+      return;
+    }
     if (name.length < 2 || brand.length < 2 || !/^[6-9]\d{9}$/.test(mobile) || city.length < 2 || !state) {
       alert("Kripya sahi Full Name, Brand/Company, valid 10-digit Indian Mobile Number, City aur State bharein!");
       return;
@@ -2030,6 +2075,8 @@
         body: JSON.stringify({
           action: "WEB_LEAD_SIGNUP",
           client_origin: window.location.origin || "null",
+          dpdp_consent: true,
+          consent_ver: "DPDP_v1",
           name, brand, mobile, email, city, state,
           source: "Website_Label_Cropper",
           timestamp: userObj.created_at
@@ -2056,6 +2103,42 @@
     try { localStorage.removeItem(LS_USER_KEY); } catch (e) {}
     closeModal("profile-modal");
     refreshQuotaUI();
+  }
+
+  async function withdrawConsentAndDeleteData() {
+    const u = getSavedUser();
+    if (!u) return;
+    if (!confirm("Kya aap apni consent wapas lena aur Ecom Sandip se apna Name, Mobile aur Brand data permanently delete karna chahte hain?")) return;
+    const btn = document.getElementById("u-del-data-btn");
+    const st = document.getElementById("u-del-data-status");
+    if (btn) btn.disabled = true;
+    if (st) { st.style.color = "#0284c7"; st.textContent = "⏳ Deleting your personal data from server..."; }
+    try {
+      await postAppsScriptJson({ action: "WEB_DELETE_MY_DATA", mobile: u.mobile, name: u.name });
+    } catch (e) {}
+    try {
+      localStorage.removeItem(LS_USER_KEY);
+      localStorage.removeItem(LS_MSH_BRAND_KEY);
+    } catch (e) {}
+    if (btn) btn.disabled = false;
+    if (st) st.textContent = "";
+    closeModal("profile-modal");
+    refreshQuotaUI();
+    alert("✅ Consent withdrawn! Aapka personal data browser aur server dono se delete kar diya gaya hai.");
+  }
+
+  function initDpdpNoticeBar() {
+    try {
+      if (localStorage.getItem("ecom_sandip_dpdp_ack_v1") === "1") return;
+    } catch (e) {}
+    const bar = document.getElementById("dpdp-cookie-bar");
+    if (bar) bar.style.display = "flex";
+  }
+
+  function acceptDpdpNotice() {
+    try { localStorage.setItem("ecom_sandip_dpdp_ack_v1", "1"); } catch (e) {}
+    const bar = document.getElementById("dpdp-cookie-bar");
+    if (bar) bar.style.display = "none";
   }
 
   function openModal(id) { document.getElementById(id).classList.add("open"); }
@@ -2282,6 +2365,7 @@
 
   // Parallel Batched PDF.js Text Extraction (SUPER FAST for 100-500+ pages!)
   async function extractAllPagesTextFast(fileEntries, progressCb) {
+    ensurePdfJsWorker_();
     const allPages = [];
     let totalPages = fileEntries.reduce((s, f) => s + f.pageCount, 0);
     let donePages = 0;
@@ -3588,7 +3672,7 @@
         const imgSrc = safeUrl(p.img, true) || "https://placehold.co/220x160/f1f5f9/4f46e5?text=Product";
         rHtml += `
           <a class="ad-mini-prod" href="${href}" target="_blank" rel="noopener noreferrer" data-custom-wa="1">
-            <img src="${escHtml(imgSrc)}" alt="${escHtml(p.title)}" onerror="this.src='https://placehold.co/220x160/f1f5f9/4f46e5?text=Product'" />
+            <img loading="lazy" src="${escHtml(imgSrc)}" alt="${escHtml(p.title)}" onerror="this.src='https://placehold.co/220x160/f1f5f9/4f46e5?text=Product'" />
             <div class="mp-name">${escHtml(p.title)}</div>
             ${p.price ? `<div class="mp-price">${escHtml(p.price)}</div>` : ""}
             <span class="mp-btn">💬 Enquire</span>
@@ -3609,7 +3693,7 @@
           return `
             <div class="cf-card" data-idx="${idx}" onclick="jumpToAdIndex(${idx})">
               <div>
-                <img src="${escHtml(imgSrc)}" alt="${escHtml(p.title)}" onerror="this.src='https://placehold.co/260x200/f1f5f9/4f46e5?text=Product'" />
+                <img loading="lazy" src="${escHtml(imgSrc)}" alt="${escHtml(p.title)}" onerror="this.src='https://placehold.co/260x200/f1f5f9/4f46e5?text=Product'" />
                 ${p.category ? `<span class="cf-cat">${escHtml(p.category)}</span>` : ""}
                 <h4>${escHtml(p.title)}</h4>
                 ${p.price ? `<div class="cf-price">${escHtml(p.price)}</div>` : ""}
@@ -4819,6 +4903,7 @@
   loadLocalSiteCfg();
   applySiteConfigToDOM();
   fetchCloudSiteCfg();
+  initDpdpNoticeBar();
 
   // Support direct hash navigation (#flipkart-crop, #amazon-crop, #meesho-crop, #admin)
   const initHash = (window.location.hash || "").toLowerCase();

@@ -1,0 +1,28 @@
+# Ecom Sandip
+
+> Ecom Sandip provides free, 100% browser-based shipping label croppers, Meesho Brand Logo & Follow Store QR sticker tools, and Windows desktop automation software for Indian Flipkart, Amazon, and Meesho sellers.
+
+## Key Capabilities
+- **100% Privacy-First Local PDF Processing:** Shipping label PDFs are cropped locally inside the user's browser—never uploaded to external servers.
+- **Flipkart Label Cropper:** Auto-removes Tax Invoice, clean A-Z SKU sorting (ignoring QTY prefixes), and separate Single QTY & Multi-QTY PDF downloads plus SKU Summary CSV.
+- **Meesho Label Cropper + QR Sticker + Brand Logo:** Precision cut above the TAX INVOICE line, Courier-wise (Valmo, Delhivery, Shadowfax, Xpressbees) + SKU sorting or Pure SKU sorting, plus auto-fitted Brand Logo and Follow Our Store QR code stamping.
+- **Amazon Label Cropper:** Auto-removes Amazon Tax Invoice pages, prints a 3X Big Bold SKU & QTY box below every label, and separates Single & Multi-QTY PDFs.
+- **Windows Desktop Suite (.EXE) & Custom Seller Apps:** High-volume bulk processing (700+ labels in 5 seconds), thermal auto-printing, 1-Click marketplace bots, and custom warehouse workflows.
+
+## Primary Pages
+- [Home & All Tools](https://sandip2312.github.io/flipkart-amazon-meesho-label-cropper/): Main web application with Flipkart, Amazon & Meesho croppers.
+- [Flipkart Crop](https://sandip2312.github.io/flipkart-amazon-meesho-label-cropper/flipkart-crop.html): Dedicated Flipkart shipping label cropper & SKU sorter.
+- [Meesho QR Sticker Tool](https://sandip2312.github.io/flipkart-amazon-meesho-label-cropper/meesho-qr-sticker.html): Brand Logo & Follow Our Store QR code generator for Meesho labels.
+- [Meesho Label Crop & Sort](https://sandip2312.github.io/flipkart-amazon-meesho-label-cropper/meesho-crop.html): Courier-wise & SKU-wise Meesho label cropper.
+- [Amazon Label Crop](https://sandip2312.github.io/flipkart-amazon-meesho-label-cropper/amazon-crop.html): Amazon Tax Invoice remover & 3X Big Bold SKU printer.
+- [About Us](https://sandip2312.github.io/flipkart-amazon-meesho-label-cropper/about.html): About Ecom Sandip and custom e-commerce software services.
+
+## Legal & DPDP Compliance
+- [Privacy Policy](https://sandip2312.github.io/flipkart-amazon-meesho-label-cropper/privacy-policy.html): DPDP Act compliant privacy policy, consent withdrawal, and Grievance Officer details.
+- [Terms & Conditions](https://sandip2312.github.io/flipkart-amazon-meesho-label-cropper/terms.html): Terms of service for web tools and desktop software.
+- [Refund & Delivery Policy](https://sandip2312.github.io/flipkart-amazon-meesho-label-cropper/refund-policy.html): Digital delivery and refund terms.
+
+## Contact
+- WhatsApp Support: +91 9724747690
+- Email: sandiprajput2312@gmail.com
+- Location: Ahmedabad, Gujarat, India
