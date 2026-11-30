@@ -11,7 +11,7 @@
   <meta name="application-name" content="Ecom Sandip" />
   <meta name="robots" content="index, follow" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self' https:; script-src 'self' 'unsafe-inline' https://unpkg.com https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline'; img-src 'self' https: data: blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://cdnjs.cloudflare.com https://unpkg.com; worker-src 'self' blob: https://cdnjs.cloudflare.com; font-src 'self' data: https:; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests;" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' https:; script-src 'self' 'unsafe-inline' https://unpkg.com https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' https: data: blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://cdnjs.cloudflare.com https://unpkg.com; worker-src 'self' blob: https://cdnjs.cloudflare.com; font-src 'self' data: https:; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests;" />
   <meta property="og:site_name" content="Ecom Sandip" />
   <meta property="og:title" content="Ecom Sandip - Free Flipkart Label Crop &amp; Meesho QR Sticker &amp; Amazon Label Crop" />
   <meta property="og:description" content="Free browser-based PDF tools for Flipkart, Meesho &amp; Amazon sellers. Crop labels locally in seconds, sort by SKU, and generate Meesho QR stickers + Brand Logo." />
@@ -26,6 +26,10 @@
   <meta name="twitter:description" content="Free browser-based PDF tools for Flipkart, Meesho &amp; Amazon sellers. 100% local speed, SKU sort, Brand Logo &amp; Follow Store QR." />
   <meta name="twitter:image" content="https://sandip2312.github.io/flipkart-amazon-meesho-label-cropper/og-preview.png" />
   <link rel="canonical" href="https://sandip2312.github.io/flipkart-amazon-meesho-label-cropper/" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Space+Grotesk:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./premium-ui.css?v=22" />
   <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin />
   <link rel="preconnect" href="https://unpkg.com" crossorigin />
 
@@ -630,22 +634,45 @@
 </head>
 <body>
 
-<header>
-  <div id="dyn-brand-logo" class="logo" onclick="openView('home')">⚡ ECOM SANDIP</div>
-  <nav class="nav-links">
-    <button class="nav-btn-link" onclick="openView('home')">Home</button>
-    <button class="nav-btn-link" data-no-ve="1" style="color:#fde047;" onclick="scrollTo3DOffice(true)">🏢 3D Office</button>
-    <button class="nav-btn-link" onclick="openView('flipkart')">🟦 Flipkart Crop</button>
-    <button class="nav-btn-link" onclick="openView('amazon')">🟧 Amazon Crop</button>
-    <button class="nav-btn-link" onclick="openView('meesho')">🟪 Meesho Crop</button>
-    <a href="#pricing" onclick="openView('home')">Pricing</a>
-    <a href="#faq" onclick="openView('home')">FAQ</a>
-    <div id="nav-user-pill" class="user-pill" onclick="handleUserPillClick()">
-      <span id="nav-user-txt">👤 Free Login (3/Day)</span>
+<!-- PREMIUM FLOATING PILL STICKY NAVIGATION BAR -->
+<header id="es-navbar" class="es-navbar" data-no-ve="1">
+  <div id="dyn-brand-logo" class="logo" onclick="openView('home')">
+    <span class="es-logo-mark">⚡</span>
+    <span>ECOM SANDIP</span>
+  </div>
+
+  <nav class="es-nav-center" aria-label="Main Navigation">
+    <button class="es-nav-link is-active" data-spy="es-hero" onclick="openView('home')">Home</button>
+    <button class="es-nav-link" data-spy="choose-marketplace" onclick="openView('flipkart')">Flipkart Tools</button>
+    <button class="es-nav-link" onclick="openView('amazon')">Amazon Tools</button>
+    <button class="es-nav-link" onclick="openView('meesho')">Meesho Tools</button>
+    <a class="es-nav-link" data-spy="powerful-tools" href="#powerful-tools" onclick="openView('home')">Products</a>
+    <a class="es-nav-link" data-spy="pricing" href="#pricing" onclick="openView('home')">Pricing</a>
+    <a class="es-nav-link" data-spy="faq" href="#faq" onclick="openView('home')">FAQ</a>
+    <button class="es-nav-link" style="color:#fde047;" onclick="enterVirtualOfficeFull()">🏢 3D Office</button>
+  </nav>
+
+  <div class="es-nav-right">
+    <div id="nav-user-pill" class="user-pill" onclick="handleUserPillClick()" role="button" tabindex="0">
+      <span id="nav-user-txt">🔓 Free Login (3/Day)</span>
       <span id="nav-quota-badge" class="quota-badge">1/1 Free</span>
     </div>
-  </nav>
+    <button type="button" class="es-burger" onclick="toggleEsMobileMenu()" aria-label="Open Navigation Menu">☰</button>
+  </div>
 </header>
+
+<!-- ANIMATED MOBILE NAVIGATION DRAWER -->
+<div id="es-mobile-drawer" data-no-ve="1" aria-label="Mobile Menu">
+  <button type="button" class="es-mob-close" onclick="toggleEsMobileMenu(false)" aria-label="Close Menu">×</button>
+  <button class="es-mob-link" onclick="toggleEsMobileMenu(false);openView('home');"><span>🏠 Home</span><span>→</span></button>
+  <button class="es-mob-link" onclick="toggleEsMobileMenu(false);openView('flipkart');"><span>🟦 Flipkart Tools</span><span>→</span></button>
+  <button class="es-mob-link" onclick="toggleEsMobileMenu(false);openView('amazon');"><span>🟧 Amazon Tools</span><span>→</span></button>
+  <button class="es-mob-link" onclick="toggleEsMobileMenu(false);openView('meesho');"><span>🟪 Meesho Tools</span><span>→</span></button>
+  <a class="es-mob-link" href="#powerful-tools" onclick="toggleEsMobileMenu(false);openView('home');"><span>🚀 Products &amp; Suite</span><span>→</span></a>
+  <a class="es-mob-link" href="#pricing" onclick="toggleEsMobileMenu(false);openView('home');"><span>💳 Pricing &amp; Plans</span><span>→</span></a>
+  <a class="es-mob-link" href="#faq" onclick="toggleEsMobileMenu(false);openView('home');"><span>❓ FAQ</span><span>→</span></a>
+  <button class="es-mob-link" style="border-color:#fde047;color:#fde047;" onclick="toggleEsMobileMenu(false);enterVirtualOfficeFull();"><span>🏢 Enter Our 3D Virtual Office</span><span>→</span></button>
+</div>
 
 <!-- LEFT FLOATING FEATURED PRODUCT CARD (Auto-Rotates Products OR Fixed Product via Admin Panel!) -->
 <aside id="ad-rail-left" class="ad-rail-left">
@@ -672,476 +699,846 @@
 </aside>
 
 
+
 <!-- ====================================================================== -->
-<!--  VIEW 0: HOME PAGE (OUR TOOLS BIG ICONS + LANDING / SEO / PRICING)     -->
+<!--  VIEW 0: NEXT-GEN LUXURY EDITORIAL HOMEPAGE                            -->
 <!-- ====================================================================== -->
-<div id="view-home" class="view-section active">
-  <div class="hero-compact">
-    <div id="dyn-hero-badge" class="badge">🇮🇳 100% Free Online Browser Cropper + Windows .EXE Automation Suite</div>
-    <h1 id="dyn-hero-title">Ecom Sandip — Free Flipkart Label Crop, Meesho QR Sticker &amp; Amazon Label Crop</h1>
-    <p id="dyn-hero-sub">Online bina login ke rozana <strong>1 baar free crop</strong> karein, aur 1-time free ID banakar <strong>3 baar/day</strong> crop karein — 100% offline browser speed ke sath!</p>
+<div id="view-home" class="view-section active" data-no-ve="1">
 
-  </div>
+  <!-- 1. FULL-SCREEN CINEMATIC HERO SECTION -->
+  <section id="es-hero" class="es-hero">
+    <div class="es-hero-grid-bg"></div>
+    <div class="es-hero-inner">
+      <div>
+        <div class="es-eyebrow"><span class="es-live-dot"></span> NEXT-GEN INDIAN E-COMMERCE AUTOMATION SUITE</div>
+        <h1 id="es-hero-title" class="es-hero-title">THE FUTURE OF E-COMMERCE AUTOMATION</h1>
+        <p id="es-hero-sub" class="es-hero-sub">One Powerful Suite. Three Marketplaces. Unlimited Possibilities.</p>
+        <p id="es-hero-support" class="es-hero-support">Smart Label Processing, Seller Automation &amp; Custom Software Solutions – Everything Your Warehouse Needs.</p>
 
-
-
-  <!-- DIRECT LIVE INTERACTIVE 3D VIRTUAL OFFICE & SMART WAREHOUSE (AUTO-OPEN PREVIEW + VOICE!) -->
-  <div id="vo3d-section" data-no-ve="1">
-    <div id="vo3d-overlay" aria-label="Ecom Sandip Live 3D Virtual Office">
-      <div id="vo3d-canvas-wrap"></div>
-
-      <!-- Smooth Loading Screen -->
-      <div id="vo3d-loader">
-        <div class="vo3d-spinner"></div>
-        <h2 style="font-size:1.22rem;font-weight:900;margin-bottom:5px;">🏢 Loading SANDIP ECOMM SANDIP 3D Office…</h2>
-        <p id="vo3d-loader-msg" style="color:#94a3b8;font-size:0.86rem;max-width:420px;">Opening Reception, Flipkart/Amazon/Meesho Departments &amp; Live Smart Warehouse…</p>
-      </div>
-
-      <!-- Top HUD Bar -->
-      <div class="vo3d-hud-top">
-        <div class="vo3d-pill-brand">
-          <span style="color:#38bdf8;">⚡ SANDIP ECOMM SANDIP</span>
-          <span style="font-size:0.66rem;background:#16a34a;color:#fff;padding:2px 7px;border-radius:999px;">LIVE 3D</span>
+        <!-- 3 Exclusive Hero Buttons (#1 Magnetic Gradient, #2 Liquid Fill, #3 Animated Neon Border) -->
+        <div class="es-hero-ctas">
+          <a href="#powerful-tools" class="es-btn btn-es-magnetic js-magnetic">
+            <span>EXPLORE THE SUITE</span>
+            <span class="es-arrow">→</span>
+          </a>
+          <a href="#choose-marketplace" class="es-btn btn-es-liquid">
+            <span>TRY FREE LABEL CROPPER</span>
+            <span class="es-arrow">↗</span>
+          </a>
+          <a href="#feel-automation" class="es-btn btn-es-neon">
+            <span class="es-neon-inner"><span>DISCOVER AUTOMATION</span> <span class="es-arrow">✦</span></span>
+          </a>
         </div>
-        <div class="vo3d-hud-btns">
-          <button type="button" id="vo3d-voice-btn" class="vo3d-top-btn" onclick="vo3dAction('toggle_voice')">🔊 Voice ON</button>
-          <button type="button" class="vo3d-top-btn" onclick="vo3dAction('reception')">🏢 Reception</button>
-          <button type="button" class="vo3d-top-btn" onclick="vo3dAction('visit','warehouse')">📦 Warehouse</button>
-          <button type="button" class="vo3d-top-btn" onclick="vo3dAction('zoom',-3)" title="Zoom In">➕</button>
-          <button type="button" class="vo3d-top-btn" onclick="vo3dAction('zoom',3)" title="Zoom Out">➖</button>
-          <button type="button" id="vo3d-fs-btn" class="vo3d-top-btn fs-btn" onclick="toggleVirtualOfficeFullscreen()">⛶ Full Screen</button>
-          <button type="button" class="vo3d-top-btn vo3d-hide-in-fs" onclick="document.getElementById('sec-tools-hub').scrollIntoView({behavior:'smooth'})">⬇️ Free Tools</button>
+
+        <div class="es-hero-trust-row">
+          <div class="es-trust-stat"><strong>100% Local</strong><span>Zero PDF Server Upload</span></div>
+          <div class="es-trust-stat"><strong>3 Marketplaces</strong><span>Flipkart · Amazon · Meesho</span></div>
+          <div class="es-trust-stat"><strong>700+ Labels</strong><span>High-Speed Thermal Crop</span></div>
+          <div class="es-trust-stat"><strong>Custom Apps</strong><span>Built for Your Warehouse</span></div>
         </div>
       </div>
 
-      <!-- Tap to Enable Voice Pill (Shown until visitor's first click/tap unlocks browser audio!) -->
-      <button type="button" id="vo3d-voice-unlock" onclick="vo3dAction('unlock_voice')">🔊 Tap to Hear Receptionist Voice</button>
+      <!-- Right 3D Thermal Printer + Moving Shipping Labels Visualization -->
+      <div class="es-hero-stage" aria-hidden="true">
+        <div class="es-stage-orb"></div>
 
-      <!-- Floating Welcome / Status Card -->
-      <div id="vo3d-top-card">
-        <div id="vo3d-card-eye">WELCOME</div>
-        <div id="vo3d-card-title">Welcome to ECOMM SANDIP</div>
-        <div id="vo3d-card-sub">Namaste! Welcome to our E-Commerce Automation Office.</div>
-      </div>
-
-      <!-- Skip Intro / Skip Walk Button -->
-      <button type="button" id="vo3d-skip-btn">Skip Intro ↗</button>
-
-      <!-- SCENE 2: Receptionist Greeting & 8 Interactive Department Buttons -->
-      <div id="vo3d-reception-menu">
-        <div class="vo3d-rec-eyebrow">👩‍💼 RECEPTIONIST</div>
-        <div class="vo3d-rec-title">Hello! Which Department Would You Like to Visit?</div>
-        <div class="vo3d-rec-sub">Click any department — our Receptionist will speak &amp; guide you there!</div>
-        <div class="vo3d-dept-grid">
-          <button type="button" class="vo3d-dept-btn" onclick="vo3dAction('visit','flipkart')">
-            <span>1. 🟦 Flipkart Automation</span>
-            <span class="sub-d">Thermal Crop • Seller API • FM Scan</span>
-          </button>
-          <button type="button" class="vo3d-dept-btn" onclick="vo3dAction('visit','amazon')">
-            <span>2. 🟧 Amazon Automation</span>
-            <span class="sub-d">3X Bold SKU • Easy Ship 3K+ Bot</span>
-          </button>
-          <button type="button" class="vo3d-dept-btn" onclick="vo3dAction('visit','meesho')">
-            <span>3. 🟪 Meesho Automation</span>
-            <span class="sub-d">700+ Crop • Brand Logo &amp; Store QR</span>
-          </button>
-          <button type="button" class="vo3d-dept-btn" onclick="vo3dAction('visit','custom')">
-            <span>4. 👑 Custom Software</span>
-            <span class="sub-d">Boss Cabin • Tailor-Made Apps</span>
-          </button>
-          <button type="button" class="vo3d-dept-btn" onclick="vo3dAction('visit','pricing')">
-            <span>5. 💳 Pricing &amp; Plans</span>
-            <span class="sub-d">Wallet ₹0.20 • ₹499/mo • Yearly</span>
-          </button>
-          <button type="button" class="vo3d-dept-btn" onclick="vo3dAction('visit','support')">
-            <span>6. 🎧 Demo &amp; Support</span>
-            <span class="sub-d">Free Setup • WhatsApp 9724747690</span>
-          </button>
-          <button type="button" class="vo3d-dept-btn" onclick="vo3dAction('visit','warehouse')">
-            <span>7. 📦 Visit Warehouse</span>
-            <span class="sub-d">Live LED Packing &amp; Courier Trucks</span>
-          </button>
-          <button type="button" class="vo3d-dept-btn" onclick="vo3dAction('visit','wms')">
-            <span>8. 📊 WMS System</span>
-            <span class="sub-d">Barcode Rack Picking &amp; Inventory</span>
-          </button>
+        <div class="es-float-card es-fc-1">
+          <span style="width:28px;height:28px;border-radius:8px;background:#2563eb;display:inline-flex;align-items:center;justify-content:center;">🟦</span>
+          <div><div style="font-size:0.75rem;">Flipkart E-Kart</div><div style="font-size:0.65rem;color:#93c5fd;">Single + Multi Split</div></div>
         </div>
-        <div style="margin-top:8px;display:flex;gap:7px;flex-wrap:wrap;">
-          <button type="button" class="vo3d-btn vo3d-btn-soft" style="flex:1;padding:7px 9px;font-size:0.75rem;" onclick="vo3dAction('exit')">🏁 Office Exit &amp; Free Demo</button>
-          <button type="button" class="vo3d-btn vo3d-btn-ghost" style="padding:7px 9px;font-size:0.75rem;" onclick="document.getElementById('vo3d-reception-menu').style.display='none'">🚶 Free Roam</button>
+        <div class="es-float-card es-fc-2">
+          <span style="width:28px;height:28px;border-radius:8px;background:#ea580c;display:inline-flex;align-items:center;justify-content:center;">🟧</span>
+          <div><div style="font-size:0.75rem;">Amazon Easy Ship</div><div style="font-size:0.65rem;color:#fdba74;">3X Big Bold SKU</div></div>
         </div>
-      </div>
+        <div class="es-float-card es-fc-3">
+          <span style="width:28px;height:28px;border-radius:8px;background:#9333ea;display:inline-flex;align-items:center;justify-content:center;">🟪</span>
+          <div><div style="font-size:0.75rem;">Meesho QR + Logo</div><div style="font-size:0.65rem;color:#f9a8d4;">Courier + SKU Sort</div></div>
+        </div>
+        <div class="es-float-card es-fc-4">
+          <span style="width:28px;height:28px;border-radius:8px;background:#10b981;display:inline-flex;align-items:center;justify-content:center;">🛡️</span>
+          <div><div style="font-size:0.75rem;">Offline PDF Engine</div><div style="font-size:0.65rem;color:#86efac;">100% Buyer Privacy</div></div>
+        </div>
 
-      <!-- SCENES 3–8: Dynamic Department Information Popup -->
-      <div id="vo3d-dept-popup">
-        <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;">
-          <div>
-            <span id="vo3d-pop-badge" class="vo3d-pop-badge" style="background:#2563eb;">DEPARTMENT</span>
-            <h3 id="vo3d-pop-title">Department</h3>
-          </div>
-          <button type="button" onclick="vo3dAction('close_popup')" style="background:#f1f5f9;border:none;width:30px;height:30px;border-radius:50%;font-size:1.1rem;cursor:pointer;font-weight:800;">×</button>
-        </div>
-        <p id="vo3d-pop-sub"></p>
-        <div id="vo3d-pop-body"></div>
-        <div id="vo3d-pop-actions" class="vo3d-pop-actions"></div>
-      </div>
-
-      <!-- Virtual Touch Joystick (Mobile / Touch Movement) -->
-      <div id="vo3d-joystick" title="Drag to Walk"><div id="vo3d-joy-knob"></div></div>
-
-      <!-- Desktop Controls Hint -->
-      <div class="vo3d-ctrl-hint">🖱️ Drag: Rotate &nbsp;|&nbsp; WASD/Arrows: Walk &nbsp;|&nbsp; Click Room to Visit &nbsp;|&nbsp; ⛶ Full Screen for Scroll Zoom</div>
-
-      <!-- WebGL Unsupported Clean Alternative 2D Interactive Office Map -->
-      <div id="vo3d-fallback">
-        <div style="max-width:860px;margin:0 auto;background:#fff;border:1.5px solid #cbd5e1;border-radius:18px;padding:24px;">
-          <h2 style="color:#0f172a;margin-bottom:6px;">🏢 SANDIP ECOMM SANDIP — Interactive Office Directory</h2>
-          <p style="color:#475569;font-size:0.88rem;margin-bottom:16px;">Aapke browser me WebGL 3D disabled hai, isliye humne fast Interactive Office Map open kiya hai:</p>
-          <div class="vo3d-dept-grid" style="gap:10px;">
-            <button type="button" class="vo3d-dept-btn" onclick="openView('flipkart');"><span>1. 🟦 Flipkart Automation</span><span class="sub-d">Open Flipkart Label Cropper →</span></button>
-            <button type="button" class="vo3d-dept-btn" onclick="openView('amazon');"><span>2. 🟧 Amazon Automation</span><span class="sub-d">Open Amazon 3X Big SKU Cropper →</span></button>
-            <button type="button" class="vo3d-dept-btn" onclick="openView('meesho');"><span>3. 🟪 Meesho Automation</span><span class="sub-d">Open Meesho Crop + QR + Logo →</span></button>
-            <a class="vo3d-dept-btn" style="text-decoration:none;" href="https://wa.me/919724747690?text=Hello%20Sandip!%20Mujhe%20Custom%20Software%20ke%20baare%20me%20baat%20karni%20hai." target="_blank" rel="noopener noreferrer"><span>4. 👑 Custom Software Cabin</span><span class="sub-d">Contact on WhatsApp →</span></a>
-            <button type="button" class="vo3d-dept-btn" onclick="document.getElementById('pricing').scrollIntoView({behavior:'smooth'});"><span>5. 💳 Pricing &amp; Plans</span><span class="sub-d">Wallet ₹0.20 • ₹499/mo • Yearly →</span></button>
-            <a class="vo3d-dept-btn" style="text-decoration:none;" href="https://wa.me/919724747690?text=Hello%20Sandip!%20Mujhe%20Live%20Demo%20aur%20Warehouse%20WMS%20details%20chahiye." target="_blank" rel="noopener noreferrer"><span>6–8. 📦 Warehouse, WMS &amp; Support</span><span class="sub-d">Get Live Demo on WhatsApp →</span></a>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- ATTRACTIVE HIGHLIGHT ICON CARDS (SPEED • CUSTOM SELLER APP • 1-CLICK BOT • SUPPORT) -->
-  <div id="sec-highlights" class="hl-strip-wrap">
-    <div class="hl-strip-grid">
-      <div class="hl-pill-card" onclick="openView('meesho')">
-        <div class="hl-ico-badge hl-ico-1">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
-        </div>
-        <div>
-          <div class="hl-val">700+ Labels / 5 Sec</div>
-          <div class="hl-lbl">100% Offline Fast Speed</div>
-        </div>
-      </div>
-
-      <div class="hl-pill-card featured-hl" onclick="document.getElementById('custom-app').scrollIntoView({behavior:'smooth'})">
-        <span class="hl-hot-tag">🔥 CUSTOMIZED</span>
-        <div class="hl-ico-badge hl-ico-2">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
-        </div>
-        <div>
-          <div class="hl-val">Custom Seller App</div>
-          <div class="hl-lbl">Aapke Workflow Ke Hisaab Se</div>
-        </div>
-      </div>
-
-      <div class="hl-pill-card" onclick="document.getElementById('download-steps').scrollIntoView({behavior:'smooth'})">
-        <div class="hl-ico-badge hl-ico-3">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="10" rx="2"/><circle cx="12" cy="5" r="2"/><path d="M12 7v4"/><line x1="8" y1="16" x2="8" y2="16"/><line x1="16" y1="16" x2="16" y2="16"/></svg>
-        </div>
-        <div>
-          <div class="hl-val">1-Click 3-Platform Bot</div>
-          <div class="hl-lbl">Flipkart API • Amazon • Meesho</div>
-        </div>
-      </div>
-
-      <div class="hl-pill-card" onclick="window.open('https://wa.me/919724747690?text=Hello%20Sandip!%20Mujhe%20software%20ke%20baare%20me%20details%20chahiye.','_blank','noopener,noreferrer')">
-        <div class="hl-ico-badge hl-ico-4">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
-        </div>
-        <div>
-          <div class="hl-val">Direct WhatsApp Help</div>
-          <div class="hl-lbl">Auto Crash Screenshot Support</div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- OUR TOOLS BIG CLICKABLE CARDS (Matches Screenshot 2!) -->
-  <div id="sec-tools-hub" class="tools-hub">
-    <div class="tools-hdr">
-      <h2>Our Tools</h2>
-      <div class="sub">Designed for daily packing-desk workflows. Click any platform below to open the cropper:</div>
-
-      <div class="tools-grid">
-        <!-- 1. FLIPKART CROP -->
-        <div class="tool-big-card fk-card" onclick="openView('flipkart')">
-          <span class="tag-chip" style="background:#eff6ff;color:#1d4ed8;">Single + Multi Alag</span>
-          <div>
-            <div class="tool-icon-box fk-ico">
-              <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2v14a2 2 0 0 0 2 2h14"/><path d="M18 22V8a2 2 0 0 0-2-2H2"/></svg>
+        <div class="es-printer-rig">
+          <div class="es-printer-body">
+            <div class="es-printer-top">
+              <span class="es-printer-brand">ECOM SANDIP · THERMAL 4×6</span>
+              <span class="es-printer-leds">
+                <i style="background:#22c55e;box-shadow:0 0 8px #22c55e;"></i>
+                <i style="background:#38bdf8;box-shadow:0 0 8px #38bdf8;"></i>
+              </span>
             </div>
-            <h3>Flipkart Crop</h3>
-            <p>Crop Flipkart shipping label PDFs, auto-remove Tax Invoice, SKU-wise A-Z sorting, and auto-download <strong>Single QTY</strong> &amp; <strong>Multi-QTY</strong> separate PDFs.</p>
+            <div class="es-printer-slot"><div class="es-printer-laser"></div></div>
           </div>
-          <div class="tool-open-link fk-link">Open Tool →</div>
-        </div>
-
-        <!-- 2. AMAZON CROP -->
-        <div class="tool-big-card amz-card" onclick="openView('amazon')">
-          <span class="tag-chip" style="background:#fff7ed;color:#c2410c;">3X Big Bold SKU</span>
-          <div>
-            <div class="tool-icon-box amz-ico">
-              <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+          <div class="es-extrude-window">
+            <div class="es-printed-label">
+              <div class="es-lbl-hdr"><span>⚡ SMART CROP READY</span><span style="color:#2563eb;">4×6 IN</span></div>
+              <div class="es-lbl-barcode"></div>
+              <div style="font-size:0.66rem;color:#475569;margin-bottom:6px;display:flex;justify-content:space-between;">
+                <span><strong>TAX INVOICE:</strong> REMOVED</span>
+                <span><strong>SORT:</strong> A→Z</span>
+              </div>
+              <div class="es-lbl-sku">SKU: SPICE-COMBO-500G · [ QTY: 2 ]</div>
             </div>
-            <h3>Amazon Crop</h3>
-            <p>Auto-remove Amazon Tax Invoices, print <strong>3X Big Bold SKU &amp; QTY</strong> below every label, SKU-wise sort, and separate Single &amp; Multi-QTY PDF downloads.</p>
           </div>
-          <div class="tool-open-link amz-link">Open Tool →</div>
-        </div>
-
-        <!-- 3. MEESHO CROP + QR + LOGO -->
-        <div class="tool-big-card msh-card" onclick="openView('meesho')">
-          <span class="tag-chip" style="background:#fdf2f8;color:#9d174d;">Logo + QR + Courier Sort</span>
-          <div>
-            <div class="tool-icon-box msh-ico">
-              <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3z"/><path d="M18 18h3v3h-3z"/><path d="M14 20h2"/></svg>
-            </div>
-            <h3>Meesho Crop + QR + Logo</h3>
-            <p>Crop Meesho labels at lightning speed with <strong>Courier + SKU Sort</strong> or <strong>Pure SKU Sort</strong>, plus optional custom <strong>Brand Logo &amp; Store Follow QR</strong>.</p>
-          </div>
-          <div class="tool-open-link msh-link">Open Tool →</div>
-        </div>
-      </div>
-
-      <div style="margin-top:20px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; background:#f8fafc; border:1px solid #e2e8f0; border-radius:12px; padding:12px 16px;">
-        <div style="font-size:0.9rem; font-weight:700; color:#1e293b;">
-          🚀 500–3,000+ Daily Orders? Download Unlimited <strong>Windows Desktop .EXE</strong> (1-Click Flipkart API + Amazon Easy Ship Bot + Meesho Bot + Thermal Auto-Print!)
-        </div>
-        <div style="display:flex; gap:8px; flex-wrap:wrap;">
-          <a class="btn btn-primary" style="padding:8px 16px;font-size:0.86rem;" href="https://github.com/Sandip2312/flipkart-amazon-meesho-label-cropper/releases/download/v1.0/Sandip_Ecom_Master_Suite.exe" download="Sandip_Ecom_Master_Suite.exe">⬇️ Download Windows .EXE</a>
-          <a class="btn btn-wa" style="padding:8px 14px;font-size:0.86rem;" href="https://wa.me/919724747690?text=Hello!%20Mujhe%20Sandip%20E-Com%20Master%20Suite%20ke%20baare%20me%20jankari%20chahiye." target="_blank" rel="noopener noreferrer">💬 WhatsApp: 9724747690</a>
         </div>
       </div>
     </div>
-  </div>
 
-
-  <!-- 3D CIRCULAR ROTATING "OUR PRODUCTS" CAROUSEL (Gol-Gol Coverflow Style!) -->
-  <section id="products-carousel-sec" class="prod-showcase-sec" style="padding-top:26px;padding-bottom:44px;">
-    <h2 class="sec-title">Our <span style="color:var(--indigo);">Products</span></h2>
-    <p class="sec-sub" style="margin-bottom:8px;">Interested in any product? Tap to enquire directly on WhatsApp!</p>
-
-    <div class="cf-stage-wrap" id="cf-stage-wrap" onmouseenter="stopAdsRotation()" onmouseleave="startAdsRotation()">
-      <div id="cf-track" class="cf-track"></div>
-    </div>
-
-    <div class="prod-ctrl-bar">
-      <button class="car-arrow" onclick="rotateAdsManual(-1)" title="Previous Product">←</button>
-      <a id="cf-center-wa-pill" class="cf-nav-pill" href="https://wa.me/919724747690?text=Hello%20Sandip!%20Mujhe%20aapke%20products%20ke%20baare%20me%20enquiry%20karni%20hai." target="_blank" rel="noopener noreferrer">💬 +91 9724747690</a>
-      <button class="car-arrow" onclick="rotateAdsManual(1)" title="Next Product">→</button>
-    </div>
-    <div style="text-align:center;margin-top:12px;display:flex;justify-content:center;align-items:center;gap:10px;flex-wrap:wrap;">
-      <span id="car-timer-pill" class="car-timer-pill">⏱️ Auto-rotates every 4s</span>
-      <a class="btn btn-wa js-advertise-wa" style="padding:8px 16px;font-size:0.84rem;" href="https://wa.me/919724747690?text=Hello%20Sandip!%20Mujhe%20aapki%20website%20par%20apne%20products%20ki%20Ads%20run%20karwani%20hai.%20Please%20details%20batayein." target="_blank" rel="noopener noreferrer">📢 Apne Product Ki Ad Lagwayein (WhatsApp)</a>
+    <div class="es-hero-bottom">
+      <a href="#choose-marketplace" class="btn-es-scroll">
+        <span class="es-mouse-ico"></span>
+        <span>SCROLL TO EXPLORE</span>
+      </a>
     </div>
   </section>
 
-  <!-- COMPETITOR COMPARISON TABLE -->
-  <section id="compare" class="lp-sec" style="background:#eef2f6; max-width:none;">
-    <div style="max-width:1160px; margin:0 auto;">
-      <h2 class="sec-title">Why Sellers Choose Ecom Sandip</h2>
-      <p class="sec-sub">Online crop bhi 100% browser ke andar hota hai (Zero Data Upload), aur Desktop .EXE me full automation + custom features milte hain.</p>
-      <div class="cmp-wrap">
-        <table class="cmp">
-          <thead>
-            <tr>
-              <th>Feature / Benefit</th>
-              <th>Other Online Crop Websites</th>
-              <th>Paid Extensions / Heavy OMS</th>
-              <th class="hl">⚡ Ecom Sandip</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td><strong>100% Privacy &amp; Instant Speed</strong></td>
-              <td class="bad">Uploads buyer PDFs to server / slow</td>
-              <td>Cloud stored</td>
-              <td class="hl good">✓ 100% Local Processing (Zero Upload)</td>
-            </tr>
-            <tr>
-              <td><strong>Single &amp; Multi-QTY Separate PDFs</strong></td>
-              <td class="bad">Mixed together</td>
-              <td>Limited</td>
-              <td class="hl good">✓ Auto 2 Files (Single Alag + Multi Alag)</td>
-            </tr>
-            <tr>
-              <td><strong>Meesho Brand Logo + Follow Store QR</strong></td>
-              <td class="bad">✗ Not Available</td>
-              <td>Extra paid add-on</td>
-              <td class="hl good">✓ Built-in Free in Web &amp; Desktop App</td>
-            </tr>
-            <tr>
-              <td><strong>Flipkart API + Amazon 3K+ Bot + Meesho Bot</strong></td>
-              <td class="bad">✗ Only Manual Crop</td>
-              <td>Separate charges per platform</td>
-              <td class="hl good">✓ All 3 Included in Windows .EXE</td>
-            </tr>
-            <tr>
-              <td><strong>Custom App as per Seller Workflow</strong></td>
-              <td class="bad">✗ Fixed website</td>
-              <td class="bad">✗ Enterprise budgets only</td>
-              <td class="hl good">✓ 100% Customizable for Your Warehouse!</td>
-            </tr>
-            <tr>
-              <td><strong>Direct Support &amp; Auto Crash Screenshot</strong></td>
-              <td class="bad">No support</td>
-              <td>Slow email ticket</td>
-              <td class="hl good">✓ Direct WhatsApp (9724747690)</td>
-            </tr>
-          </tbody>
-        </table>
+  <!-- EDITORIAL MARQUEE RIBBON -->
+  <div class="es-marquee" aria-hidden="true">
+    <div class="es-marquee-track">
+      <span>⚡ ECOM SANDIP AUTOMATION SUITE</span>
+      <span>✦ FLIPKART THERMAL LABEL CROP</span>
+      <span>✦ AMAZON 3X BIG BOLD SKU</span>
+      <span>✦ MEESHO BRAND LOGO &amp; STORE QR</span>
+      <span>✦ SINGLE &amp; MULTI-QTY SEPARATION</span>
+      <span>✦ 100% LOCAL BROWSER PROCESSING</span>
+      <span>✦ CUSTOM SELLER SOFTWARE</span>
+      <span>⚡ ECOM SANDIP AUTOMATION SUITE</span>
+      <span>✦ FLIPKART THERMAL LABEL CROP</span>
+      <span>✦ AMAZON 3X BIG BOLD SKU</span>
+      <span>✦ MEESHO BRAND LOGO &amp; STORE QR</span>
+      <span>✦ SINGLE &amp; MULTI-QTY SEPARATION</span>
+      <span>✦ 100% LOCAL BROWSER PROCESSING</span>
+      <span>✦ CUSTOM SELLER SOFTWARE</span>
+    </div>
+  </div>
+
+  <!-- 2. "CHOOSE YOUR MARKETPLACE" — REFERENCE VIDEO "PICK A SILK" LUXURY POSTER CARDS -->
+  <section id="choose-marketplace" class="es-sec es-sec-pearl">
+    <div class="es-container">
+      <div class="es-sec-head es-reveal">
+        <span class="es-sec-kicker">INTERACTIVE PLATFORM SHOWCASE</span>
+        <h2 class="es-sec-h2">CHOOSE YOUR MARKETPLACE</h2>
+        <p class="es-sec-lead">Select your selling channel to launch our zero-upload, instant browser label cropper with SKU sorting and packing-desk intelligence.</p>
+      </div>
+
+      <div id="sec-tools-hub" class="es-mp-grid">
+        <!-- FLIPKART POSTER CARD -->
+        <article class="es-mp-card es-mp-fk js-tilt es-reveal" onclick="openView('flipkart')">
+          <div class="es-mp-bg-word">FLIPKART</div>
+          <div class="es-mp-top">
+            <span class="es-mp-badge">🟦 E-KART · STD</span>
+            <span style="font-size:0.78rem;font-weight:800;color:#fde047;">Single + Multi Alag</span>
+          </div>
+          <div class="es-mp-visual">
+            <div class="es-mini-label-mock">
+              <div style="display:flex;justify-content:space-between;font-size:0.64rem;font-weight:900;color:#1d4ed8;border-bottom:1.5px solid #0f172a;padding-bottom:4px;">
+                <span>FLIPKART LABEL</span><span>PREPAID</span>
+              </div>
+              <div class="es-lbl-barcode" style="height:24px;margin:7px 0;"></div>
+              <div style="background:#eff6ff;border:1px solid #93c5fd;border-radius:6px;padding:5px;font-size:0.68rem;font-weight:900;color:#1e3a8a;text-align:center;">
+                SKU A→Z · 2 SEPARATE PDFs
+              </div>
+            </div>
+          </div>
+          <div class="es-mp-foot">
+            <h3>FLIPKART</h3>
+            <p>Auto-remove Tax Invoice, clean SKU-wise A-Z sorting, and auto-download separate <strong>Single QTY</strong> &amp; <strong>Multi-QTY</strong> PDFs.</p>
+            <button type="button" class="es-btn btn-es-plat-fk" style="width:100%;" onclick="event.stopPropagation();openView('flipkart');">
+              <span>EXPLORE FLIPKART TOOLS</span>
+              <span class="es-arrow">→</span>
+            </button>
+          </div>
+        </article>
+
+        <!-- AMAZON POSTER CARD -->
+        <article class="es-mp-card es-mp-amz js-tilt es-reveal es-reveal-delay-1" onclick="openView('amazon')">
+          <div class="es-mp-bg-word">AMAZON</div>
+          <div class="es-mp-top">
+            <span class="es-mp-badge">🟧 EASY SHIP</span>
+            <span style="font-size:0.78rem;font-weight:800;color:#fde047;">3X Big Bold SKU</span>
+          </div>
+          <div class="es-mp-visual">
+            <div class="es-mini-label-mock">
+              <div style="display:flex;justify-content:space-between;font-size:0.64rem;font-weight:900;color:#c2410c;border-bottom:1.5px solid #0f172a;padding-bottom:4px;">
+                <span>AMAZON SHIPPING</span><span>ATS</span>
+              </div>
+              <div class="es-lbl-barcode" style="height:22px;margin:6px 0;"></div>
+              <div style="background:#fef3c7;border:1.5px solid #0f172a;border-radius:6px;padding:5px;font-size:0.72rem;font-weight:900;color:#991b1b;text-align:center;">
+                SKU: MASALA-500G<br/>QTY: 3 [ MULTI-QTY ]
+              </div>
+            </div>
+          </div>
+          <div class="es-mp-foot">
+            <h3>AMAZON</h3>
+            <p>Strip Amazon Tax Invoices automatically, stamp <strong>3X Big Bold SKU &amp; QTY</strong> under every label, and split Single &amp; Multi-QTY PDFs.</p>
+            <button type="button" class="es-btn btn-es-plat-amz" style="width:100%;" onclick="event.stopPropagation();openView('amazon');">
+              <span>EXPLORE AMAZON TOOLS</span>
+              <span class="es-arrow">→</span>
+            </button>
+          </div>
+        </article>
+
+        <!-- MEESHO POSTER CARD -->
+        <article class="es-mp-card es-mp-msh js-tilt es-reveal es-reveal-delay-2" onclick="openView('meesho')">
+          <div class="es-mp-bg-word">MEESHO</div>
+          <div class="es-mp-top">
+            <span class="es-mp-badge">🟪 VALMO · DELHIVERY</span>
+            <span style="font-size:0.78rem;font-weight:800;color:#fbcfe8;">Logo + Store QR</span>
+          </div>
+          <div class="es-mp-visual">
+            <div class="es-mini-label-mock">
+              <div style="display:flex;justify-content:space-between;font-size:0.64rem;font-weight:900;color:#7e22ce;border-bottom:1.5px solid #0f172a;padding-bottom:4px;">
+                <span>MEESHO LABEL</span><span>VALMO</span>
+              </div>
+              <div class="es-lbl-barcode" style="height:20px;margin:6px 0;"></div>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:4px;border-top:1.5px solid #0f172a;padding-top:5px;font-size:0.62rem;font-weight:900;text-align:center;">
+                <span style="background:#f3e8ff;padding:4px;border-radius:4px;color:#6b21a8;">🎨 BRAND LOGO</span>
+                <span style="background:#fdf2f8;padding:4px;border-radius:4px;color:#9d174d;">▣ FOLLOW QR</span>
+              </div>
+            </div>
+          </div>
+          <div class="es-mp-foot">
+            <h3>MEESHO</h3>
+            <p>Ultra-fast vector cropping with <strong>Courier + SKU Sort</strong> or <strong>Pure SKU Sort</strong>, plus custom <strong>Brand Logo &amp; Store QR</strong>.</p>
+            <button type="button" class="es-btn btn-es-plat-msh" style="width:100%;" onclick="event.stopPropagation();openView('meesho');">
+              <span>EXPLORE MEESHO TOOLS</span>
+              <span class="es-arrow">→</span>
+            </button>
+          </div>
+        </article>
       </div>
     </div>
   </section>
 
-  <!-- CUSTOM SOFTWARE BANNER -->
-  <section id="custom-app" class="lp-sec">
-    <div class="custom-banner">
-      <div style="text-align:center; max-width:820px; margin:0 auto;">
-        <div class="badge" style="background:rgba(253,224,71,0.16); color:#fde047; border-color:rgba(253,224,71,0.4);">🛠️ 100% CUSTOMIZED SOFTWARE — AAPKE BUSINESS KE HISAAB SE</div>
-        <h2 style="font-size:clamp(1.5rem,3vw,2.2rem); font-weight:800; margin-bottom:8px;">Hum Customer Ke Hisaab Se App Customize Karke Dete Hain!</h2>
-        <p style="color:#cbd5e1; font-size:0.96rem;">Custom label layout, combo SKU mapping, warehouse rack numbers, custom Excel/Tally reports ya multi-account automation bots — jo chahiye wahi banwa lein.</p>
+  <!-- 3. "TRY THE WORKFLOW" — INTERACTIVE SAMPLE DEMO ("TRY THE LOOK" INSPIRATION!) -->
+  <section id="try-workflow" class="es-sec es-sec-white">
+    <div class="es-container">
+      <div class="es-sec-head es-reveal">
+        <span class="es-sec-kicker">INTERACTIVE PREVIEW EXPERIENCE</span>
+        <h2 class="es-sec-h2">TRY THE WORKFLOW</h2>
+        <p class="es-sec-lead">Explore how Ecom Sandip transforms raw A4 marketplace PDFs into sorted, thermal-ready labels — then launch the real browser processor with your actual PDF.</p>
       </div>
-      <div class="custom-grid">
-        <div class="custom-pill">
-          <div class="cp-ico" style="background:linear-gradient(135deg,#ec4899,#f43f5e);">
-            <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>
+
+      <div class="es-wf-shell es-reveal">
+        <!-- Interactive Visual Preview Stage -->
+        <div class="es-wf-stage">
+          <div>
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+              <span style="font-size:0.7rem;font-weight:900;letter-spacing:0.1em;color:#4f46e5;background:#eef2ff;padding:4px 10px;border-radius:999px;">INTERACTIVE SAMPLE PREVIEW</span>
+              <span style="font-size:0.72rem;font-weight:700;color:#64748b;">Real PDFs process 100% locally in your browser</span>
+            </div>
+            <div class="es-wf-tabs">
+              <button type="button" class="es-wf-tab active" data-wf-mp="flipkart" onclick="esSetWfMarketplace('flipkart')">🟦 Flipkart</button>
+              <button type="button" class="es-wf-tab" data-wf-mp="amazon" onclick="esSetWfMarketplace('amazon')">🟧 Amazon</button>
+              <button type="button" class="es-wf-tab" data-wf-mp="meesho" onclick="esSetWfMarketplace('meesho')">🟪 Meesho</button>
+            </div>
           </div>
-          <h4>Custom Label Design</h4>
-          <p>Apna Brand Logo, Thank-You note, WhatsApp QR, 3X Bold SKU/QTY box ya custom thermal size.</p>
-        </div>
-        <div class="custom-pill">
-          <div class="cp-ico" style="background:linear-gradient(135deg,#f59e0b,#ea580c);">
-            <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+
+          <div id="es-wf-canvas" class="es-wf-canvas"></div>
+
+          <div>
+            <div id="es-wf-status" style="font-size:0.8rem;font-weight:800;color:#1e293b;background:#fff;border:1px solid #cbd5e1;border-radius:10px;padding:9px 12px;"></div>
+            <div class="es-wf-controls">
+              <button type="button" id="wf-tog-sku" class="es-wf-chip-toggle on" onclick="esToggleWfOpt('skuSort')">✓ SKU Sorting</button>
+              <button type="button" id="wf-tog-multi" class="es-wf-chip-toggle on" onclick="esToggleWfOpt('sepMulti')">✓ Single &amp; Multi Split</button>
+              <button type="button" id="wf-tog-qr" class="es-wf-chip-toggle on" style="display:none;" onclick="esToggleWfOpt('brandQr')">✓ Logo + Store QR</button>
+              <button type="button" id="es-wf-real-btn" class="es-btn btn-es-icon" style="margin-left:auto;padding:8px 16px;font-size:0.78rem;">
+                <span class="es-ico-pill">⚡</span>
+                <span>Upload Real Flipkart PDF Now</span>
+              </button>
+            </div>
           </div>
-          <h4>Custom SKU &amp; Box Rules</h4>
-          <p>Combo SKU mapping, warehouse rack/bin numbers aur product-wise box weight/dimension rules.</p>
         </div>
-        <div class="custom-pill">
-          <div class="cp-ico" style="background:linear-gradient(135deg,#10b981,#059669);">
-            <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
-          </div>
-          <h4>Custom Excel &amp; Tally Reports</h4>
-          <p>Picklist, SKU-wise packing sheet, courier handover register aur settlement profit/loss tracker.</p>
+
+        <!-- 4-Step Animated Workflow Selector -->
+        <div class="es-wf-steps">
+          <button type="button" class="es-wf-step active" data-wf-step="1" onclick="esSetWfStep(1)">
+            <div class="st-num">STEP 01</div>
+            <h4>UPLOAD PDF</h4>
+            <p>Drag &amp; drop one or multiple marketplace A4 shipping label PDFs — processed locally with zero upload.</p>
+          </button>
+          <button type="button" class="es-wf-step" data-wf-step="2" onclick="esSetWfStep(2)">
+            <div class="st-num">STEP 02</div>
+            <h4>SMART PROCESSING</h4>
+            <p>Auto-detects exact shipping label bounds, removes Tax Invoices, and stamps 3X SKU or Brand Logo + QR.</p>
+          </button>
+          <button type="button" class="es-wf-step" data-wf-step="3" onclick="esSetWfStep(3)">
+            <div class="st-num">STEP 03</div>
+            <h4>SKU SORTING</h4>
+            <p>Groups orders cleanly A→Z by SKU (and Courier-wise on Meesho) while separating Single &amp; Multi-QTY orders.</p>
+          </button>
+          <button type="button" class="es-wf-step" data-wf-step="4" onclick="esSetWfStep(4)">
+            <div class="st-num">STEP 04</div>
+            <h4>READY TO PRINT</h4>
+            <p>Download crisp 4×6 vector PDFs + Excel SKU Summary CSV ready for your thermal packing desk.</p>
+          </button>
         </div>
-        <div class="custom-pill">
-          <div class="cp-ico" style="background:linear-gradient(135deg,#3b82f6,#6366f1);">
-            <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="10" rx="2"/><circle cx="12" cy="5" r="2"/><path d="M12 7v4"/><line x1="8" y1="16" x2="8" y2="16"/><line x1="16" y1="16" x2="16" y2="16"/></svg>
-          </div>
-          <h4>Custom Seller App &amp; Bots</h4>
-          <p>Multi-account setup, Flipkart API timer, Amazon Easy Ship 3K+ bot aur aapke special workflows.</p>
-        </div>
-      </div>
-      <div style="text-align:center;">
-        <a class="btn btn-wa" style="padding:13px 26px;" href="https://wa.me/919724747690?text=Hello%20Sandip!%20Mujhe%20apne%20business%20ke%20hisaab%20se%20Custom%20Software%20%2F%20Feature%20banwana%20hai." target="_blank" rel="noopener noreferrer">💬 WhatsApp Par Custom Requirement Bhejein (9724747690)</a>
       </div>
     </div>
   </section>
 
-  <!-- PRICING -->
-  <section id="pricing" class="lp-sec" style="background:#eef2f6; max-width:none;">
-    <div style="max-width:1200px; margin:0 auto;">
-      <h2 class="sec-title">Windows .EXE Unlimited Pricing (All 3 Platforms)</h2>
-      <p class="sec-sub">Website par rozana free crop karein (1x Guest / 3x Logged-in) — aur unlimited bulk speed + bots ke liye Windows .EXE lein.</p>
-      <div class="pricing-grid">
-        <div class="price-card" data-price-card="0">
-          <div>
-            <div style="color:#0284c7;font-weight:800;font-size:0.76rem;">PAY AS YOU GO</div>
-            <h3 style="margin-top:4px;">Wallet Pack</h3>
-            <div class="price">₹0.20<span style="font-size:0.85rem;color:#64748b;"> / label</span></div>
-            <p style="color:#475569;font-size:0.88rem;margin-bottom:14px;">Recharge ₹10–₹99,999 • No Expiry • All 3 Platforms</p>
-          </div>
-          <a class="btn btn-wa" style="width:100%;" href="https://wa.me/919724747690?text=Hi%2C%20I%20want%20Pay-Per-Label%20Wallet%20for%20Sandip%20Suite." target="_blank" rel="noopener noreferrer">Activate Wallet</a>
+  <!-- 4. "POWERFUL TOOLS. SMARTER WORKFLOWS." — HORIZONTAL DRAGGABLE PRODUCT SHOWCASE -->
+  <section id="powerful-tools" class="es-sec es-sec-pearl">
+    <div class="es-container">
+      <div class="es-rail-head es-reveal">
+        <div>
+          <span class="es-sec-kicker">PREMIUM PRODUCT SHOWCASE</span>
+          <h2 class="es-sec-h2" style="margin-bottom:4px;">POWERFUL TOOLS. SMARTER WORKFLOWS.</h2>
+          <p class="es-sec-lead">Drag horizontally or click the arrows to explore every Ecom Sandip tool.</p>
         </div>
-        <div class="price-card" data-price-card="1">
+        <div style="display:flex;gap:10px;">
+          <button type="button" class="es-btn btn-es-circle" onclick="esScrollToolsRail(-1)" aria-label="Scroll Left">←</button>
+          <button type="button" class="es-btn btn-es-circle" onclick="esScrollToolsRail(1)" aria-label="Scroll Right">→</button>
+        </div>
+      </div>
+
+      <div id="es-tools-rail" class="es-rail-track">
+        <!-- Slide 1: Flipkart Label Cropper -->
+        <div class="es-tool-slide">
           <div>
-            <div style="color:#475569;font-weight:800;font-size:0.76rem;">STANDARD</div>
-            <h3 style="margin-top:4px;">1 Month Unlimited</h3>
+            <div class="es-slide-art" style="background:linear-gradient(135deg,#dbeafe,#eff6ff);border:1px solid #bfdbfe;">
+              <div style="text-align:center;">
+                <div style="font-size:2.3rem;margin-bottom:4px;">🟦</div>
+                <div style="font-weight:900;color:#1e3a8a;font-size:0.86rem;">SINGLE + MULTI SEPARATE PDF</div>
+              </div>
+            </div>
+            <h3 style="font-size:1.22rem;margin-bottom:6px;">Flipkart Label Cropper</h3>
+            <p style="font-size:0.86rem;color:#475569;margin-bottom:16px;">Auto-strips Flipkart Tax Invoice, cleans QTY prefixes during SKU sorting, and outputs Single &amp; Multi-QTY PDFs + CSV summary.</p>
+          </div>
+          <button type="button" class="es-btn btn-es-icon" style="width:100%;" onclick="openView('flipkart')">
+            <span class="es-ico-pill">→</span><span>View Details &amp; Launch</span>
+          </button>
+        </div>
+
+        <!-- Slide 2: Amazon Label Cropper -->
+        <div class="es-tool-slide">
+          <div>
+            <div class="es-slide-art" style="background:linear-gradient(135deg,#ffedd5,#fff7ed);border:1px solid #fed7aa;">
+              <div style="text-align:center;">
+                <div style="font-size:2.3rem;margin-bottom:4px;">🟧</div>
+                <div style="font-weight:900;color:#9a3412;font-size:0.86rem;">3X BIG BOLD SKU &amp; QTY</div>
+              </div>
+            </div>
+            <h3 style="font-size:1.22rem;margin-bottom:6px;">Amazon Label Cropper</h3>
+            <p style="font-size:0.86rem;color:#475569;margin-bottom:16px;">Matches Tax Invoices to shipping labels, removes invoice pages, prints bold SKU &amp; QTY boxes, and separates Multi-QTY orders.</p>
+          </div>
+          <button type="button" class="es-btn btn-es-icon" style="width:100%;" onclick="openView('amazon')">
+            <span class="es-ico-pill">→</span><span>View Details &amp; Launch</span>
+          </button>
+        </div>
+
+        <!-- Slide 3: Meesho Label Cropper -->
+        <div class="es-tool-slide">
+          <div>
+            <div class="es-slide-art" style="background:linear-gradient(135deg,#f3e8ff,#fdf2f8);border:1px solid #e9d5ff;">
+              <div style="text-align:center;">
+                <div style="font-size:2.3rem;margin-bottom:4px;">🟪</div>
+                <div style="font-weight:900;color:#6b21a8;font-size:0.86rem;">BRAND LOGO + STORE QR</div>
+              </div>
+            </div>
+            <h3 style="font-size:1.22rem;margin-bottom:6px;">Meesho Label Cropper</h3>
+            <p style="font-size:0.86rem;color:#475569;margin-bottom:16px;">Courier-wise + SKU sorting, separate Valmo/Delhivery/Shadowfax PDFs, auto-trimmed Brand Logo, and Follow Our Store QR code.</p>
+          </div>
+          <button type="button" class="es-btn btn-es-icon" style="width:100%;" onclick="openView('meesho')">
+            <span class="es-ico-pill">→</span><span>View Details &amp; Launch</span>
+          </button>
+        </div>
+
+        <!-- Slide 4: Windows Automation Suite -->
+        <div class="es-tool-slide">
+          <div>
+            <div class="es-slide-art" style="background:linear-gradient(135deg,#0f172a,#1e3a8a);color:#fff;">
+              <div style="text-align:center;">
+                <div style="font-size:2.3rem;margin-bottom:4px;">🖥️</div>
+                <div style="font-weight:900;color:#38bdf8;font-size:0.86rem;">DESKTOP .EXE + 1-CLICK BOTS</div>
+              </div>
+            </div>
+            <h3 style="font-size:1.22rem;margin-bottom:6px;">Windows Automation Suite</h3>
+            <p style="font-size:0.86rem;color:#475569;margin-bottom:16px;">Unlimited offline cropping (700+ labels), direct thermal auto-print, Flipkart Seller API, Amazon Easy Ship 3K+ Bot &amp; Meesho Chrome Bot.</p>
+          </div>
+          <a href="#download-steps" class="es-btn btn-es-icon" style="width:100%;">
+            <span class="es-ico-pill">↓</span><span>View Details &amp; Download</span>
+          </a>
+        </div>
+
+        <!-- Slide 5: Custom Seller Software -->
+        <div class="es-tool-slide">
+          <div>
+            <div class="es-slide-art" style="background:linear-gradient(135deg,#fef3c7,#fffbeb);border:1px solid #fcd34d;">
+              <div style="text-align:center;">
+                <div style="font-size:2.3rem;margin-bottom:4px;">🛠️</div>
+                <div style="font-weight:900;color:#92400e;font-size:0.86rem;">BUILT FOR YOUR WAREHOUSE</div>
+              </div>
+            </div>
+            <h3 style="font-size:1.22rem;margin-bottom:6px;">Custom Seller Software</h3>
+            <p style="font-size:0.86rem;color:#475569;margin-bottom:16px;">Tailor-made label formats, combo SKU rules, warehouse rack mapping, custom Excel/Tally reports &amp; multi-account automation.</p>
+          </div>
+          <a href="#custom-app" class="es-btn btn-es-icon" style="width:100%;">
+            <span class="es-ico-pill">✦</span><span>View Custom Solutions</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. "FEEL THE POWER OF AUTOMATION" — CINEMATIC DARK SECTION ("FEEL THE DRAPE" STYLE!) -->
+  <section id="feel-automation" class="es-sec es-sec-dark">
+    <div class="es-container">
+      <div class="es-sec-head es-reveal">
+        <span class="es-sec-kicker">CINEMATIC AUTOMATION ENGINE</span>
+        <h2 class="es-sec-h2">FEEL THE POWER OF AUTOMATION</h2>
+        <p class="es-sec-lead">Watch raw marketplace PDFs turn into sorted, SKU-highlighted thermal print queues — engineered for fast, zero-error Indian seller packing desks.</p>
+      </div>
+
+      <div class="es-auto-grid es-reveal">
+        <!-- Animated Live Pipeline Stage -->
+        <div class="es-auto-stage">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+            <span style="font-size:0.74rem;font-weight:900;letter-spacing:0.12em;color:#38bdf8;">LIVE PACKING PIPELINE VISUALIZATION</span>
+            <span style="font-size:0.72rem;background:rgba(16,185,129,0.18);color:#4ade80;border:1px solid rgba(74,222,128,0.4);padding:4px 10px;border-radius:999px;font-weight:800;">● 100% LOCAL ENGINE</span>
+          </div>
+
+          <div class="es-pipe-lanes">
+            <div class="es-pipe-node">
+              <div class="es-pipe-scanline"></div>
+              <div style="font-size:1.75rem;margin-bottom:6px;">📄</div>
+              <div style="font-size:0.82rem;font-weight:800;color:#fff;">1. Raw A4 PDFs</div>
+              <div style="font-size:0.72rem;color:#94a3b8;margin-top:4px;">Multi-PDF merge &amp; invoice boundary scan</div>
+            </div>
+            <div class="es-pipe-node" style="border-color:rgba(124,58,237,0.5);">
+              <div class="es-pipe-scanline" style="animation-delay:0.8s;background:linear-gradient(90deg,transparent,#a855f7,transparent);"></div>
+              <div style="font-size:1.75rem;margin-bottom:6px;">⚡</div>
+              <div style="font-size:0.82rem;font-weight:800;color:#fff;">2. SKU + QTY Split</div>
+              <div style="font-size:0.72rem;color:#94a3b8;margin-top:4px;">Single QTY &amp; Multi-QTY sorted cleanly</div>
+            </div>
+            <div class="es-pipe-node" style="border-color:rgba(16,185,129,0.5);">
+              <div class="es-pipe-scanline" style="animation-delay:1.5s;background:linear-gradient(90deg,transparent,#22c55e,transparent);"></div>
+              <div style="font-size:1.75rem;margin-bottom:6px;">🖨️</div>
+              <div style="font-size:0.82rem;font-weight:800;color:#fff;">3. 4×6 Thermal Out</div>
+              <div style="font-size:0.72rem;color:#94a3b8;margin-top:4px;">Sharp barcodes + Logo/QR + Big SKU</div>
+            </div>
+          </div>
+
+          <div style="background:rgba(15,23,42,0.9);border:1px solid rgba(56,189,248,0.28);border-radius:14px;padding:13px 16px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;">
+            <div id="es-auto-live-ticker" style="font-size:0.84rem;font-weight:700;color:#e0f2fe;">🟦 Flipkart PDF: Tax Invoice Stripped → Single &amp; Multi-QTY Split Ready</div>
+            <button type="button" class="es-btn btn-es-glass" style="padding:8px 16px;font-size:0.78rem;" onclick="openView('flipkart')">Try Live Now →</button>
+          </div>
+        </div>
+
+        <!-- Genuine Feature Highlights -->
+        <div class="es-auto-features">
+          <div class="es-auto-feat-card">
+            <div class="es-auto-ico">⚡</div>
+            <div><h4 style="font-size:0.98rem;margin-bottom:2px;">700+ Labels Processing</h4><p style="font-size:0.82rem;color:#94a3b8;">Built for high-volume daily dispatch batches without browser lag.</p></div>
+          </div>
+          <div class="es-auto-feat-card">
+            <div class="es-auto-ico">🛡️</div>
+            <div><h4 style="font-size:0.98rem;margin-bottom:2px;">100% Local Browser Processing</h4><p style="font-size:0.82rem;color:#94a3b8;">Buyer addresses &amp; invoices stay on your PC — zero third-party upload.</p></div>
+          </div>
+          <div class="es-auto-feat-card">
+            <div class="es-auto-ico">📚</div>
+            <div><h4 style="font-size:0.98rem;margin-bottom:2px;">Automatic SKU Sorting</h4><p style="font-size:0.82rem;color:#94a3b8;">Clean A→Z SKU grouping (plus Courier-wise sort for Meesho).</p></div>
+          </div>
+          <div class="es-auto-feat-card">
+            <div class="es-auto-ico">📦</div>
+            <div><h4 style="font-size:0.98rem;margin-bottom:2px;">Single &amp; Multi QTY Separation</h4><p style="font-size:0.82rem;color:#94a3b8;">Two separate PDFs + highlighted Multi-QTY strips to prevent packing mistakes.</p></div>
+          </div>
+          <div class="es-auto-feat-card">
+            <div class="es-auto-ico">🖨️</div>
+            <div><h4 style="font-size:0.98rem;margin-bottom:2px;">Direct Thermal Printing</h4><p style="font-size:0.82rem;color:#94a3b8;">Crisp 4×6 output compatible with TSC, TVS, Zebra, Rugtek &amp; PL70e-BT.</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. RETAINED SPECIAL FEATURE: INTERACTIVE 3D VIRTUAL OFFICE & SMART WAREHOUSE! -->
+  <section id="vo3d-showcase-sec" class="es-sec es-sec-pearl" style="padding-bottom:36px;">
+    <div class="es-container">
+      <div class="es-vo-showcase es-reveal">
+        <div>
+          <span class="es-eyebrow" style="margin-bottom:12px;">🏢 INTERACTIVE 3D EXPERIENCE · LAZY-LOADED WEBGL</span>
+          <h2 style="font-size:clamp(1.6rem,3vw,2.4rem);font-weight:900;line-height:1.12;margin-bottom:10px;">Step Inside Our 3D Virtual Office &amp; Live Smart Warehouse</h2>
+          <p style="color:#cbd5e1;font-size:0.94rem;margin-bottom:22px;line-height:1.6;">
+            Walk through our Reception with AI Voice guidance, explore Flipkart, Amazon &amp; Meesho Departments, knock on the Custom Software Boss Cabin, and watch our Live LED Packing Desk, WMS Barcode Picker &amp; Delivery Vans in real-time 3D.
+          </p>
+          <button type="button" id="enter-virtual-office-btn" class="es-btn btn-es-3dfloat" onclick="enterVirtualOfficeFull()">
+            <span>🏢 ENTER OUR VIRTUAL OFFICE</span>
+            <span class="es-arrow">→</span>
+          </button>
+        </div>
+        <div class="es-vo-iso-preview">
+          <div style="font-size:0.72rem;font-weight:900;letter-spacing:0.12em;color:#38bdf8;margin-bottom:10px;">INTERACTIVE 3D TOUR INCLUDES</div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;text-align:left;font-size:0.78rem;font-weight:700;color:#e2e8f0;">
+            <div style="background:rgba(255,255,255,0.06);padding:9px 10px;border-radius:10px;">👩‍💼 Receptionist AI Voice</div>
+            <div style="background:rgba(255,255,255,0.06);padding:9px 10px;border-radius:10px;">👑 Boss Cabin Knock</div>
+            <div style="background:rgba(255,255,255,0.06);padding:9px 10px;border-radius:10px;">📺 Live LED Packing Desk</div>
+            <div style="background:rgba(255,255,255,0.06);padding:9px 10px;border-radius:10px;">🚚 Courier Vans &amp; WMS</div>
+          </div>
+          <div style="margin-top:12px;font-size:0.74rem;color:#94a3b8;">Desktop: Mouse Drag + WASD/Arrows &nbsp;•&nbsp; Mobile: Touch Joystick</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. "YOUR BUSINESS. YOUR WORKFLOW. YOUR SOFTWARE." — CUSTOM SOFTWARE PREMIUM SECTION -->
+  <section id="custom-app" class="es-sec es-sec-dark">
+    <div class="es-container">
+      <div class="es-custom-layout es-reveal">
+        <div>
+          <span class="es-sec-kicker" style="color:#fbbf24;">🛠️ 100% TAILOR-MADE SELLER ENGINEERING</span>
+          <h2 class="es-sec-h2" style="text-align:left;">YOUR BUSINESS. YOUR WORKFLOW. YOUR SOFTWARE.</h2>
+          <p class="es-sec-lead" style="text-align:left;margin-bottom:22px;">
+            Hum aapke warehouse, brand packaging, combo SKU rules aur accounting workflow ke exact hisaab se custom seller software aur automation bots banakar dete hain.
+          </p>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:26px;">
+            <div style="background:rgba(255,255,255,0.05);border:1px solid rgba(251,191,36,0.25);border-radius:14px;padding:13px;">
+              <div style="font-weight:800;color:#fde047;font-size:0.9rem;">🏷️ Custom Label Design</div>
+              <div style="font-size:0.78rem;color:#cbd5e1;margin-top:3px;">Brand logo, thank-you card, WhatsApp QR &amp; custom thermal layouts.</div>
+            </div>
+            <div style="background:rgba(255,255,255,0.05);border:1px solid rgba(251,191,36,0.25);border-radius:14px;padding:13px;">
+              <div style="font-weight:800;color:#fde047;font-size:0.9rem;">📦 Custom SKU &amp; Box Rules</div>
+              <div style="font-size:0.78rem;color:#cbd5e1;margin-top:3px;">Combo SKU mapping &amp; QTY-wise weight/dimension auto-fill.</div>
+            </div>
+            <div style="background:rgba(255,255,255,0.05);border:1px solid rgba(251,191,36,0.25);border-radius:14px;padding:13px;">
+              <div style="font-weight:800;color:#fde047;font-size:0.9rem;">📍 Warehouse Rack Mapping</div>
+              <div style="font-size:0.78rem;color:#cbd5e1;margin-top:3px;">Print bin/rack codes directly on picklists &amp; shipping labels.</div>
+            </div>
+            <div style="background:rgba(255,255,255,0.05);border:1px solid rgba(251,191,36,0.25);border-radius:14px;padding:13px;">
+              <div style="font-weight:800;color:#fde047;font-size:0.9rem;">📊 Custom Excel &amp; Tally Reports</div>
+              <div style="font-size:0.78rem;color:#cbd5e1;margin-top:3px;">Packing manifests, courier handover sheets &amp; settlement exports.</div>
+            </div>
+            <div style="background:rgba(255,255,255,0.05);border:1px solid rgba(251,191,36,0.25);border-radius:14px;padding:13px;">
+              <div style="font-weight:800;color:#fde047;font-size:0.9rem;">🤖 Multi-Account Automation</div>
+              <div style="font-size:0.78rem;color:#cbd5e1;margin-top:3px;">Flipkart API timers, Amazon Easy Ship &amp; Meesho multi-store bots.</div>
+            </div>
+            <div style="background:rgba(255,255,255,0.05);border:1px solid rgba(251,191,36,0.25);border-radius:14px;padding:13px;">
+              <div style="font-weight:800;color:#fde047;font-size:0.9rem;">💻 Custom Seller Applications</div>
+              <div style="font-size:0.78rem;color:#cbd5e1;margin-top:3px;">Dedicated Windows/Web billing, POS &amp; WMS tools built for your team.</div>
+            </div>
+          </div>
+
+          <!-- #6 Electric Glow Button -> Existing WhatsApp Enquiry Link! -->
+          <a class="es-btn btn-es-glow" href="https://wa.me/919724747690?text=Hello%20Sandip!%20Mujhe%20apne%20business%20ke%20hisaab%20se%20Custom%20Software%20%2F%20Feature%20banwana%20hai." target="_blank" rel="noopener noreferrer">
+            <span>💬 BUILD YOUR CUSTOM SOFTWARE</span>
+            <span class="es-arrow">→</span>
+          </a>
+        </div>
+
+        <!-- Isometric 3D Warehouse + Software Dashboard Visual -->
+        <div class="es-custom-visual">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+            <span style="font-size:0.74rem;font-weight:900;color:#fbbf24;letter-spacing:0.1em;">WAREHOUSE + SOFTWARE CONTROL</span>
+            <span style="font-size:0.72rem;color:#94a3b8;">Direct WhatsApp: +91 9724747690</span>
+          </div>
+          <div style="background:#050914;border:1px solid rgba(148,163,184,0.22);border-radius:16px;padding:16px;margin-bottom:12px;">
+            <div style="display:flex;gap:6px;margin-bottom:12px;">
+              <span style="width:9px;height:9px;border-radius:50%;background:#ef4444;"></span>
+              <span style="width:9px;height:9px;border-radius:50%;background:#f59e0b;"></span>
+              <span style="width:9px;height:9px;border-radius:50%;background:#22c55e;"></span>
+            </div>
+            <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center;">
+              <div style="background:#0f172a;border:1px solid #1e3a8a;border-radius:10px;padding:12px 6px;">
+                <div style="font-size:1.35rem;">🏢</div>
+                <div style="font-size:0.72rem;font-weight:800;color:#93c5fd;margin-top:4px;">Warehouse Racks</div>
+              </div>
+              <div style="background:#0f172a;border:1px solid #7e22ce;border-radius:10px;padding:12px 6px;">
+                <div style="font-size:1.35rem;">🖥️</div>
+                <div style="font-size:0.72rem;font-weight:800;color:#d8b4fe;margin-top:4px;">Live Dashboard</div>
+              </div>
+              <div style="background:#0f172a;border:1px solid #047857;border-radius:10px;padding:12px 6px;">
+                <div style="font-size:1.35rem;">📦</div>
+                <div style="font-size:0.72rem;font-weight:800;color:#6ee7b7;margin-top:4px;">Packing Desk</div>
+              </div>
+            </div>
+          </div>
+          <div style="font-size:0.82rem;color:#e2e8f0;line-height:1.55;text-align:center;">
+            Zero monthly SaaS lock-in · Built specifically around your SKUs, thermal printers, and multi-marketplace dispatch speed.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. "WHY SELLERS CHOOSE ECOM SANDIP" — INTERACTIVE COMPARISON CARDS -->
+  <section id="compare" class="es-sec es-sec-pearl">
+    <div class="es-container">
+      <div class="es-sec-head es-reveal">
+        <span class="es-sec-kicker">BUILT FOR REAL INDIAN SELLERS</span>
+        <h2 class="es-sec-h2">WHY SELLERS CHOOSE ECOM SANDIP</h2>
+        <p class="es-sec-lead">Everything you actually need at a fast packing desk — with zero data uploads and direct WhatsApp help.</p>
+      </div>
+
+      <div class="es-why-grid es-reveal">
+        <div class="es-why-card">
+          <div class="es-why-ico" style="background:#ecfdf5;color:#16a34a;">🛡️</div>
+          <h3 style="font-size:1.05rem;margin-bottom:5px;">Zero Data Upload</h3>
+          <p style="font-size:0.86rem;color:#475569;">100% browser-based local processing — your customer PDFs and invoices never touch any external server.</p>
+        </div>
+        <div class="es-why-card">
+          <div class="es-why-ico" style="background:#eff6ff;color:#2563eb;">⚡</div>
+          <h3 style="font-size:1.05rem;margin-bottom:5px;">Faster Label Processing</h3>
+          <p style="font-size:0.86rem;color:#475569;">Parallel PDF text parsing and clean vector cropping built to handle big daily order batches smoothly.</p>
+        </div>
+        <div class="es-why-card">
+          <div class="es-why-ico" style="background:#fff7ed;color:#ea580c;">📦</div>
+          <h3 style="font-size:1.05rem;margin-bottom:5px;">Single &amp; Multi QTY Separation</h3>
+          <p style="font-size:0.86rem;color:#475569;">Automatically separates Single-QTY and Multi-QTY orders into 2 clean PDFs with bold visual highlights.</p>
+        </div>
+        <div class="es-why-card">
+          <div class="es-why-ico" style="background:#fdf2f8;color:#be185d;">🎨</div>
+          <h3 style="font-size:1.05rem;margin-bottom:5px;">Meesho Logo &amp; Store QR</h3>
+          <p style="font-size:0.86rem;color:#475569;">Auto-trim your brand logo and stamp Follow Our Store QR codes directly inside empty Meesho label space.</p>
+        </div>
+        <div class="es-why-card">
+          <div class="es-why-ico" style="background:#eef2ff;color:#4f46e5;">🌐</div>
+          <h3 style="font-size:1.05rem;margin-bottom:5px;">Three Marketplace Support</h3>
+          <p style="font-size:0.86rem;color:#475569;">Flipkart, Amazon, and Meesho workflows unified inside one clean web platform and Windows .EXE suite.</p>
+        </div>
+        <div class="es-why-card">
+          <div class="es-why-ico" style="background:#fffbeb;color:#d97706;">🛠️</div>
+          <h3 style="font-size:1.05rem;margin-bottom:5px;">Custom Software Solutions</h3>
+          <p style="font-size:0.86rem;color:#475569;">Need custom label sizes, rack numbers, or multi-account bots? We customize it for your exact business.</p>
+        </div>
+        <div class="es-why-card">
+          <div class="es-why-ico" style="background:#dcfce7;color:#15803d;">💬</div>
+          <h3 style="font-size:1.05rem;margin-bottom:5px;">Direct WhatsApp Support</h3>
+          <p style="font-size:0.86rem;color:#475569;">Real human support and AnyDesk setup assistance directly on WhatsApp (+91 9724747690).</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. EXISTING 3D COVERFLOW "OUR PRODUCTS" ADS CAROUSEL (PRESERVED FOR ADMIN PANEL SYNC!) -->
+  <section id="products-carousel-sec" class="prod-showcase-sec es-sec-white" style="max-width:none;padding:64px 5%;">
+    <div class="es-container">
+      <h2 class="sec-title">Our <span style="color:var(--indigo);">Products</span></h2>
+      <p class="sec-sub" style="margin-bottom:8px;">Interested in any product? Tap to enquire directly on WhatsApp!</p>
+
+      <div class="cf-stage-wrap" id="cf-stage-wrap" onmouseenter="stopAdsRotation()" onmouseleave="startAdsRotation()">
+        <div id="cf-track" class="cf-track"></div>
+      </div>
+
+      <div class="prod-ctrl-bar">
+        <button class="es-btn btn-es-circle" onclick="rotateAdsManual(-1)" title="Previous Product">←</button>
+        <a id="cf-center-wa-pill" class="cf-nav-pill" href="https://wa.me/919724747690?text=Hello%20Sandip!%20Mujhe%20aapke%20products%20ke%20baare%20me%20enquiry%20karni%20hai." target="_blank" rel="noopener noreferrer">💬 +91 9724747690</a>
+        <button class="es-btn btn-es-circle" onclick="rotateAdsManual(1)" title="Next Product">→</button>
+      </div>
+      <div style="text-align:center;margin-top:12px;display:flex;justify-content:center;align-items:center;gap:10px;flex-wrap:wrap;">
+        <span id="car-timer-pill" class="car-timer-pill">⏱️ Auto-rotates every 4s</span>
+        <a class="btn btn-wa js-advertise-wa" style="padding:8px 16px;font-size:0.84rem;" href="https://wa.me/919724747690?text=Hello%20Sandip!%20Mujhe%20aapki%20website%20par%20apne%20products%20ki%20Ads%20run%20karwani%20hai.%20Please%20details%20batayein." target="_blank" rel="noopener noreferrer">📢 Apne Product Ki Ad Lagwayein (WhatsApp)</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 10. PRICING SECTION — PREMIUM PLAN CARDS (EXACT EXISTING PRICES & BONUS DAYS!) -->
+  <section id="pricing" class="es-sec es-sec-dark">
+    <div class="es-container">
+      <div class="es-sec-head es-reveal">
+        <span class="es-sec-kicker">TRANSPARENT SELLER PRICING</span>
+        <h2 class="es-sec-h2">Windows .EXE Unlimited Pricing (All 3 Platforms)</h2>
+        <p class="es-sec-lead">Use the free online browser cropper daily — and upgrade to our Windows .EXE suite for unlimited high-speed cropping &amp; 1-click marketplace bots.</p>
+      </div>
+
+      <div class="es-pricing-grid es-reveal">
+        <div class="price-card es-pcard js-tilt" data-price-card="0">
+          <div>
+            <div style="color:#38bdf8;font-weight:800;font-size:0.72rem;letter-spacing:0.08em;">PAY AS YOU GO</div>
+            <div class="es-plan-ico">💳</div>
+            <h3>Wallet Pack</h3>
+            <div class="price">₹0.20<span style="font-size:0.82rem;color:#94a3b8;"> / label</span></div>
+            <p style="font-size:0.84rem;margin-bottom:18px;">Recharge ₹10–₹99,999 • No Expiry • All 3 Platforms</p>
+          </div>
+          <a class="es-btn btn-es-liquid" style="width:100%;" href="https://wa.me/919724747690?text=Hi%2C%20I%20want%20Pay-Per-Label%20Wallet%20for%20Sandip%20Suite." target="_blank" rel="noopener noreferrer">Activate Wallet →</a>
+        </div>
+
+        <div class="price-card es-pcard js-tilt" data-price-card="1">
+          <div>
+            <div style="color:#cbd5e1;font-weight:800;font-size:0.72rem;letter-spacing:0.08em;">STANDARD</div>
+            <div class="es-plan-ico">⚡</div>
+            <h3>1 Month Unlimited</h3>
             <div class="price">₹499</div>
-            <p style="color:#475569;font-size:0.88rem;margin-bottom:14px;">30 Days Unlimited • Flipkart + Amazon + Meesho + Bots</p>
+            <p style="font-size:0.84rem;margin-bottom:18px;">30 Days Unlimited • Flipkart + Amazon + Meesho + Bots</p>
           </div>
-          <a class="btn btn-primary" style="width:100%;" href="https://wa.me/919724747690?text=Hi%2C%20I%20want%201%20Month%20Plan%20(Rs.499)." target="_blank" rel="noopener noreferrer">Buy 1 Month</a>
+          <a class="es-btn btn-es-glass" style="width:100%;" href="https://wa.me/919724747690?text=Hi%2C%20I%20want%201%20Month%20Plan%20(Rs.499)." target="_blank" rel="noopener noreferrer">Buy 1 Month →</a>
         </div>
-        <div class="price-card featured" data-price-card="2">
+
+        <div class="price-card es-pcard featured js-tilt" data-price-card="2">
           <div>
-            <div style="color:#16a34a;font-weight:800;font-size:0.76rem;">🎁 POPULAR (+15 DAYS FREE)</div>
-            <h3 style="margin-top:4px;">6 Months Unlimited</h3>
+            <div style="color:#4ade80;font-weight:900;font-size:0.72rem;letter-spacing:0.06em;">🎁 POPULAR (+15 DAYS FREE)</div>
+            <div class="es-plan-ico" style="background:rgba(56,189,248,0.22);">🚀</div>
+            <h3>6 Months Unlimited</h3>
             <div class="price">₹2,499</div>
-            <p style="color:#475569;font-size:0.88rem;margin-bottom:14px;">195 Days Validity • ~₹385/mo • Priority Support</p>
+            <p style="font-size:0.84rem;margin-bottom:18px;">195 Days Validity • ~₹385/mo • Priority Support</p>
           </div>
-          <a class="btn btn-primary" style="width:100%;" href="https://wa.me/919724747690?text=Hi%2C%20I%20want%206%20Months%20Plan%20(Rs.2499)." target="_blank" rel="noopener noreferrer">Buy 6 Months</a>
+          <a class="es-btn btn-es-magnetic" style="width:100%;" href="https://wa.me/919724747690?text=Hi%2C%20I%20want%206%20Months%20Plan%20(Rs.2499)." target="_blank" rel="noopener noreferrer">Buy 6 Months →</a>
         </div>
-        <div class="price-card" data-price-card="3">
+
+        <div class="price-card es-pcard js-tilt" data-price-card="3">
           <div>
-            <div style="color:#ea580c;font-weight:800;font-size:0.76rem;">🔥 BEST VALUE (+45 DAYS FREE)</div>
-            <h3 style="margin-top:4px;">12 Months Unlimited</h3>
+            <div style="color:#fb923c;font-weight:900;font-size:0.72rem;letter-spacing:0.06em;">🔥 BEST VALUE (+45 DAYS FREE)</div>
+            <div class="es-plan-ico" style="background:rgba(249,115,22,0.22);">👑</div>
+            <h3>12 Months Unlimited</h3>
             <div class="price">₹4,499</div>
-            <p style="color:#475569;font-size:0.88rem;margin-bottom:14px;">410 Days Validity • ~₹330/mo • Best for 500–3K Orders</p>
+            <p style="font-size:0.84rem;margin-bottom:18px;">410 Days Validity • ~₹330/mo • Best for 500–3K Orders</p>
           </div>
-          <a class="btn btn-primary" style="width:100%;" href="https://wa.me/919724747690?text=Hi%2C%20I%20want%2012%20Months%20Plan%20(Rs.4499)." target="_blank" rel="noopener noreferrer">Buy 12 Months</a>
+          <a class="es-btn btn-es-neon" style="width:100%;" href="https://wa.me/919724747690?text=Hi%2C%20I%20want%2012%20Months%20Plan%20(Rs.4499)." target="_blank" rel="noopener noreferrer"><span class="es-neon-inner" style="width:100%;justify-content:center;">Buy 12 Months →</span></a>
         </div>
-        <div class="price-card custom-tier" data-price-card="4">
+
+        <div class="price-card es-pcard custom-tier js-tilt" data-price-card="4">
           <div>
-            <div style="color:#b45309;font-weight:800;font-size:0.76rem;">🛠️ TAILOR-MADE</div>
-            <h3 style="margin-top:4px;">Custom Software</h3>
-            <div class="price" style="font-size:1.55rem;color:#b45309;">Custom Quote</div>
-            <p style="color:#475569;font-size:0.88rem;margin-bottom:14px;">Apne warehouse, label format ya multi-account ke hisaab se build!</p>
+            <div style="color:#fde047;font-weight:900;font-size:0.72rem;letter-spacing:0.08em;">🛠️ TAILOR-MADE</div>
+            <div class="es-plan-ico" style="background:rgba(245,158,11,0.28);">🏗️</div>
+            <h3>Custom Software</h3>
+            <div class="price" style="font-size:1.65rem;color:#fde047;">Custom Quote</div>
+            <p style="font-size:0.84rem;margin-bottom:18px;">Apne warehouse, label format ya multi-account ke hisaab se build!</p>
           </div>
-          <a class="btn btn-gold" style="width:100%;" href="https://wa.me/919724747690?text=Hello!%20Mujhe%20Custom%20App%20Quote%20chahiye." target="_blank" rel="noopener noreferrer">💬 Get Custom Quote</a>
+          <a class="es-btn btn-es-glow" style="width:100%;padding:12px 16px;" href="https://wa.me/919724747690?text=Hello!%20Mujhe%20Custom%20App%20Quote%20chahiye." target="_blank" rel="noopener noreferrer">💬 Get Custom Quote</a>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- WINDOWS EXE DOWNLOAD + 3-STEP INSTALL -->
-  <section id="download-steps" class="lp-sec">
-    <div class="dl-box" style="text-align:center;">
-      <h2 class="sec-title" style="margin-bottom:6px;">⬇️ Download Full Windows Software (.EXE) — Start in 2 Minutes</h2>
-      <p class="sec-sub" style="margin-bottom:18px;">Unlimited bulk cropping (700 labels in 5 sec), Direct Thermal Auto-Print, Flipkart API Auto-Timer, Amazon 3K+ Easy Ship Bot &amp; Meesho 1-Click Bot.</p>
-      <div style="display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-bottom:8px;">
-        <a class="btn btn-primary" style="padding:14px 28px;font-size:1rem;" href="https://github.com/Sandip2312/flipkart-amazon-meesho-label-cropper/releases/download/v1.0/Sandip_Ecom_Master_Suite.exe" download="Sandip_Ecom_Master_Suite.exe">⬇️ Download Sandip_Ecom_Master_Suite.exe</a>
-        <a class="btn btn-wa" style="padding:14px 22px;font-size:0.96rem;" href="https://wa.me/919724747690?text=Hello!%20Mujhe%20Windows%20.EXE%20ka%20setup%20aur%20free%20trial%20chahiye." target="_blank" rel="noopener noreferrer">💬 Free Setup on WhatsApp (9724747690)</a>
-      </div>
-      <div class="step-grid">
-        <div class="step-card">
-          <div class="step-num">1</div>
-          <h4>Download the .EXE File</h4>
-          <p style="font-size:0.88rem;color:#475569;">Upar blue button se <strong>Sandip_Ecom_Master_Suite.exe</strong> download karein aur apne Desktop par ek naye folder me rakhein.</p>
+  <!-- 11. WINDOWS .EXE DOWNLOAD + 3-STEP INSTALL (UPGRADED #9 PREMIUM DOWNLOAD BUTTON!) -->
+  <section id="download-steps" class="es-sec es-sec-pearl">
+    <div class="es-container">
+      <div class="dl-box es-reveal" style="text-align:center;border-radius:26px;padding:36px 28px;">
+        <span class="es-sec-kicker">WINDOWS 10 &amp; 11 DESKTOP SUITE</span>
+        <h2 class="sec-title" style="margin-bottom:6px;">⬇️ Download Full Windows Software (.EXE) — Start in 2 Minutes</h2>
+        <p class="sec-sub" style="margin-bottom:22px;">Unlimited bulk cropping (700 labels in 5 sec), Direct Thermal Auto-Print, Flipkart API Auto-Timer, Amazon 3K+ Easy Ship Bot &amp; Meesho 1-Click Bot.</p>
+        <div style="display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-bottom:14px;">
+          <a class="es-btn btn-es-download" href="https://github.com/Sandip2312/flipkart-amazon-meesho-label-cropper/releases/download/v1.0/Sandip_Ecom_Master_Suite.exe" download="Sandip_Ecom_Master_Suite.exe">
+            <span class="es-dl-arrow">⬇️</span>
+            <span>Download Sandip_Ecom_Master_Suite.exe</span>
+          </a>
+          <a class="es-btn btn-es-glass light-surface" href="https://wa.me/919724747690?text=Hello!%20Mujhe%20Windows%20.EXE%20ka%20setup%20aur%20free%20trial%20chahiye." target="_blank" rel="noopener noreferrer">
+            <span>💬 Free Setup on WhatsApp (9724747690)</span>
+          </a>
         </div>
-        <div class="step-card">
-          <div class="step-num">2</div>
-          <h4>Double-Click to Open</h4>
-          <p style="font-size:0.88rem;color:#475569;">Agar Windows Defender ka blue popup aaye, toh <strong>"More info" ➔ "Run anyway"</strong> par click karein (independent software ke liye normal hai).</p>
+        <div class="step-grid">
+          <div class="step-card">
+            <div class="step-num">1</div>
+            <h4>Download the .EXE File</h4>
+            <p style="font-size:0.88rem;color:#475569;">Upar button se <strong>Sandip_Ecom_Master_Suite.exe</strong> download karein aur apne Desktop par ek naye folder me rakhein.</p>
+          </div>
+          <div class="step-card">
+            <div class="step-num">2</div>
+            <h4>Double-Click to Open</h4>
+            <p style="font-size:0.88rem;color:#475569;">Agar Windows Defender ka blue popup aaye, toh <strong>"More info" ➔ "Run anyway"</strong> par click karein (independent software ke liye normal hai).</p>
+          </div>
+          <div class="step-card">
+            <div class="step-num">3</div>
+            <h4>Activate Trial &amp; Crop!</h4>
+            <p style="font-size:0.88rem;color:#475569;">App khulte hi aapka <strong>PC ID</strong> dikhega — WhatsApp button dabayein, Free Trial / Plan activate karein aur 5 second me cropping shuru karein!</p>
+          </div>
         </div>
-        <div class="step-card">
-          <div class="step-num">3</div>
-          <h4>Activate Trial &amp; Crop!</h4>
-          <p style="font-size:0.88rem;color:#475569;">App khulte hi aapka <strong>PC ID</strong> dikhega — WhatsApp button dabayein, Free Trial / Plan activate karein aur 5 second me cropping shuru karein!</p>
+        <div class="notice-bar">
+          🛡️ 100% Safe Desktop App: Agar kahin bhi setup me dikkat aaye toh app ke sidebar me diye gaye <strong>WhatsApp Icon (9724747690)</strong> par click karein — hum AnyDesk / WhatsApp par free setup karwa dete hain.
         </div>
-      </div>
-      <div class="notice-bar">
-        🛡️ 100% Safe Desktop App: Agar kahin bhi setup me dikkat aaye toh app ke sidebar me diye gaye <strong>WhatsApp Icon (9724747690)</strong> par click karein — hum AnyDesk / WhatsApp par free setup karwa dete hain.
       </div>
     </div>
   </section>
 
-  <!-- FAQ SECTION (SEO + SELLER ANSWERS) -->
-  <section id="faq" class="lp-sec" style="padding-top:10px;">
-    <h2 class="sec-title">Frequently Asked Questions</h2>
-    <p class="sec-sub">Indian e-commerce sellers ke common sawal.</p>
-    <div class="faq-item">
-      <h4>Kya website par free me label crop kar sakte hain?</h4>
-      <p>Haan! Bina login ke aap teeno platforms (Flipkart, Amazon, Meesho) me se kisi bhi 1 platform par rozana 1 baar free crop kar sakte hain. Sirf 1 baar Free Account banakar aap rozana <strong>3 baar free crop</strong> kar sakte hain (dobara login nahi karna padega).</p>
-    </div>
-    <div class="faq-item">
-      <h4>Kya mere business ke hisaab se app me alag se feature add ho sakta hai?</h4>
-      <p>Bilkul! Agar aapko custom label size, warehouse bin location on label, special Excel report, ya koi extra marketplace/automation feature chahiye toh hum aapki requirement ke hisaab se customize karke dete hain.</p>
-    </div>
-    <div class="faq-item">
-      <h4>Kaunse thermal printers support hote hain?</h4>
-      <p>Sabhi 4×6 thermal printers — jaise TSC TA220, TE244, TVS LP46, Rugtek, Zebra aur PL70e-BT Bluetooth printers — direct sharp 203 DPI printing ke sath support hote hain.</p>
+  <!-- 12. FAQ SECTION -->
+  <section id="faq" class="es-sec es-sec-white" style="padding-top:44px;">
+    <div class="es-container" style="max-width:920px;">
+      <div class="es-sec-head es-reveal" style="margin-bottom:32px;">
+        <span class="es-sec-kicker">COMMON SELLER QUESTIONS</span>
+        <h2 class="es-sec-h2">Frequently Asked Questions</h2>
+        <p class="es-sec-lead">Indian e-commerce sellers ke sabse zaroori sawal aur jawab.</p>
+      </div>
+      <div class="faq-item es-reveal">
+        <h4>Kya website par free me label crop kar sakte hain?</h4>
+        <p>Haan! Bina login ke aap teeno platforms (Flipkart, Amazon, Meesho) me se kisi bhi 1 platform par rozana free crop kar sakte hain. Sirf 1 baar Free Account banakar aap rozana aur zyada free crops unlock kar sakte hain (dobara login nahi karna padega).</p>
+      </div>
+      <div class="faq-item es-reveal">
+        <h4>Kya mere business ke hisaab se app me alag se feature add ho sakta hai?</h4>
+        <p>Bilkul! Agar aapko custom label size, warehouse bin location on label, special Excel report, ya koi extra marketplace/automation feature chahiye toh hum aapki requirement ke hisaab se customize karke dete hain.</p>
+      </div>
+      <div class="faq-item es-reveal">
+        <h4>Kaunse thermal printers support hote hain?</h4>
+        <p>Sabhi 4×6 thermal printers — jaise TSC TA220, TE244, TVS LP46, Rugtek, Zebra aur PL70e-BT Bluetooth printers — direct sharp 203 DPI printing ke sath support hote hain.</p>
+      </div>
     </div>
   </section>
+</div>
+
+<!-- LAZY-LOADED FULL-SCREEN 3D VIRTUAL OFFICE MODAL OVERLAY (OPENS ON CLICK!) -->
+<div id="vo3d-section" data-no-ve="1">
+  <div id="vo3d-overlay" aria-label="Ecom Sandip Live 3D Virtual Office">
+    <div id="vo3d-canvas-wrap"></div>
+    <div id="vo3d-loader">
+      <div class="vo3d-spinner"></div>
+      <h2 style="font-size:1.22rem;font-weight:900;margin-bottom:5px;">🏢 Loading SANDIP ECOMM SANDIP 3D Office…</h2>
+      <p id="vo3d-loader-msg" style="color:#94a3b8;font-size:0.86rem;max-width:420px;">Opening Reception, Flipkart/Amazon/Meesho Departments &amp; Live Smart Warehouse…</p>
+    </div>
+    <div class="vo3d-hud-top">
+      <div class="vo3d-pill-brand">
+        <span style="color:#38bdf8;">⚡ SANDIP ECOMM SANDIP</span>
+        <span style="font-size:0.66rem;background:#16a34a;color:#fff;padding:2px 7px;border-radius:999px;">3D VIRTUAL OFFICE</span>
+      </div>
+      <div class="vo3d-hud-btns">
+        <button type="button" id="vo3d-voice-btn" class="vo3d-top-btn" onclick="vo3dAction('toggle_voice')">🔊 Voice ON</button>
+        <button type="button" class="vo3d-top-btn" onclick="vo3dAction('reception')">🏢 Reception</button>
+        <button type="button" class="vo3d-top-btn" onclick="vo3dAction('visit','warehouse')">📦 Warehouse</button>
+        <button type="button" class="vo3d-top-btn" onclick="vo3dAction('zoom',-3)" title="Zoom In">➕</button>
+        <button type="button" class="vo3d-top-btn" onclick="vo3dAction('zoom',3)" title="Zoom Out">➖</button>
+        <button type="button" id="vo3d-fs-btn" class="vo3d-top-btn" style="background:#dc2626;color:#fff;border-color:#ef4444;" onclick="toggleVirtualOfficeFullscreen(false)">✕ Exit Virtual Office</button>
+      </div>
+    </div>
+    <button type="button" id="vo3d-voice-unlock" onclick="vo3dAction('unlock_voice')">🔊 Tap to Hear Receptionist Voice</button>
+    <div id="vo3d-top-card">
+      <div id="vo3d-card-eye">WELCOME</div>
+      <div id="vo3d-card-title">Welcome to ECOMM SANDIP</div>
+      <div id="vo3d-card-sub">Namaste! Welcome to our E-Commerce Automation Office.</div>
+    </div>
+    <button type="button" id="vo3d-skip-btn">Skip Intro ↗</button>
+    <div id="vo3d-reception-menu">
+      <div class="vo3d-rec-eyebrow">👩‍💼 RECEPTIONIST</div>
+      <div class="vo3d-rec-title">Hello! Which Department Would You Like to Visit?</div>
+      <div class="vo3d-rec-sub">Click any department — our Receptionist will speak &amp; guide you there!</div>
+      <div class="vo3d-dept-grid">
+        <button type="button" class="vo3d-dept-btn" onclick="vo3dAction('visit','flipkart')"><span>1. 🟦 Flipkart Automation</span><span class="sub-d">Thermal Crop • Seller API • FM Scan</span></button>
+        <button type="button" class="vo3d-dept-btn" onclick="vo3dAction('visit','amazon')"><span>2. 🟧 Amazon Automation</span><span class="sub-d">3X Bold SKU • Easy Ship 3K+ Bot</span></button>
+        <button type="button" class="vo3d-dept-btn" onclick="vo3dAction('visit','meesho')"><span>3. 🟪 Meesho Automation</span><span class="sub-d">700+ Crop • Brand Logo &amp; Store QR</span></button>
+        <button type="button" class="vo3d-dept-btn" onclick="vo3dAction('visit','custom')"><span>4. 👑 Custom Software</span><span class="sub-d">Boss Cabin • Tailor-Made Apps</span></button>
+        <button type="button" class="vo3d-dept-btn" onclick="vo3dAction('visit','pricing')"><span>5. 💳 Pricing &amp; Plans</span><span class="sub-d">Wallet ₹0.20 • ₹499/mo • Yearly</span></button>
+        <button type="button" class="vo3d-dept-btn" onclick="vo3dAction('visit','support')"><span>6. 🎧 Demo &amp; Support</span><span class="sub-d">Free Setup • WhatsApp 9724747690</span></button>
+        <button type="button" class="vo3d-dept-btn" onclick="vo3dAction('visit','warehouse')"><span>7. 📦 Visit Warehouse</span><span class="sub-d">Live LED Packing &amp; Courier Trucks</span></button>
+        <button type="button" class="vo3d-dept-btn" onclick="vo3dAction('visit','wms')"><span>8. 📊 WMS System</span><span class="sub-d">Barcode Rack Picking &amp; Inventory</span></button>
+      </div>
+      <div style="margin-top:8px;display:flex;gap:7px;flex-wrap:wrap;">
+        <button type="button" class="vo3d-btn vo3d-btn-soft" style="flex:1;padding:7px 9px;font-size:0.75rem;" onclick="vo3dAction('exit')">🏁 Office Exit &amp; Free Demo</button>
+        <button type="button" class="vo3d-btn vo3d-btn-ghost" style="padding:7px 9px;font-size:0.75rem;" onclick="document.getElementById('vo3d-reception-menu').style.display='none'">🚶 Free Roam</button>
+      </div>
+    </div>
+    <div id="vo3d-dept-popup">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;">
+        <div><span id="vo3d-pop-badge" class="vo3d-pop-badge" style="background:#2563eb;">DEPARTMENT</span><h3 id="vo3d-pop-title">Department</h3></div>
+        <button type="button" onclick="vo3dAction('close_popup')" style="background:#f1f5f9;border:none;width:30px;height:30px;border-radius:50%;font-size:1.1rem;cursor:pointer;font-weight:800;">×</button>
+      </div>
+      <p id="vo3d-pop-sub"></p>
+      <div id="vo3d-pop-body"></div>
+      <div id="vo3d-pop-actions" class="vo3d-pop-actions"></div>
+    </div>
+    <div id="vo3d-joystick" title="Drag to Walk"><div id="vo3d-joy-knob"></div></div>
+    <div class="vo3d-ctrl-hint">🖱️ Drag: Rotate &nbsp;|&nbsp; Scroll: Zoom &nbsp;|&nbsp; WASD/Arrows: Walk &nbsp;|&nbsp; Click Room to Visit &nbsp;|&nbsp; Esc: Exit</div>
+    <div id="vo3d-fallback">
+      <div style="max-width:860px;margin:0 auto;background:#fff;border:1.5px solid #cbd5e1;border-radius:18px;padding:24px;">
+        <h2 style="color:#0f172a;margin-bottom:6px;">🏢 SANDIP ECOMM SANDIP — Interactive Office Directory</h2>
+        <p style="color:#475569;font-size:0.88rem;margin-bottom:16px;">Aapke browser me WebGL 3D disabled hai, isliye humne fast Interactive Office Map open kiya hai:</p>
+        <div class="vo3d-dept-grid" style="gap:10px;">
+          <button type="button" class="vo3d-dept-btn" onclick="toggleVirtualOfficeFullscreen(false);openView('flipkart');"><span>1. 🟦 Flipkart Automation</span><span class="sub-d">Open Flipkart Label Cropper →</span></button>
+          <button type="button" class="vo3d-dept-btn" onclick="toggleVirtualOfficeFullscreen(false);openView('amazon');"><span>2. 🟧 Amazon Automation</span><span class="sub-d">Open Amazon 3X Big SKU Cropper →</span></button>
+          <button type="button" class="vo3d-dept-btn" onclick="toggleVirtualOfficeFullscreen(false);openView('meesho');"><span>3. 🟪 Meesho Automation</span><span class="sub-d">Open Meesho Crop + QR + Logo →</span></button>
+          <a class="vo3d-dept-btn" style="text-decoration:none;" href="https://wa.me/919724747690?text=Hello%20Sandip!%20Mujhe%20Custom%20Software%20ke%20baare%20me%20baat%20karni%20hai." target="_blank" rel="noopener noreferrer"><span>4. 👑 Custom Software Cabin</span><span class="sub-d">Contact on WhatsApp →</span></a>
+          <button type="button" class="vo3d-dept-btn" onclick="toggleVirtualOfficeFullscreen(false);document.getElementById('pricing').scrollIntoView({behavior:'smooth'});"><span>5. 💳 Pricing &amp; Plans</span><span class="sub-d">Wallet ₹0.20 • ₹499/mo • Yearly →</span></button>
+          <a class="vo3d-dept-btn" style="text-decoration:none;" href="https://wa.me/919724747690?text=Hello%20Sandip!%20Mujhe%20Live%20Demo%20aur%20Warehouse%20WMS%20details%20chahiye." target="_blank" rel="noopener noreferrer"><span>6–8. 📦 Warehouse, WMS &amp; Support</span><span class="sub-d">Get Live Demo on WhatsApp →</span></a>
+        </div>
+      </div>
+    </div>
+  </div>
 </div>
 
 <!-- ====================================================================== -->
@@ -1445,7 +1842,7 @@
 </footer>
 
 <!-- Floating Big WhatsApp Button -->
-<a class="wa-float" href="https://wa.me/919724747690?text=Hello%20Sandip%20Support!%20Mujhe%20Flipkart%2FAmazon%2FMeesho%20Label%20Cropper%20ke%20baare%20me%20help%20chahiye." target="_blank" rel="noopener noreferrer" title="Chat on WhatsApp: 9724747690" aria-label="WhatsApp Support">
+<a class="wa-float btn-es-wa-float" href="https://wa.me/919724747690?text=Hello%20Sandip%20Support!%20Mujhe%20Flipkart%2FAmazon%2FMeesho%20Label%20Cropper%20ke%20baare%20me%20help%20chahiye." target="_blank" rel="noopener noreferrer" title="Chat on WhatsApp: 9724747690" aria-label="WhatsApp Support">
   <svg viewBox="0 0 32 32"><path d="M16.01 3.2c-7.07 0-12.8 5.73-12.8 12.8 0 2.26.59 4.46 1.71 6.4L3.1 28.8l6.58-1.73a12.75 12.75 0 0 0 6.33 1.67h.01c7.06 0 12.8-5.73 12.8-12.8 0-3.42-1.33-6.64-3.75-9.05A12.72 12.72 0 0 0 16.01 3.2zm7.47 18.17c-.31.88-1.83 1.68-2.53 1.78-.65.1-1.48.14-2.39-.15-.55-.18-1.26-.41-2.16-.8-3.8-1.64-6.28-5.47-6.47-5.72-.19-.25-1.55-2.06-1.55-3.93 0-1.87.98-2.79 1.33-3.17.35-.38.76-.48 1.01-.48.25 0 .51.01.73.02.23.01.55-.09.86.66.31.76 1.08 2.63 1.17 2.82.1.19.16.41.03.66-.13.25-.19.41-.38.63-.19.22-.4.49-.57.66-.19.19-.39.4-.17.78.22.38.98 1.61 2.11 2.61 1.45 1.29 2.67 1.69 3.05 1.88.38.19.6.16.82-.1.22-.25.95-1.11 1.2-1.49.25-.38.51-.32.85-.19.35.13 2.21 1.04 2.59 1.23.38.19.63.28.73.44.09.16.09.92-.22 1.8z"/></svg>
 </a>
 
@@ -3287,9 +3684,7 @@
     const setTxt = (id, val) => { const el = document.getElementById(id); if (el && val) el.textContent = val; };
     setTxt("dyn-brand-logo", SITE_CFG.brandName);
     setTxt("dyn-footer-brand", SITE_CFG.brandName.replace(/^⚡\s*/, ""));
-    setTxt("dyn-hero-badge", SITE_CFG.heroBadge);
-    setTxt("dyn-hero-title", SITE_CFG.heroTitle);
-    setTxt("dyn-hero-sub", SITE_CFG.heroSub);
+    // Keep luxury v22 hero typography intact while syncing brand, contact, ads, pricing & quotas!
 
     const wa10 = String(SITE_CFG.whatsapp || "9724747690").replace(/\D/g, "").slice(-10) || "9724747690";
     const waFull = "91" + wa10;
@@ -3528,7 +3923,7 @@
     const els = document.querySelectorAll(scopeSelectors);
     let idx = 1;
     els.forEach(el => {
-      if (el.closest("#vo3d-section") || el.closest("#vo3d-overlay") || el.dataset.noVe === "1") return;
+      if (el.closest("#vo3d-section") || el.closest("#vo3d-overlay") || el.closest("[data-no-ve]") || el.dataset.noVe === "1") return;
       if (el.closest("#cf-track") || el.closest("#ad-right-list")) return; // Managed dynamically by Products tab
       if (el.getAttribute("href") === "#admin") return; // Keep Admin trigger safe
       if (!el.dataset.editId) {
@@ -3704,7 +4099,7 @@
         }
         if (msg) msg.textContent = "Building Modern Office, Receptionist & Smart Warehouse…";
         if (!window.SandipVirtualOffice3D) {
-          await loadExternalScriptOnce("./virtual-office-3d.js?v=21", false);
+          await loadExternalScriptOnce("./virtual-office-3d.js?v=22", false);
         }
         _vo3dScriptLoaded = true;
       } catch (err) {
@@ -3731,18 +4126,19 @@
     ov.classList.toggle("is-fullscreen", goFull);
     document.body.classList.toggle("vo3d-fullscreen-active", goFull);
     document.body.style.overflow = goFull ? "hidden" : "";
-    if (btn) btn.textContent = goFull ? "↙ Exit Full Screen" : "⛶ Full Screen";
+    if (btn) btn.textContent = "✕ Exit Virtual Office";
     if (window.SandipVirtualOffice3D) {
       if (goFull) window.SandipVirtualOffice3D.unlockVoice();
+      else window.SandipVirtualOffice3D.stopVoice();
       setTimeout(() => window.SandipVirtualOffice3D.resize(), 60);
     }
   }
 
   function scrollTo3DOffice(enterFull) {
+    if (enterFull) { enterVirtualOfficeFull(); return; }
     openView("home");
-    const sec = document.getElementById("vo3d-section");
+    const sec = document.getElementById("vo3d-showcase-sec");
     if (sec) sec.scrollIntoView({ behavior: "smooth" });
-    if (enterFull) toggleVirtualOfficeFullscreen(true);
   }
 
   function vo3dAction(cmd, arg) {
@@ -3773,11 +4169,10 @@
   fetchCloudSiteCfg();
   initDpdpNoticeBar();
 
-  // Auto-start Live 3D Virtual Office Preview right at startup (non-blocking)!
-  if (document.readyState === "loading") {
-    window.addEventListener("DOMContentLoaded", () => setTimeout(startLive3DPreview, 120));
-  } else {
-    setTimeout(startLive3DPreview, 120);
+  // Lazy-Launch 3D Virtual Office ONLY when visitor clicks "ENTER OUR VIRTUAL OFFICE"!
+  async function enterVirtualOfficeFull() {
+    toggleVirtualOfficeFullscreen(true);
+    await startLive3DPreview();
   }
 
   // Support direct hash navigation (#flipkart-crop, #amazon-crop, #meesho-crop, #3d)
@@ -3786,8 +4181,9 @@
   else if (initHash.includes("amazon")) openView("amazon");
   else if (initHash.includes("meesho")) openView("meesho");
   else if (initHash.includes("office") || initHash.includes("3d")) {
-    setTimeout(() => toggleVirtualOfficeFullscreen(true), 400);
+    setTimeout(() => enterVirtualOfficeFull(), 300);
   }
 </script>
+<script defer src="./premium-ui.js?v=22"></script>
 </body>
 </html>

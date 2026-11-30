@@ -1,0 +1,1297 @@
+/* ============================================================================
+ *  ECOM SANDIP — NEXT-GEN LUXURY EDITORIAL TECH DESIGN SYSTEM (v22)
+ *  Palette: Deep Midnight Navy, Obsidian Black, Pearl White, Electric Blue,
+ *           Royal Purple, Vibrant Orange, Flipkart/Amazon/Meesho Brand Accents
+ *  Includes: 12-Type Exclusive ECOM SANDIP Button Design System, Floating Pill
+ *            Navbar, Cinematic Hero, 3D Tilt Poster Cards, Workflow Simulator,
+ *            Horizontal Draggable Showcase, Automation Pipeline, Reduced Motion
+ * ============================================================================ */
+
+:root {
+  --es-navy: #050914;
+  --es-midnight: #0a1024;
+  --es-obsidian: #070910;
+  --es-pearl: #f8f7f4;
+  --es-cream: #f2efe9;
+  --es-white: #ffffff;
+  --es-ink: #0b1120;
+  --es-slate: #475569;
+  --es-blue: #2563eb;
+  --es-electric: #38bdf8;
+  --es-purple: #7c3aed;
+  --es-magenta: #db2777;
+  --es-orange: #f97316;
+  --es-gold: #f59e0b;
+  --es-emerald: #10b981;
+  --es-wa: #25D366;
+  --es-font-display: 'Space Grotesk', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --es-font-body: 'Plus Jakarta Sans', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --es-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html { scroll-behavior: smooth; }
+body {
+  font-family: var(--es-font-body);
+  background: var(--es-pearl);
+  color: var(--es-ink);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+h1, h2, h3, .es-display { font-family: var(--es-font-display); letter-spacing: -0.025em; }
+
+/* Keyboard Focus Accessibility */
+:focus-visible {
+  outline: 2.5px solid var(--es-electric) !important;
+  outline-offset: 3px !important;
+}
+
+/* ============================================================================
+ *  1. PREMIUM FLOATING PILL STICKY NAVBAR (REFERENCE VIDEO SIGNATURE!)
+ * ============================================================================ */
+header.es-navbar {
+  position: fixed;
+  top: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(1220px, calc(100% - 24px));
+  padding: 9px 16px 9px 20px;
+  border-radius: 999px;
+  background: rgba(7, 11, 24, 0.72);
+  backdrop-filter: blur(18px) saturate(160%);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 18px 44px rgba(2, 6, 23, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  z-index: 120;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  transition: all 0.35s var(--es-ease);
+}
+header.es-navbar.is-scrolled {
+  top: 8px;
+  width: min(1160px, calc(100% - 20px));
+  padding: 7px 14px 7px 18px;
+  background: rgba(5, 9, 20, 0.90);
+  border-color: rgba(56, 189, 248, 0.28);
+  box-shadow: 0 20px 50px rgba(2, 6, 23, 0.55);
+}
+header.es-navbar .logo {
+  font-family: var(--es-font-display);
+  font-size: 1.08rem;
+  font-weight: 800;
+  color: #fff;
+  letter-spacing: 0.04em;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+}
+.es-logo-mark {
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+  background: linear-gradient(135deg, #38bdf8, #4f46e5 60%, #9333ea);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.95rem;
+  box-shadow: 0 0 18px rgba(56, 189, 248, 0.45);
+}
+.es-nav-center {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.es-nav-link {
+  color: rgba(226, 232, 240, 0.85);
+  font-weight: 700;
+  font-size: 0.82rem;
+  padding: 7px 12px;
+  border-radius: 999px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  transition: color 0.2s, background 0.2s, transform 0.2s;
+  white-space: nowrap;
+}
+.es-nav-link:hover { color: #fff; background: rgba(255, 255, 255, 0.09); }
+.es-nav-link.is-active {
+  background: linear-gradient(135deg, rgba(56, 189, 248, 0.22), rgba(99, 102, 241, 0.34));
+  color: #fff;
+  box-shadow: inset 0 0 0 1px rgba(125, 211, 252, 0.42);
+}
+.es-nav-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.es-burger {
+  display: none;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+  cursor: pointer;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.15rem;
+}
+
+/* Animated Mobile Drawer */
+#es-mobile-drawer {
+  position: fixed;
+  inset: 0;
+  z-index: 190;
+  background: rgba(5, 9, 20, 0.86);
+  backdrop-filter: blur(18px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 30px 24px;
+  gap: 10px;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(-14px);
+  transition: opacity 0.28s var(--es-ease), transform 0.28s var(--es-ease);
+}
+#es-mobile-drawer.open {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+.es-mob-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 18px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #fff;
+  font-family: var(--es-font-display);
+  font-size: 1.05rem;
+  font-weight: 700;
+  cursor: pointer;
+  text-align: left;
+}
+.es-mob-close {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+  font-size: 1.4rem;
+  cursor: pointer;
+}
+
+@media (max-width: 1040px) {
+  .es-nav-center { display: none; }
+  .es-burger { display: inline-flex; }
+}
+
+/* Tool workspaces need clean top spacing below fixed pill navbar */
+.workspace-wrap { padding-top: 76px !important; }
+
+/* ============================================================================
+ *  2. EXCLUSIVE 12-TYPE ECOM SANDIP BUTTON DESIGN SYSTEM
+ * ============================================================================ */
+.es-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 13px 24px;
+  border-radius: 999px;
+  font-family: var(--es-font-display);
+  font-weight: 800;
+  font-size: 0.9rem;
+  letter-spacing: 0.02em;
+  border: none;
+  cursor: pointer;
+  text-decoration: none;
+  overflow: hidden;
+  transition: transform 0.26s var(--es-ease), box-shadow 0.26s var(--es-ease), background 0.26s, color 0.26s;
+  will-change: transform;
+  user-select: none;
+}
+.es-btn .es-arrow {
+  display: inline-flex;
+  transition: transform 0.26s var(--es-ease);
+}
+.es-btn:hover .es-arrow { transform: translateX(4px); }
+.es-btn:active { transform: scale(0.97) !important; }
+
+/* Ripple Element injected on Click */
+.es-ripple {
+  position: absolute;
+  border-radius: 50%;
+  transform: scale(0);
+  background: rgba(255, 255, 255, 0.42);
+  pointer-events: none;
+  animation: esRippleAnim 0.6s linear;
+}
+@keyframes esRippleAnim {
+  to { transform: scale(3.5); opacity: 0; }
+}
+
+/* #1. Magnetic Gradient Button (Hero Primary) */
+.btn-es-magnetic {
+  background: linear-gradient(135deg, #2563eb 0%, #6366f1 50%, #9333ea 100%);
+  background-size: 200% 200%;
+  color: #fff;
+  box-shadow: 0 12px 32px rgba(79, 70, 229, 0.45), 0 0 0 1px rgba(255, 255, 255, 0.22) inset;
+  animation: esGradFlow 5s ease infinite;
+}
+.btn-es-magnetic:hover {
+  box-shadow: 0 18px 42px rgba(99, 102, 241, 0.62), 0 0 24px rgba(56, 189, 248, 0.4);
+}
+@keyframes esGradFlow {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+/* #2. Liquid Fill Button (Hero Secondary) */
+.btn-es-liquid {
+  background: rgba(255, 255, 255, 0.08);
+  color: #ffffff;
+  border: 1.5px solid rgba(56, 189, 248, 0.65);
+  backdrop-filter: blur(10px);
+  z-index: 1;
+}
+.btn-es-liquid::before {
+  content: "";
+  position: absolute;
+  left: -10%;
+  top: 105%;
+  width: 120%;
+  height: 150%;
+  background: linear-gradient(135deg, #0ea5e9, #2563eb);
+  border-radius: 42%;
+  z-index: -1;
+  transition: top 0.48s var(--es-ease), border-radius 0.48s var(--es-ease);
+}
+.btn-es-liquid:hover::before { top: -22%; border-radius: 18%; }
+.btn-es-liquid:hover {
+  border-color: #38bdf8;
+  box-shadow: 0 14px 34px rgba(14, 165, 233, 0.42);
+}
+
+/* #3. Animated Neon Border Button (Hero Tertiary & Popular Plan) */
+.btn-es-neon {
+  background: #0a1024;
+  color: #f8fafc;
+  padding: 2px;
+  border-radius: 999px;
+}
+.btn-es-neon::before {
+  content: "";
+  position: absolute;
+  inset: -60%;
+  background: conic-gradient(from 0deg, #38bdf8, #7c3aed, #f97316, #2563eb, #38bdf8);
+  animation: esSpinBorder 3.8s linear infinite;
+  z-index: 0;
+}
+.btn-es-neon > span.es-neon-inner {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 22px;
+  border-radius: 999px;
+  background: rgba(9, 14, 30, 0.93);
+  transition: background 0.25s;
+}
+.btn-es-neon:hover > span.es-neon-inner { background: rgba(15, 23, 42, 0.78); }
+.btn-es-neon:hover { box-shadow: 0 0 28px rgba(124, 58, 237, 0.55); }
+@keyframes esSpinBorder { to { transform: rotate(360deg); } }
+
+/* #4. 3D Floating Depth Button (Enter Our Virtual Office!) */
+.btn-es-3dfloat {
+  background: linear-gradient(135deg, #0d9488 0%, #2563eb 55%, #4f46e5 100%);
+  color: #fff;
+  border-radius: 16px;
+  padding: 15px 28px;
+  box-shadow: 0 7px 0 #1e1b4b, 0 18px 36px rgba(13, 148, 136, 0.42);
+  transform: translateY(0);
+}
+.btn-es-3dfloat:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 0 #1e1b4b, 0 24px 44px rgba(56, 189, 248, 0.5);
+}
+.btn-es-3dfloat:active {
+  transform: translateY(4px) !important;
+  box-shadow: 0 2px 0 #1e1b4b, 0 8px 18px rgba(13, 148, 136, 0.35);
+}
+
+/* #5. Glassmorphism Button */
+.btn-es-glass {
+  background: rgba(255, 255, 255, 0.14);
+  color: #fff;
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.18);
+}
+.btn-es-glass:hover {
+  background: rgba(255, 255, 255, 0.24);
+  transform: translateY(-2px);
+}
+.btn-es-glass.light-surface {
+  background: rgba(15, 23, 42, 0.06);
+  color: #0f172a;
+  border-color: rgba(15, 23, 42, 0.14);
+}
+.btn-es-glass.light-surface:hover {
+  background: #0f172a;
+  color: #fff;
+}
+
+/* #6. Electric Glow Button (Custom Software CTA) */
+.btn-es-glow {
+  background: linear-gradient(135deg, #f59e0b 0%, #f97316 55%, #ea580c 100%);
+  color: #0b1120;
+  font-weight: 900;
+  padding: 15px 30px;
+  box-shadow: 0 0 0 0 rgba(249, 115, 22, 0.55), 0 14px 34px rgba(249, 115, 22, 0.42);
+  animation: esElectricPulse 2.6s infinite;
+}
+.btn-es-glow:hover {
+  transform: translateY(-2px) scale(1.02);
+  box-shadow: 0 0 32px rgba(251, 191, 36, 0.72), 0 16px 40px rgba(234, 88, 12, 0.55);
+}
+@keyframes esElectricPulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(249, 115, 22, 0.5), 0 12px 30px rgba(249, 115, 22, 0.36); }
+  50% { box-shadow: 0 0 0 10px rgba(249, 115, 22, 0), 0 16px 38px rgba(249, 115, 22, 0.52); }
+}
+
+/* #7. Animated Icon Button */
+.btn-es-icon {
+  background: #0f172a;
+  color: #fff;
+  padding: 11px 18px;
+  border-radius: 13px;
+  border: 1px solid rgba(148, 163, 184, 0.25);
+}
+.btn-es-icon .es-ico-pill {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #38bdf8, #4f46e5);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.3s var(--es-ease);
+}
+.btn-es-icon:hover { background: #1e293b; transform: translateY(-2px); box-shadow: 0 12px 26px rgba(15, 23, 42, 0.22); }
+.btn-es-icon:hover .es-ico-pill { transform: rotate(-18deg) scale(1.12); }
+
+/* #8. Circular Arrow Button */
+.btn-es-circle {
+  width: 46px;
+  height: 46px;
+  padding: 0;
+  border-radius: 50%;
+  background: #ffffff;
+  color: #0f172a;
+  border: 1.5px solid #cbd5e1;
+  font-size: 1.15rem;
+  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.09);
+}
+.btn-es-circle:hover {
+  background: linear-gradient(135deg, #4f46e5, #2563eb);
+  color: #fff;
+  border-color: transparent;
+  transform: scale(1.08);
+}
+
+/* #9. Premium Download Button (Windows .EXE) */
+.btn-es-download {
+  background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 60%, #2563eb 100%);
+  color: #fff;
+  border-radius: 14px;
+  padding: 15px 28px;
+  border: 1px solid rgba(147, 197, 253, 0.4);
+  box-shadow: 0 14px 34px rgba(37, 99, 235, 0.32);
+}
+.btn-es-download .es-dl-arrow { display: inline-block; transition: transform 0.25s; }
+.btn-es-download:hover .es-dl-arrow { transform: translateY(3px); }
+.btn-es-download:hover { box-shadow: 0 18px 42px rgba(37, 99, 235, 0.48); transform: translateY(-2px); }
+
+/* #10. Interactive Platform Buttons (Flipkart / Amazon / Meesho) */
+.btn-es-plat-fk {
+  background: #ffffff; color: #1d4ed8;
+  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.22);
+}
+.btn-es-plat-fk:hover { background: #fde047; color: #0f172a; transform: translateY(-2px); }
+
+.btn-es-plat-amz {
+  background: #0f172a; color: #fbbf24;
+  border: 1px solid rgba(251, 191, 36, 0.45);
+  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.28);
+}
+.btn-es-plat-amz:hover { background: #ffffff; color: #c2410c; transform: translateY(-2px); }
+
+.btn-es-plat-msh {
+  background: #ffffff; color: #7e22ce;
+  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.22);
+}
+.btn-es-plat-msh:hover { background: #fce7f3; color: #9d174d; transform: translateY(-2px); }
+
+/* #11. Floating WhatsApp Button (Upgraded Pulsing Ring) */
+.wa-float.btn-es-wa-float {
+  background: linear-gradient(135deg, #25D366, #16a34a);
+  box-shadow: 0 10px 28px rgba(37, 211, 102, 0.48);
+}
+.wa-float.btn-es-wa-float::after {
+  content: "";
+  position: absolute;
+  inset: -6px;
+  border-radius: 50%;
+  border: 2px solid rgba(37, 211, 102, 0.55);
+  animation: esWaRing 2.2s ease-out infinite;
+  pointer-events: none;
+}
+@keyframes esWaRing {
+  0% { transform: scale(0.95); opacity: 0.85; }
+  100% { transform: scale(1.38); opacity: 0; }
+}
+
+/* #12. Scroll-to-Explore Button */
+.btn-es-scroll {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 18px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: #cbd5e1;
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.25s;
+}
+.btn-es-scroll:hover { background: rgba(56, 189, 248, 0.16); color: #fff; border-color: rgba(56, 189, 248, 0.5); }
+.es-mouse-ico {
+  width: 16px; height: 24px; border: 1.8px solid #38bdf8; border-radius: 999px; position: relative;
+}
+.es-mouse-ico::before {
+  content: ""; position: absolute; left: 50%; top: 5px; width: 3px; height: 6px;
+  background: #38bdf8; border-radius: 999px; transform: translateX(-50%);
+  animation: esMouseDrop 1.6s ease-in-out infinite;
+}
+@keyframes esMouseDrop {
+  0%, 100% { transform: translate(-50%, 0); opacity: 1; }
+  75% { transform: translate(-50%, 7px); opacity: 0.2; }
+}
+
+/* ============================================================================
+ *  3. CINEMATIC FULL-SCREEN HERO SECTION
+ * ============================================================================ */
+.es-hero {
+  position: relative;
+  min-height: 100vh;
+  padding: 112px 5% 48px;
+  background:
+    radial-gradient(ellipse 75% 55% at 15% 18%, rgba(37, 99, 235, 0.28), transparent 60%),
+    radial-gradient(ellipse 60% 50% at 88% 22%, rgba(124, 58, 237, 0.28), transparent 60%),
+    radial-gradient(ellipse 50% 45% at 72% 88%, rgba(249, 115, 22, 0.18), transparent 65%),
+    linear-gradient(180deg, #050914 0%, #090f24 62%, #070b18 100%);
+  color: #ffffff;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.es-hero-grid-bg {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(148, 163, 184, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(148, 163, 184, 0.06) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(circle at 50% 40%, #000 35%, transparent 82%);
+  pointer-events: none;
+}
+.es-hero-inner {
+  position: relative;
+  z-index: 5;
+  max-width: 1220px;
+  width: 100%;
+  margin: auto;
+  display: grid;
+  grid-template-columns: 1.12fr 0.88fr;
+  align-items: center;
+  gap: 44px;
+}
+.es-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(56, 189, 248, 0.12);
+  border: 1px solid rgba(56, 189, 248, 0.32);
+  color: #7dd3fc;
+  font-size: 0.74rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin-bottom: 18px;
+}
+.es-live-dot {
+  width: 8px; height: 8px; border-radius: 50%; background: #22c55e;
+  box-shadow: 0 0 10px #22c55e;
+  animation: esDotBlink 1.8s infinite;
+}
+@keyframes esDotBlink { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+
+.es-hero-title {
+  font-size: clamp(2.25rem, 4.9vw, 4.15rem);
+  font-weight: 900;
+  line-height: 1.03;
+  letter-spacing: -0.035em;
+  margin-bottom: 16px;
+  background: linear-gradient(135deg, #ffffff 0%, #e0f2fe 52%, #93c5fd 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.es-hero-sub {
+  font-family: var(--es-font-display);
+  font-size: clamp(1.05rem, 1.8vw, 1.38rem);
+  font-weight: 700;
+  color: #f8fafc;
+  margin-bottom: 10px;
+}
+.es-hero-support {
+  color: #94a3b8;
+  font-size: 0.98rem;
+  max-width: 560px;
+  line-height: 1.65;
+  margin-bottom: 26px;
+}
+.es-hero-ctas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  margin-bottom: 26px;
+}
+.es-hero-trust-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  padding-top: 18px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+.es-trust-stat strong { display: block; font-family: var(--es-font-display); font-size: 1.15rem; color: #fff; }
+.es-trust-stat span { font-size: 0.74rem; color: #94a3b8; font-weight: 600; }
+
+/* Right 3D Floating Thermal Printer + Animated Shipping Labels Stage */
+.es-hero-stage {
+  position: relative;
+  height: 460px;
+  perspective: 1100px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.es-stage-orb {
+  position: absolute;
+  width: 340px;
+  height: 340px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(56, 189, 248, 0.24), rgba(124, 58, 237, 0.16) 55%, transparent 72%);
+  filter: blur(16px);
+  animation: esOrbFloat 7s ease-in-out infinite;
+}
+@keyframes esOrbFloat { 0%,100% { transform: scale(1) translateY(0); } 50% { transform: scale(1.08) translateY(-12px); } }
+
+.es-printer-rig {
+  position: relative;
+  width: 310px;
+  transform: rotateY(-12deg) rotateX(8deg);
+  transform-style: preserve-3d;
+  animation: esRigFloat 5.5s ease-in-out infinite;
+}
+@keyframes esRigFloat {
+  0%, 100% { transform: rotateY(-12deg) rotateX(8deg) translateY(0px); }
+  50% { transform: rotateY(-6deg) rotateX(5deg) translateY(-10px); }
+}
+.es-printer-body {
+  position: relative;
+  background: linear-gradient(160deg, #1e293b 0%, #0f172a 100%);
+  border: 1.5px solid rgba(148, 163, 184, 0.3);
+  border-radius: 22px;
+  padding: 18px 20px 22px;
+  box-shadow: 0 28px 64px rgba(0, 0, 0, 0.58), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+}
+.es-printer-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+.es-printer-brand { font-size: 0.7rem; font-weight: 900; letter-spacing: 0.14em; color: #38bdf8; }
+.es-printer-leds { display: flex; gap: 6px; }
+.es-printer-leds i { width: 7px; height: 7px; border-radius: 50%; display: block; }
+.es-printer-slot {
+  height: 12px;
+  background: #020617;
+  border-radius: 999px;
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  box-shadow: inset 0 3px 6px #000, 0 0 16px rgba(56, 189, 248, 0.35);
+  position: relative;
+}
+.es-printer-laser {
+  position: absolute;
+  left: 6%;
+  right: 6%;
+  top: 50%;
+  height: 2px;
+  background: #38bdf8;
+  box-shadow: 0 0 12px #38bdf8;
+  animation: esLaserPulse 1.8s ease-in-out infinite;
+}
+@keyframes esLaserPulse { 0%,100% { opacity: 0.35; } 50% { opacity: 1; } }
+
+/* Animated Label Extruding from Thermal Printer */
+.es-extrude-window {
+  margin: -4px auto 0;
+  width: 230px;
+  height: 215px;
+  overflow: hidden;
+  position: relative;
+  border-radius: 0 0 12px 12px;
+}
+.es-printed-label {
+  background: #ffffff;
+  color: #0f172a;
+  border-radius: 8px;
+  padding: 12px 13px;
+  border: 1.5px solid #cbd5e1;
+  box-shadow: 0 18px 34px rgba(0, 0, 0, 0.35);
+  animation: esPrintFeed 4.2s var(--es-ease) infinite;
+}
+@keyframes esPrintFeed {
+  0% { transform: translateY(-88%); opacity: 0.2; }
+  25%, 78% { transform: translateY(8px); opacity: 1; }
+  100% { transform: translateY(115%); opacity: 0; }
+}
+.es-lbl-hdr {
+  display: flex; justify-content: space-between; align-items: center;
+  font-size: 0.68rem; font-weight: 900; padding-bottom: 6px; border-bottom: 1.5px solid #0f172a;
+}
+.es-lbl-barcode {
+  height: 30px; margin: 8px 0;
+  background: repeating-linear-gradient(90deg, #0f172a 0 2px, #fff 2px 4px, #0f172a 4px 7px, #fff 7px 9px, #0f172a 9px 10px, #fff 10px 13px);
+}
+.es-lbl-sku {
+  background: #fef3c7; border: 1.5px solid #0f172a; border-radius: 6px;
+  padding: 6px 8px; font-size: 0.76rem; font-weight: 900; color: #991b1b; text-align: center;
+}
+
+/* Floating Orbiting Marketplace & PDF Chips around Printer */
+.es-float-card {
+  position: absolute;
+  background: rgba(15, 23, 42, 0.86);
+  backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 14px;
+  padding: 10px 13px;
+  color: #fff;
+  box-shadow: 0 18px 38px rgba(0, 0, 0, 0.42);
+  font-size: 0.74rem;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.es-fc-1 { top: 20px; left: -12px; border-color: rgba(59, 130, 246, 0.55); animation: esBobA 4.6s ease-in-out infinite; }
+.es-fc-2 { top: 44px; right: -10px; border-color: rgba(249, 115, 22, 0.55); animation: esBobB 5.2s ease-in-out infinite; }
+.es-fc-3 { bottom: 30px; left: 0px; border-color: rgba(168, 85, 247, 0.55); animation: esBobB 4.9s ease-in-out infinite; }
+.es-fc-4 { bottom: 18px; right: 4px; border-color: rgba(16, 185, 129, 0.55); animation: esBobA 5.5s ease-in-out infinite; }
+@keyframes esBobA { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-9px); } }
+@keyframes esBobB { 0%,100% { transform: translateY(0); } 50% { transform: translateY(9px); } }
+
+.es-hero-bottom {
+  position: relative;
+  z-index: 5;
+  text-align: center;
+  margin-top: 22px;
+}
+
+/* ============================================================================
+ *  4. EDITORIAL SECTION SHELLS & SCROLL REVEAL SYSTEM
+ * ============================================================================ */
+.es-sec {
+  padding: 86px 5%;
+  position: relative;
+}
+.es-sec-pearl { background: var(--es-pearl); color: var(--es-ink); }
+.es-sec-white { background: #ffffff; color: var(--es-ink); }
+.es-sec-dark {
+  background: radial-gradient(circle at 80% 15%, rgba(79, 70, 229, 0.22), transparent 55%),
+              linear-gradient(180deg, #060a17 0%, #0b1124 100%);
+  color: #ffffff;
+}
+.es-container { max-width: 1220px; margin: 0 auto; }
+
+.es-sec-head { text-align: center; max-width: 780px; margin: 0 auto 48px; }
+.es-sec-kicker {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 900;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--es-blue);
+  margin-bottom: 10px;
+}
+.es-sec-dark .es-sec-kicker { color: var(--es-electric); }
+.es-sec-h2 {
+  font-size: clamp(1.85rem, 3.6vw, 3rem);
+  font-weight: 900;
+  line-height: 1.08;
+  margin-bottom: 12px;
+}
+.es-sec-lead {
+  font-size: 1rem;
+  color: var(--es-slate);
+  line-height: 1.6;
+}
+.es-sec-dark .es-sec-lead { color: #94a3b8; }
+
+/* Scroll Reveal Animations */
+.es-reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.72s var(--es-ease), transform 0.72s var(--es-ease);
+}
+.es-reveal.in-view { opacity: 1; transform: translateY(0); }
+.es-reveal-delay-1 { transition-delay: 0.08s; }
+.es-reveal-delay-2 { transition-delay: 0.16s; }
+.es-reveal-delay-3 { transition-delay: 0.24s; }
+
+/* ============================================================================
+ *  5. "CHOOSE YOUR MARKETPLACE" — EDITORIAL POSTER CARDS ("PICK A SILK" STYLE!)
+ * ============================================================================ */
+.es-mp-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+.es-mp-card {
+  position: relative;
+  border-radius: 26px;
+  padding: 30px 26px 28px;
+  min-height: 470px;
+  color: #ffffff;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  cursor: pointer;
+  transform-style: preserve-3d;
+  transition: transform 0.35s var(--es-ease), box-shadow 0.35s var(--es-ease);
+  box-shadow: 0 22px 48px rgba(15, 23, 42, 0.16);
+}
+.es-mp-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(115deg, transparent 28%, rgba(255, 255, 255, 0.26) 48%, transparent 64%);
+  transform: translateX(-140%);
+  transition: transform 0.75s var(--es-ease);
+  pointer-events: none;
+}
+.es-mp-card:hover::after { transform: translateX(140%); }
+.es-mp-card:hover { box-shadow: 0 30px 64px rgba(15, 23, 42, 0.28); }
+
+.es-mp-fk { background: linear-gradient(155deg, #1d4ed8 0%, #1e40af 45%, #0f172a 100%); border: 1px solid rgba(147, 197, 253, 0.35); }
+.es-mp-amz { background: linear-gradient(155deg, #ea580c 0%, #c2410c 45%, #1c1008 100%); border: 1px solid rgba(253, 186, 116, 0.35); }
+.es-mp-msh { background: linear-gradient(155deg, #9333ea 0%, #be185d 52%, #1f0a2b 100%); border: 1px solid rgba(244, 114, 182, 0.35); }
+
+.es-mp-bg-word {
+  position: absolute;
+  top: 12px;
+  left: -8px;
+  font-family: var(--es-font-display);
+  font-size: 4.4rem;
+  font-weight: 900;
+  letter-spacing: -0.04em;
+  color: rgba(255, 255, 255, 0.12);
+  line-height: 0.9;
+  pointer-events: none;
+  user-select: none;
+}
+.es-mp-top {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.es-mp-badge {
+  background: rgba(255, 255, 255, 0.16);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+}
+.es-mp-visual {
+  position: relative;
+  z-index: 2;
+  margin: 22px 0;
+  min-height: 170px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.es-mini-label-mock {
+  width: 210px;
+  background: #ffffff;
+  color: #0f172a;
+  border-radius: 12px;
+  padding: 12px;
+  box-shadow: 0 22px 44px rgba(0, 0, 0, 0.38);
+  transform: rotate(-3deg);
+  transition: transform 0.45s var(--es-ease);
+}
+.es-mp-card:hover .es-mini-label-mock { transform: rotate(0deg) scale(1.05) translateY(-6px); }
+
+.es-mp-foot { position: relative; z-index: 2; }
+.es-mp-foot h3 { font-size: 1.6rem; font-weight: 900; margin-bottom: 6px; }
+.es-mp-foot p { font-size: 0.88rem; color: rgba(255, 255, 255, 0.85); margin-bottom: 18px; line-height: 1.5; }
+
+/* ============================================================================
+ *  6. "TRY THE WORKFLOW" — INTERACTIVE DEMO ("TRY THE LOOK" INSPIRATION!)
+ * ============================================================================ */
+.es-wf-shell {
+  background: #ffffff;
+  border: 1.5px solid #e2e8f0;
+  border-radius: 28px;
+  padding: 28px;
+  box-shadow: 0 22px 60px rgba(15, 23, 42, 0.07);
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 28px;
+  align-items: stretch;
+}
+.es-wf-stage {
+  background: radial-gradient(circle at 20% 20%, #eef2ff, #f8fafc 70%);
+  border: 1.5px solid #dbeafe;
+  border-radius: 22px;
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: relative;
+  overflow: hidden;
+}
+.es-wf-tabs {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+.es-wf-tab {
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1.5px solid #cbd5e1;
+  background: #fff;
+  font-weight: 800;
+  font-size: 0.78rem;
+  cursor: pointer;
+  color: #334155;
+  transition: all 0.2s;
+}
+.es-wf-tab.active {
+  background: #0f172a;
+  color: #fff;
+  border-color: #0f172a;
+}
+.es-wf-canvas {
+  flex: 1;
+  min-height: 255px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  padding: 12px 4px;
+}
+.es-wf-preview-card {
+  width: 215px;
+  background: #ffffff;
+  border: 2px solid #0f172a;
+  border-radius: 12px;
+  padding: 12px;
+  box-shadow: 0 16px 34px rgba(15, 23, 42, 0.14);
+  transition: all 0.35s var(--es-ease);
+}
+.es-wf-preview-card.multi-card {
+  border-color: #dc2626;
+  background: #fffbeb;
+}
+.es-wf-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px dashed #cbd5e1;
+}
+.es-wf-chip-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: #fff;
+  border: 1.5px solid #cbd5e1;
+  font-size: 0.76rem;
+  font-weight: 800;
+  color: #334155;
+  cursor: pointer;
+}
+.es-wf-chip-toggle.on {
+  background: #ecfdf5;
+  border-color: #16a34a;
+  color: #166534;
+}
+.es-wf-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  justify-content: space-between;
+}
+.es-wf-step {
+  padding: 15px 18px;
+  border-radius: 16px;
+  border: 1.5px solid #e2e8f0;
+  background: #f8fafc;
+  cursor: pointer;
+  transition: all 0.25s var(--es-ease);
+  text-align: left;
+}
+.es-wf-step:hover { border-color: #818cf8; background: #fff; }
+.es-wf-step.active {
+  background: linear-gradient(135deg, #0b1120, #1e293b);
+  color: #fff;
+  border-color: #38bdf8;
+  box-shadow: 0 14px 32px rgba(15, 23, 42, 0.18);
+}
+.es-wf-step .st-num {
+  font-size: 0.7rem; font-weight: 900; letter-spacing: 0.12em; color: #4f46e5;
+}
+.es-wf-step.active .st-num { color: #38bdf8; }
+.es-wf-step h4 { font-size: 1rem; font-weight: 800; margin: 2px 0; }
+.es-wf-step p { font-size: 0.82rem; color: #64748b; }
+.es-wf-step.active p { color: #cbd5e1; }
+
+/* ============================================================================
+ *  7. "POWERFUL TOOLS. SMARTER WORKFLOWS." — HORIZONTAL DRAGGABLE SLIDER
+ * ============================================================================ */
+.es-rail-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 26px;
+}
+.es-rail-track {
+  display: flex;
+  gap: 20px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding: 8px 4px 20px;
+  cursor: grab;
+  scrollbar-width: thin;
+  scrollbar-color: #6366f1 #e2e8f0;
+}
+.es-rail-track:active { cursor: grabbing; }
+.es-tool-slide {
+  flex: 0 0 330px;
+  scroll-snap-align: start;
+  background: #ffffff;
+  border: 1.5px solid #e2e8f0;
+  border-radius: 22px;
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-shadow: 0 14px 34px rgba(15, 23, 42, 0.06);
+  transition: transform 0.3s var(--es-ease), border-color 0.3s, box-shadow 0.3s;
+}
+.es-tool-slide:hover {
+  transform: translateY(-6px);
+  border-color: #6366f1;
+  box-shadow: 0 22px 48px rgba(79, 70, 229, 0.14);
+}
+.es-slide-art {
+  height: 146px;
+  border-radius: 15px;
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  padding: 12px;
+}
+
+/* ============================================================================
+ *  8. "FEEL THE POWER OF AUTOMATION" — CINEMATIC BENTO PIPELINE ("FEEL THE DRAPE")
+ * ============================================================================ */
+.es-auto-grid {
+  display: grid;
+  grid-template-columns: 1.18fr 0.82fr;
+  gap: 24px;
+  align-items: stretch;
+}
+.es-auto-stage {
+  background: radial-gradient(circle at 25% 20%, rgba(37, 99, 235, 0.25), rgba(7, 11, 24, 0.98) 70%);
+  border: 1.5px solid rgba(56, 189, 248, 0.3);
+  border-radius: 26px;
+  padding: 28px;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 410px;
+}
+.es-pipe-lanes {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  margin: 20px 0;
+  position: relative;
+}
+.es-pipe-node {
+  background: rgba(15, 23, 42, 0.84);
+  border: 1px solid rgba(148, 163, 184, 0.24);
+  border-radius: 16px;
+  padding: 14px 12px;
+  text-align: center;
+  position: relative;
+}
+.es-pipe-scanline {
+  position: absolute;
+  left: 8px; right: 8px; top: 18%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #38bdf8, transparent);
+  box-shadow: 0 0 12px #38bdf8;
+  animation: esScanY 2.4s ease-in-out infinite;
+}
+@keyframes esScanY { 0%,100% { top: 18%; } 50% { top: 78%; } }
+
+.es-auto-features {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.es-auto-feat-card {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 16px;
+  padding: 15px 18px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  transition: transform 0.25s, border-color 0.25s, background 0.25s;
+}
+.es-auto-feat-card:hover {
+  transform: translateX(6px);
+  border-color: rgba(56, 189, 248, 0.55);
+  background: rgba(56, 189, 248, 0.09);
+}
+.es-auto-ico {
+  width: 44px; height: 44px; min-width: 44px; border-radius: 12px;
+  background: linear-gradient(135deg, rgba(56, 189, 248, 0.22), rgba(124, 58, 237, 0.28));
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  display: flex; align-items: center; justify-content: center; font-size: 1.25rem;
+}
+
+/* ============================================================================
+ *  9. 3D VIRTUAL OFFICE ENTRY SHOWCASE CARD (RETAINED SPECIAL FEATURE!)
+ * ============================================================================ */
+.es-vo-showcase {
+  background: linear-gradient(135deg, #0b132b 0%, #162447 50%, #0f172a 100%);
+  border: 1.5px solid rgba(56, 189, 248, 0.38);
+  border-radius: 28px;
+  padding: 36px 34px;
+  color: #fff;
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 28px;
+  align-items: center;
+  box-shadow: 0 24px 60px rgba(2, 6, 23, 0.22);
+  position: relative;
+  overflow: hidden;
+}
+.es-vo-iso-preview {
+  background: radial-gradient(circle at 50% 45%, rgba(56, 189, 248, 0.2), rgba(15, 23, 42, 0.92));
+  border: 1px solid rgba(125, 211, 252, 0.32);
+  border-radius: 20px;
+  padding: 20px;
+  text-align: center;
+}
+
+/* ============================================================================
+ *  10. CUSTOM SOFTWARE + WHY ECOM SANDIP + PREMIUM PRICING CARDS
+ * ============================================================================ */
+.es-custom-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px;
+  align-items: center;
+}
+.es-custom-visual {
+  background: linear-gradient(150deg, rgba(30, 27, 75, 0.9), rgba(15, 23, 42, 0.96));
+  border: 1.5px solid rgba(251, 191, 36, 0.35);
+  border-radius: 24px;
+  padding: 24px;
+  box-shadow: 0 24px 54px rgba(0, 0, 0, 0.4);
+}
+.es-why-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 18px;
+}
+.es-why-card {
+  background: #ffffff;
+  border: 1.5px solid #e2e8f0;
+  border-radius: 20px;
+  padding: 22px;
+  transition: transform 0.3s var(--es-ease), box-shadow 0.3s, border-color 0.3s;
+}
+.es-why-card:hover {
+  transform: translateY(-5px);
+  border-color: #4f46e5;
+  box-shadow: 0 18px 40px rgba(79, 70, 229, 0.12);
+}
+.es-why-ico {
+  width: 48px; height: 48px; border-radius: 14px;
+  display: inline-flex; align-items: center; justify-content: center;
+  margin-bottom: 14px; font-size: 1.35rem;
+  transition: transform 0.35s var(--es-ease);
+}
+.es-why-card:hover .es-why-ico { transform: scale(1.12) rotate(-6deg); }
+
+/* Upgraded Premium Pricing Cards (Preserving Exact Existing Plans & data-price-card!) */
+.es-pricing-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 18px;
+}
+.price-card.es-pcard {
+  position: relative;
+  border-radius: 22px;
+  padding: 26px 20px 22px;
+  background: rgba(15, 23, 42, 0.85);
+  color: #fff;
+  border: 1.5px solid rgba(148, 163, 184, 0.22);
+  transition: transform 0.32s var(--es-ease), box-shadow 0.32s, border-color 0.32s;
+  overflow: hidden;
+}
+.price-card.es-pcard:hover {
+  transform: translateY(-7px);
+  border-color: #38bdf8;
+  box-shadow: 0 24px 52px rgba(37, 99, 235, 0.28);
+}
+.price-card.es-pcard.featured {
+  background: linear-gradient(160deg, rgba(30, 58, 138, 0.95), rgba(15, 23, 42, 0.98));
+  border: 2px solid #38bdf8;
+  box-shadow: 0 20px 50px rgba(56, 189, 248, 0.24);
+}
+.price-card.es-pcard.custom-tier {
+  background: linear-gradient(160deg, rgba(120, 53, 15, 0.85), rgba(15, 23, 42, 0.98));
+  border: 2px solid #f59e0b;
+}
+.price-card.es-pcard .price { color: #fff; font-family: var(--es-font-display); font-size: 2.05rem; }
+.price-card.es-pcard p { color: #cbd5e1 !important; }
+.es-plan-ico {
+  width: 44px; height: 44px; border-radius: 13px; margin: 0 auto 10px;
+  display: flex; align-items: center; justify-content: center; font-size: 1.3rem;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+/* Marquee Ticker Ribbon (Inspired by Reference Video Bottom Ribbon!) */
+.es-marquee {
+  background: linear-gradient(90deg, #0b1120, #1e1b4b, #0b1120);
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  color: #e2e8f0;
+  overflow: hidden;
+  padding: 13px 0;
+  white-space: nowrap;
+}
+.es-marquee-track {
+  display: inline-flex;
+  gap: 36px;
+  font-family: var(--es-font-display);
+  font-size: 0.84rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  animation: esMarqueeRun 26s linear infinite;
+}
+.es-marquee:hover .es-marquee-track { animation-play-state: paused; }
+@keyframes esMarqueeRun { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+
+/* Full-Screen 3D Virtual Office Modal Overlay (Lazy-Loaded On Click!) */
+#vo3d-overlay {
+  position: fixed !important;
+  inset: 0 !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  min-height: 100vh !important;
+  max-height: none !important;
+  border-radius: 0 !important;
+  border: none !important;
+  z-index: 9999 !important;
+  display: none !important;
+}
+#vo3d-overlay.is-fullscreen {
+  display: block !important;
+}
+
+/* Responsive Breakpoints */
+@media (max-width: 980px) {
+  .es-hero-inner, .es-wf-shell, .es-auto-grid, .es-vo-showcase, .es-custom-layout { grid-template-columns: 1fr; }
+  .es-mp-grid { grid-template-columns: 1fr; }
+  .es-hero-stage { height: 380px; }
+  .es-mp-card { min-height: 390px; }
+}
+@media (max-width: 640px) {
+  .es-hero { padding: 94px 4% 36px; min-height: auto; }
+  .es-sec { padding: 58px 4%; }
+  .es-pipe-lanes { grid-template-columns: 1fr; }
+  .es-tool-slide { flex: 0 0 84vw; }
+  .es-float-card { display: none; }
+}
+
+/* Accessibility: Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .es-reveal { opacity: 1 !important; transform: none !important; }
+}
