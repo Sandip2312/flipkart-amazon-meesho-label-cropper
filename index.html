@@ -2,6 +2,8 @@
 <html lang="en-IN">
 <head>
   <meta charset="UTF-8" />
+  <meta name="theme-color" content="#0b1120" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2716%27 fill=%27%230b1120%27/%3E%3Ctext x=%2750%25%27 y=%2754%25%27 dominant-baseline=%27middle%27 text-anchor=%27middle%27 font-size=%2736%27%3E%E2%9A%A1%3C/text%3E%3C/svg%3E" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Ecom Sandip - Free Flipkart Label Crop &amp; Meesho QR Sticker &amp; Amazon Label Crop</title>
   <meta name="description" content="Ecom Sandip — Free browser-based PDF tools for Flipkart, Meesho &amp; Amazon sellers. Crop shipping labels, sort by SKU, download Single &amp; Multi-QTY PDFs separately, stamp Meesho QR Stickers &amp; Brand Logo, and print Amazon 3X Big Bold SKU." />
@@ -4396,7 +4398,7 @@
     }
     holder.innerHTML = list.map((p, idx) => `
       <div class="ad-item-row">
-        <img src="${escHtml(safeUrl(p.img, true) || 'https://placehold.co/100x100/f1f5f9/4f46e5?text=Ad')}" onerror="this.src='https://placehold.co/100x100/f1f5f9/4f46e5?text=Ad'" />
+        <img alt="${escHtml(p.title || 'Product Ad')}" src="${escHtml(safeUrl(p.img, true) || 'https://placehold.co/100x100/f1f5f9/4f46e5?text=Ad')}" onerror="this.src='https://placehold.co/100x100/f1f5f9/4f46e5?text=Ad'" />
         <div style="flex:1;min-width:180px;">
           <div style="font-weight:800;font-size:0.86rem;color:#0f172a;">${escHtml(p.title)}</div>
           <div style="font-size:0.76rem;color:#475569;">${escHtml(p.category || "Product")} • <strong style="color:#16a34a;">${escHtml(p.price || "")}</strong>${p.expiry ? ` • Exp: ${escHtml(p.expiry)}` : ""}</div>
@@ -4732,7 +4734,7 @@
       fetchedCandidateProducts.map((p, i) => `
         <label class="ad-item-row" style="cursor:pointer;">
           <input type="checkbox" class="adm-fp-chk" value="${i}" checked style="width:17px;height:17px;" />
-          <img src="${escHtml(safeUrl(p.img, true) || 'https://placehold.co/100x100/f1f5f9/4f46e5?text=Item')}" onerror="this.src='https://placehold.co/100x100/f1f5f9/4f46e5?text=Item'" />
+          <img alt="${escHtml(p.title || 'Store Product')}" src="${escHtml(safeUrl(p.img, true) || 'https://placehold.co/100x100/f1f5f9/4f46e5?text=Item')}" onerror="this.src='https://placehold.co/100x100/f1f5f9/4f46e5?text=Item'" />
           <div style="flex:1;">
             <div style="font-weight:800;font-size:0.84rem;">${escHtml(p.title)}</div>
             <div style="font-size:0.74rem;color:#475569;">${escHtml(p.category)} • ${escHtml(p.price || "Enquire")}</div>
