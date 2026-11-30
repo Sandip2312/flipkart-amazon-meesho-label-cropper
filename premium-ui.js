@@ -10,6 +10,18 @@
 (function () {
   "use strict";
 
+  const MP_LOGO = {
+    fk: `<svg class="mp-svg mp-svg-lg" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#2874F0"/><path d="M12 13.5h16l-1.4 17.2a2.5 2.5 0 0 1-2.5 2.3H15.9a2.5 2.5 0 0 1-2.5-2.3L12 13.5z" fill="#FFE500"/><path d="M16 13.5v-2a4 4 0 0 1 8 0v2" fill="none" stroke="#FFE500" stroke-width="2.4" stroke-linecap="round"/><path d="M21.8 18.2h-2.1c-.9 0-1.3.5-1.3 1.3v1.4h3.1l-.4 2.5h-2.7v6.3h-2.7v-6.3h-1.8v-2.5h1.8v-1.6c0-2.2 1.3-3.5 3.6-3.5h2.5v2.4z" fill="#2874F0"/></svg>`,
+    amz: `<svg class="mp-svg mp-svg-lg" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#131921"/><text x="20" y="23.5" text-anchor="middle" font-family="Arial Black,Segoe UI,sans-serif" font-weight="900" font-size="21" fill="#FFFFFF">a</text><path d="M9.5 28.5c6.2 4.2 14.8 4.2 21 0" fill="none" stroke="#FF9900" stroke-width="2.8" stroke-linecap="round"/><path d="M27.2 27.6l3.8.6-1.6 3.5" fill="none" stroke="#FF9900" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+    msh: `<svg class="mp-svg mp-svg-lg" viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="mshG" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#57084E"/><stop offset="100%" stop-color="#9B1B70"/></linearGradient></defs><rect width="40" height="40" rx="10" fill="url(#mshG)"/><path d="M8.5 26.5v-8.8c0-2.6 1.8-4.5 4.4-4.5 1.8 0 3.2.8 4 2.1.8-1.3 2.3-2.1 4.1-2.1 2.7 0 4.6 1.9 4.6 4.6v8.7h-3.6v-8.1c0-1.3-.8-2.1-2-2.1s-2 .8-2 2.1v8.1h-3.5v-8.1c0-1.3-.8-2.1-2-2.1s-2 .8-2 2.1v8.1H8.5z" fill="#FF4B9E"/><path d="M26 17.7c0-2.6 1.9-4.5 4.6-4.5.8 0 1.5.2 2 .5v3.2c-.4-.3-1-.5-1.6-.5-1.2 0-1.8.8-1.8 2v8.1H26v-8.8z" fill="#FFB800" opacity="0.95"/></svg>`,
+    exe: `<svg class="mp-svg mp-svg-lg" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#0F172A"/><rect x="9" y="13" width="22" height="14" rx="3" fill="#38BDF8"/><rect x="13" y="8" width="14" height="6" rx="1.5" fill="#E0F2FE"/><rect x="13" y="21" width="14" height="10" rx="1.5" fill="#FFFFFF"/><line x1="16" y1="24.5" x2="24" y2="24.5" stroke="#0F172A" stroke-width="1.8"/><line x1="16" y1="27.5" x2="22" y2="27.5" stroke="#2563EB" stroke-width="1.8"/></svg>`,
+    cust: `<svg class="mp-svg mp-svg-lg" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#D97706"/><path d="M20 9l11 6v10l-11 6-11-6V15l11-6z" fill="#FEF3C7"/><path d="M20 9v22M9 15l11 6 11-6" fill="none" stroke="#92400E" stroke-width="2"/></svg>`,
+    fkSm: `<svg class="mp-svg mp-svg-xs" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#2874F0"/><path d="M12 13.5h16l-1.4 17.2a2.5 2.5 0 0 1-2.5 2.3H15.9a2.5 2.5 0 0 1-2.5-2.3L12 13.5z" fill="#FFE500"/><path d="M16 13.5v-2a4 4 0 0 1 8 0v2" fill="none" stroke="#FFE500" stroke-width="2.4" stroke-linecap="round"/><path d="M21.8 18.2h-2.1c-.9 0-1.3.5-1.3 1.3v1.4h3.1l-.4 2.5h-2.7v6.3h-2.7v-6.3h-1.8v-2.5h1.8v-1.6c0-2.2 1.3-3.5 3.6-3.5h2.5v2.4z" fill="#2874F0"/></svg>`,
+    amzSm: `<svg class="mp-svg mp-svg-xs" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#131921"/><text x="20" y="23.5" text-anchor="middle" font-family="Arial Black,Segoe UI,sans-serif" font-weight="900" font-size="21" fill="#FFFFFF">a</text><path d="M9.5 28.5c6.2 4.2 14.8 4.2 21 0" fill="none" stroke="#FF9900" stroke-width="2.8" stroke-linecap="round"/><path d="M27.2 27.6l3.8.6-1.6 3.5" fill="none" stroke="#FF9900" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+    mshSm: `<svg class="mp-svg mp-svg-xs" viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="mshG" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#57084E"/><stop offset="100%" stop-color="#9B1B70"/></linearGradient></defs><rect width="40" height="40" rx="10" fill="url(#mshG)"/><path d="M8.5 26.5v-8.8c0-2.6 1.8-4.5 4.4-4.5 1.8 0 3.2.8 4 2.1.8-1.3 2.3-2.1 4.1-2.1 2.7 0 4.6 1.9 4.6 4.6v8.7h-3.6v-8.1c0-1.3-.8-2.1-2-2.1s-2 .8-2 2.1v8.1h-3.5v-8.1c0-1.3-.8-2.1-2-2.1s-2 .8-2 2.1v8.1H8.5z" fill="#FF4B9E"/><path d="M26 17.7c0-2.6 1.9-4.5 4.6-4.5.8 0 1.5.2 2 .5v3.2c-.4-.3-1-.5-1.6-.5-1.2 0-1.8.8-1.8 2v8.1H26v-8.8z" fill="#FFB800" opacity="0.95"/></svg>`
+  };
+
+
   const reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const isTouch = ("ontouchstart" in window) || (navigator.maxTouchPoints > 0);
 
@@ -101,7 +113,7 @@
   const lookState = { mp: "flipkart", step: 1, skuSort: true, sepMulti: true, brandQr: true };
   const LOOK_CFG = {
     flipkart: {
-      name: "Flipkart", accent: "#2563eb", badge: "E-KART · STD",
+      name: "Flipkart", accent: "#2563eb", logo: MP_LOGO.fkSm, badge: "FLIPKART · E-KART",
       singleSku: "HALDI-500G", multiSku: "COMBO-SPICE-4PK", multiQty: 3,
       steps: [
         { num: "01", title: "Upload Flipkart PDF", desc: "Drag & drop multi-page A4 shipping PDFs locally — zero server upload." },
@@ -111,7 +123,7 @@
       ]
     },
     amazon: {
-      name: "Amazon", accent: "#ea580c", badge: "EASY SHIP · 3X SKU",
+      name: "Amazon", accent: "#ea580c", logo: MP_LOGO.amzSm, badge: "AMAZON · EASY SHIP",
       singleSku: "RAJWADI-MASALA-1KG", multiSku: "ASSAM-TEA-500G", multiQty: 4,
       steps: [
         { num: "01", title: "Upload Amazon Label + Invoice PDF", desc: "Reads both Shipping Labels & Tax Invoices locally in your browser." },
@@ -121,7 +133,7 @@
       ]
     },
     meesho: {
-      name: "Meesho", accent: "#9333ea", badge: "VALMO · LOGO + QR",
+      name: "Meesho", accent: "#9333ea", logo: MP_LOGO.mshSm, badge: "MEESHO · VALMO",
       singleSku: "DHANIYA-500G", multiSku: "MIRCHI-COMBO-2PK", multiQty: 2,
       steps: [
         { num: "01", title: "Upload Meesho PDFs", desc: "Supports 500–700+ labels locally with zero quality loss on barcodes." },
@@ -145,10 +157,11 @@
     const tSku = document.getElementById("wf-tog-sku");
     const tMulti = document.getElementById("wf-tog-multi");
     const tQr = document.getElementById("wf-tog-qr");
-    if (tSku) tSku.classList.toggle("on", lookState.skuSort);
-    if (tMulti) tMulti.classList.toggle("on", lookState.sepMulti);
+    if (tSku) { tSku.classList.toggle("on", lookState.skuSort); tSku.textContent = (lookState.skuSort ? "✓ " : "○ ") + "SKU Sorting"; }
+    if (tMulti) { tMulti.classList.toggle("on", lookState.sepMulti); tMulti.textContent = (lookState.sepMulti ? "✓ " : "○ ") + "Single & Multi Split"; }
     if (tQr) {
       tQr.classList.toggle("on", lookState.brandQr);
+      tQr.textContent = (lookState.brandQr ? "✓ " : "○ ") + "Logo + Store QR";
       tQr.style.display = lookState.mp === "meesho" ? "inline-flex" : "none";
     }
     if (subTitle) subTitle.textContent = `SAMPLE ${cfg.name.toUpperCase()} BREAKDOWN · STEP 0${lookState.step} OF 04`;
@@ -186,7 +199,7 @@
         <button type="button" class="es-hotspot-dot ${lookState.step === 3 ? "active" : ""}" style="bottom:48px;left:-13px;" onclick="esSetWfStep(3)" title="Step 3: SKU Sort">3</button>
         <button type="button" class="es-hotspot-dot ${lookState.step === 4 ? "active" : ""}" style="bottom:-12px;right:18px;" onclick="esSetWfStep(4)" title="Step 4: Ready to Print">4</button>
 
-        <div class="es-lbl-hdr" style="color:${cfg.accent};"><span>${cfg.badge}</span><span>SAMPLE</span></div>
+        <div class="es-lbl-hdr" style="color:${cfg.accent};"><span style="display:inline-flex;align-items:center;gap:5px;">${cfg.logo} ${cfg.badge}</span><span>4×6 SAMPLE</span></div>
         <div class="es-lbl-barcode"></div>
         <div style="font-size:0.68rem;color:#475569;display:flex;justify-content:space-between;margin-bottom:6px;">
           <span><strong>SORT:</strong> ${lookState.skuSort ? "SKU A→Z" : "Original"}</span>
@@ -220,31 +233,31 @@
   const RAIL_TOOLS = [
     {
       id: "fk", cat: "croppers", title: "Flipkart Label Cropper", tag: "FREE WEB + EXE",
-      ico: "🟦", bg: "linear-gradient(135deg,#dbeafe,#eff6ff)", col: "#1d4ed8",
+      ico: MP_LOGO.fk, bg: "linear-gradient(135deg,#dbeafe,#eff6ff)", col: "#1d4ed8",
       desc: "Exact thermal crop, Tax Invoice remover, A→Z SKU sort, and separate Single + Multi-QTY PDFs.",
       cta: "Open Flipkart Tool →", action: () => window.openView && window.openView("flipkart")
     },
     {
       id: "amz", cat: "croppers", title: "Amazon Label Cropper", tag: "3X BIG BOLD SKU",
-      ico: "🟧", bg: "linear-gradient(135deg,#ffedd5,#fff7ed)", col: "#c2410c",
+      ico: MP_LOGO.amz, bg: "linear-gradient(135deg,#ffedd5,#fff7ed)", col: "#c2410c",
       desc: "Matches & deletes Amazon Tax Invoices, stamps 3X Bold SKU & QTY boxes, splits Multi-QTY.",
       cta: "Open Amazon Tool →", action: () => window.openView && window.openView("amazon")
     },
     {
       id: "msh", cat: "croppers", title: "Meesho Crop + Logo + QR", tag: "COURIER + SKU SORT",
-      ico: "🟪", bg: "linear-gradient(135deg,#f3e8ff,#fdf2f8)", col: "#7e22ce",
+      ico: MP_LOGO.msh, bg: "linear-gradient(135deg,#f3e8ff,#fdf2f8)", col: "#7e22ce",
       desc: "700+ labels fast crop, Courier+SKU sort, auto-trimmed Brand Logo & Follow Store QR sticker.",
       cta: "Open Meesho Tool →", action: () => window.openView && window.openView("meesho")
     },
     {
       id: "exe", cat: "bots", title: "Windows Automation Suite", tag: "1-CLICK 3-PLATFORM BOT",
-      ico: "🖥️", bg: "linear-gradient(135deg,#0f172a,#1e3a8a)", col: "#38bdf8", dark: true,
+      ico: MP_LOGO.exe, bg: "linear-gradient(135deg,#0f172a,#1e3a8a)", col: "#38bdf8", dark: true,
       desc: "Flipkart Seller API, Amazon Easy Ship 3K+ Bot, Meesho Chrome Bot & direct thermal auto-print.",
       cta: "Download Windows .EXE ↓", action: () => { const s = document.getElementById("download-steps"); if (s) s.scrollIntoView({ behavior: "smooth" }); }
     },
     {
       id: "custom", cat: "custom", title: "Custom Seller Software", tag: "TAILOR-MADE BUILD",
-      ico: "🛠️", bg: "linear-gradient(135deg,#fef3c7,#fffbeb)", col: "#b45309",
+      ico: MP_LOGO.cust, bg: "linear-gradient(135deg,#fef3c7,#fffbeb)", col: "#b45309",
       desc: "Custom label formats, rack mapping, combo SKU rules, Tally/Excel reports & multi-account bots.",
       cta: "Build Custom Software →", action: () => { const s = document.getElementById("custom-app"); if (s) s.scrollIntoView({ behavior: "smooth" }); }
     }
@@ -287,7 +300,7 @@
         <div class="es-rail-card ${cls}" style="transform:translateX(${tx}px) scale(${sc}) perspective(900px) rotateY(${ry}deg);${vis}" onclick="esRailSelect(${idx})">
           <div class="es-rail-hook"></div>
           <div style="height:122px;border-radius:14px;background:${t.bg};display:flex;flex-direction:column;align-items:center;justify-content:center;margin-bottom:13px;padding:10px;">
-            <div style="font-size:2.1rem;margin-bottom:4px;">${t.ico}</div>
+            <div style="margin-bottom:8px;display:flex;align-items:center;justify-content:center;">${t.ico}</div>
             <span style="font-size:0.68rem;font-weight:900;letter-spacing:0.08em;color:${t.col};">${t.tag}</span>
           </div>
           <h3 style="font-size:1.12rem;margin-bottom:5px;color:#0f172a;">${t.title}</h3>
@@ -342,28 +355,28 @@
   // --------------------------------------------------------------------------
   const DRAPE_MODES = {
     flipkart: {
-      badge: "🟦 FLIPKART THERMAL ENGINE",
+      badgeHtml: `${MP_LOGO.fkSm} <span>FLIPKART THERMAL ENGINE</span>`,
       title: "Automatic Tax Invoice Cut + Single & Multi-QTY Split",
       p1: "Raw Flipkart A4 PDF", p2: "Clean A→Z SKU Sort", p3: "2 Separate 4×6 PDFs",
       note: "Ignores 2 QTY / 4 QTY prefixes while sorting and highlights Multi-QTY labels in bold.",
       ctaText: "Launch Flipkart Cropper →", action: () => window.openView && window.openView("flipkart")
     },
     amazon: {
-      badge: "🟧 AMAZON 3X BIG SKU ENGINE",
+      badgeHtml: `${MP_LOGO.amzSm} <span>AMAZON 3X BIG SKU ENGINE</span>`,
       title: "Invoice Auto-Matching + High-Contrast 3X Bold SKU Stamp",
       p1: "Label + Tax Invoice", p2: "Invoice Stripped Locally", p3: "3X Bold SKU + QTY",
       note: "Reads SKU & QTY straight from Amazon Tax Invoices and deletes invoice pages automatically.",
       ctaText: "Launch Amazon Cropper →", action: () => window.openView && window.openView("amazon")
     },
     meesho: {
-      badge: "🟪 MEESHO BRANDING & COURIER ENGINE",
+      badgeHtml: `${MP_LOGO.mshSm} <span>MEESHO BRANDING & COURIER ENGINE</span>`,
       title: "Courier-Wise Sort + Auto-Trim Brand Logo + Follow Store QR",
       p1: "700+ Meesho Labels", p2: "Valmo / Delhivery Sort", p3: "Logo + Store QR Stamped",
       note: "Zero overlap on return address — stamps crisp Brand Logo & QR right inside empty label space.",
       ctaText: "Launch Meesho Cropper →", action: () => window.openView && window.openView("meesho")
     },
     thermal: {
-      badge: "🖨️ DIRECT THERMAL & WINDOWS SUITE",
+      badgeHtml: `<span>🖨️ DIRECT THERMAL &amp; WINDOWS SUITE</span>`,
       title: "100% Local Processing + Direct 203 DPI Thermal Printing",
       p1: "Zero Server Upload", p2: "TSC / TVS / Zebra / PL70e", p3: "1-Click Desktop Bots",
       note: "Built for 500–3,000+ daily orders with Flipkart Seller API, Amazon Easy Ship & Meesho bots.",
@@ -375,7 +388,7 @@
     const m = DRAPE_MODES[key] || DRAPE_MODES.flipkart;
     document.querySelectorAll(".es-drape-thumb").forEach(b => b.classList.toggle("active", b.dataset.drape === key));
     const setT = (id, v) => { const e = document.getElementById(id); if (e) e.textContent = v; };
-    setT("es-drape-badge", m.badge);
+    const bEl = document.getElementById("es-drape-badge"); if (bEl) bEl.innerHTML = m.badgeHtml;
     setT("es-drape-title", m.title);
     setT("es-drape-p1", m.p1);
     setT("es-drape-p2", m.p2);

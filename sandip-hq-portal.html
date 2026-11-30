@@ -270,9 +270,18 @@
             <div class="f-group"><label>Support Email</label><input type="text" id="adm-email" /></div>
             <div class="f-group"><label>Windows .EXE Download URL</label><input type="text" id="adm-exe-url" /></div>
           </div>
-          <div class="f-group"><label>Top Hero Badge Text</label><input type="text" id="adm-hero-badge" /></div>
-          <div class="f-group"><label>Main Hero Heading (H1)</label><input type="text" id="adm-hero-title" /></div>
-          <div class="f-group"><label>Main Hero Subtext</label><input type="text" id="adm-hero-sub" /></div>
+          <div class="f-group"><label>Top Eyebrow Badge Text (Luxury Hero)</label><input type="text" id="adm-hero-badge" placeholder="E-COMMERCE AUTOMATION & SELLER SOFTWARE" /></div>
+          <div class="f-group"><label>Main Hero Heading (H1)</label><input type="text" id="adm-hero-title" placeholder="THE FUTURE OF E-COMMERCE AUTOMATION" /></div>
+          <div class="f-group"><label>Hero Subheading</label><input type="text" id="adm-hero-sub" placeholder="One Powerful Suite. Three Marketplaces. Unlimited Possibilities." /></div>
+          <div class="f-group"><label>Hero Supporting Description</label><input type="text" id="adm-hero-support" placeholder="Smart Label Processing, Seller Automation & Custom Software Solutions – Everything Your Warehouse Needs." /></div>
+        </div>
+        <div class="sh-card">
+          <div class="sh-card-title">🛍️ Marketplace Poster Card Buttons (Flipkart / Amazon / Meesho)</div>
+          <div class="f-row-2" style="grid-template-columns:1fr 1fr 1fr;">
+            <div class="f-group"><label>Flipkart Card CTA Text</label><input type="text" id="adm-mp-fk-btn" placeholder="✂️ CROP FLIPKART LABELS NOW" /></div>
+            <div class="f-group"><label>Amazon Card CTA Text</label><input type="text" id="adm-mp-amz-btn" placeholder="✂️ CROP AMAZON LABELS NOW" /></div>
+            <div class="f-group"><label>Meesho Card CTA Text</label><input type="text" id="adm-mp-msh-btn" placeholder="✂️ CROP MEESHO LABELS NOW" /></div>
+          </div>
         </div>
       </div>
 
@@ -412,15 +421,17 @@
   const MAX_IMG_SIZE_BYTES = 5 * 1024 * 1024;
 
   const SECTION_DEFS = [
-    { id: "vo3d-section", label: "🏢 Top Live 3D Virtual Office & Smart Warehouse Preview" },
-    { id: "sec-highlights", label: "✨ Top 4 Highlight Icon Cards (700+ Labels / Custom App / Bot / WhatsApp)" },
-    { id: "sec-tools-hub", label: "🛠️ Our Tools Hub (Flipkart, Amazon & Meesho Crop Cards)" },
-    { id: "products-carousel-sec", label: "🎠 3D Gol-Gol Product Carousel (Our Products)" },
+    { id: "vo3d-band", label: "🏢 Live 3D Virtual Office & Smart Warehouse Preview (Right Below Hero)" },
+    { id: "try-workflow", label: "✨ Try the Workflow (Interactive Sample Preview + Hotspots)" },
+    { id: "choose-marketplace", label: "🛍️ Choose Your Marketplace (Flipkart, Amazon & Meesho Poster Cards)" },
+    { id: "powerful-tools", label: "🚀 Every Tool, on the Rail (Hanging Depth-Blur Carousel)" },
+    { id: "feel-automation", label: "⚡ Feel the Automation (Cinematic Bento Stage)" },
+    { id: "custom-app", label: "🛠️ Custom Seller Software Banner" },
+    { id: "compare", label: "📊 Why Sellers Choose Ecom Sandip Cards" },
+    { id: "products-carousel-sec", label: "🎠 3D Product Ads Carousel (Our Products)" },
     { id: "ad-rail-left", label: "📌 Left Floating Featured Product Card (Desktop)" },
     { id: "ad-rail-right", label: "📋 Right Floating Product Ads Sidebar (Desktop)" },
-    { id: "compare", label: "📊 Competitor Comparison Table" },
-    { id: "custom-app", label: "🛠️ Custom Seller App Highlight Banner" },
-    { id: "pricing", label: "💳 Pricing & Plans Section" },
+    { id: "pricing", label: "💳 Pricing, Plans & Three Marketplaces Ribbon Weave" },
     { id: "download-steps", label: "⬇️ Windows .EXE Download & 3-Step Install Guide" },
     { id: "faq", label: "❓ Frequently Asked Questions (FAQ)" }
   ];
@@ -616,9 +627,14 @@
     document.getElementById("adm-wa-num").value = SITE_CFG.whatsapp || "9724747690";
     document.getElementById("adm-email").value = SITE_CFG.email || "";
     document.getElementById("adm-exe-url").value = SITE_CFG.exeUrl || "";
-    document.getElementById("adm-hero-badge").value = SITE_CFG.heroBadge || "";
-    document.getElementById("adm-hero-title").value = SITE_CFG.heroTitle || "";
-    document.getElementById("adm-hero-sub").value = SITE_CFG.heroSub || "";
+    const lh = SITE_CFG.luxuryHero || {};
+    document.getElementById("adm-hero-badge").value = lh.eyebrow || "E-COMMERCE AUTOMATION & SELLER SOFTWARE";
+    document.getElementById("adm-hero-title").value = lh.title || "THE FUTURE OF E-COMMERCE AUTOMATION";
+    document.getElementById("adm-hero-sub").value = lh.sub || "One Powerful Suite. Three Marketplaces. Unlimited Possibilities.";
+    document.getElementById("adm-hero-support").value = lh.support || "Smart Label Processing, Seller Automation & Custom Software Solutions – Everything Your Warehouse Needs.";
+    document.getElementById("adm-mp-fk-btn").value = lh.fkBtn || "✂️ CROP FLIPKART LABELS NOW";
+    document.getElementById("adm-mp-amz-btn").value = lh.amzBtn || "✂️ CROP AMAZON LABELS NOW";
+    document.getElementById("adm-mp-msh-btn").value = lh.mshBtn || "✂️ CROP MEESHO LABELS NOW";
 
     document.getElementById("adm-left-mode").value = SITE_CFG.leftAd?.mode || "ROTATE_PRODUCTS";
     document.getElementById("adm-left-badge").value = SITE_CFG.leftAd?.badge || "";
@@ -915,9 +931,15 @@
     SITE_CFG.whatsapp = document.getElementById("adm-wa-num").value.replace(/\D/g, "").slice(-10) || "9724747690";
     SITE_CFG.email = document.getElementById("adm-email").value.trim() || "sandiprajput2312@gmail.com";
     SITE_CFG.exeUrl = safeUrl(document.getElementById("adm-exe-url").value.trim(), false) || SITE_CFG.exeUrl;
-    SITE_CFG.heroBadge = document.getElementById("adm-hero-badge").value.trim();
-    SITE_CFG.heroTitle = document.getElementById("adm-hero-title").value.trim();
-    SITE_CFG.heroSub = document.getElementById("adm-hero-sub").value.trim();
+    SITE_CFG.luxuryHero = {
+      eyebrow: document.getElementById("adm-hero-badge").value.trim(),
+      title: document.getElementById("adm-hero-title").value.trim(),
+      sub: document.getElementById("adm-hero-sub").value.trim(),
+      support: document.getElementById("adm-hero-support").value.trim(),
+      fkBtn: document.getElementById("adm-mp-fk-btn").value.trim(),
+      amzBtn: document.getElementById("adm-mp-amz-btn").value.trim(),
+      mshBtn: document.getElementById("adm-mp-msh-btn").value.trim()
+    };
     SITE_CFG.leftAd = {
       mode: document.getElementById("adm-left-mode").value,
       badge: document.getElementById("adm-left-badge").value.trim() || "FEATURED PRODUCT",

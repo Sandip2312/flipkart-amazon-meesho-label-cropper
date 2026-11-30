@@ -338,14 +338,14 @@ header.es-navbar .logo {
 .es-trust-stat span { font-size: 0.73rem; color: #94a3b8; font-weight: 600; }
 
 /* Right 3D Thermal Printer Visualization */
-.es-hero-stage { position: relative; height: 430px; perspective: 1100px; display: flex; align-items: center; justify-content: center; }
+.es-hero-stage { position: relative; height: 470px; perspective: 1100px; display: flex; align-items: center; justify-content: center; }
 .es-stage-orb {
   position: absolute; width: 320px; height: 320px; border-radius: 50%;
   background: radial-gradient(circle, rgba(56,189,248,0.24), rgba(124,58,237,0.16) 55%, transparent 72%);
   filter: blur(16px); animation: esOrbFloat 7s ease-in-out infinite;
 }
 @keyframes esOrbFloat { 0%,100% { transform: scale(1) translateY(0); } 50% { transform: scale(1.08) translateY(-10px); } }
-.es-printer-rig { position: relative; width: 300px; transform: rotateY(-12deg) rotateX(8deg); animation: esRigFloat 5.5s ease-in-out infinite; }
+.es-printer-rig { position: relative; z-index: 3; width: 286px; margin-top: 26px; transform: rotateY(-10deg) rotateX(6deg); animation: esRigFloat 5.5s ease-in-out infinite; }
 @keyframes esRigFloat { 0%,100% { transform: rotateY(-12deg) rotateX(8deg) translateY(0); } 50% { transform: rotateY(-6deg) rotateX(5deg) translateY(-9px); } }
 .es-printer-body {
   background: linear-gradient(160deg, #1e293b 0%, #0f172a 100%); border: 1.5px solid rgba(148,163,184,0.3);
@@ -373,10 +373,11 @@ header.es-navbar .logo {
   border: 1px solid rgba(255,255,255,0.16); border-radius: 13px; padding: 9px 12px; color: #fff;
   box-shadow: 0 16px 34px rgba(0,0,0,0.42); font-size: 0.72rem; font-weight: 800; display: flex; align-items: center; gap: 8px;
 }
-.es-fc-1 { top: 18px; left: -12px; border-color: rgba(59,130,246,0.55); animation: esBobA 4.6s ease-in-out infinite; }
-.es-fc-2 { top: 40px; right: -8px; border-color: rgba(249,115,22,0.55); animation: esBobB 5.2s ease-in-out infinite; }
-.es-fc-3 { bottom: 26px; left: 0; border-color: rgba(168,85,247,0.55); animation: esBobB 4.9s ease-in-out infinite; }
-.es-fc-4 { bottom: 16px; right: 4px; border-color: rgba(16,185,129,0.55); animation: esBobA 5.5s ease-in-out infinite; }
+.es-float-card { z-index: 6; }
+.es-fc-1 { top: 6px; left: -14px; border-color: rgba(59,130,246,0.62); animation: esBobA 4.6s ease-in-out infinite; }
+.es-fc-2 { top: 6px; right: -14px; border-color: rgba(249,115,22,0.65); animation: esBobB 5.2s ease-in-out infinite; }
+.es-fc-3 { bottom: 8px; left: -10px; border-color: rgba(168,85,247,0.62); animation: esBobB 4.9s ease-in-out infinite; }
+.es-fc-4 { bottom: 8px; right: -10px; border-color: rgba(16,185,129,0.62); animation: esBobA 5.5s ease-in-out infinite; }
 @keyframes esBobA { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
 @keyframes esBobB { 0%,100% { transform: translateY(0); } 50% { transform: translateY(8px); } }
 .es-hero-bottom { position: relative; z-index: 5; text-align: center; margin-top: 16px; }
@@ -680,7 +681,7 @@ body.vo3d-fullscreen-active #dpdp-cookie-bar { display: none !important; }
 .es-drape-thumb.active span { color: #94a3b8; }
 
 .es-drape-center {
-  background: radial-gradient(circle at 30% 25%, rgba(37,99,235,0.28), #070c1b 72%);
+  background: radial-gradient(circle at 80% 15%, rgba(37,99,235,0.30), #060b19 72%);
   border: 2px solid rgba(56,189,248,0.38); border-radius: 26px; padding: 28px;
   color: #fff; position: relative; overflow: hidden;
   display: flex; flex-direction: column; justify-content: space-between; min-height: 390px;
@@ -793,3 +794,77 @@ body.vo3d-fullscreen-active #dpdp-cookie-bar { display: none !important; }
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
   .es-reveal { opacity: 1 !important; transform: none !important; }
 }
+
+/* ============================================================================
+ *  v24 OWNER OPTIMIZATIONS: BRAND SVG LOGOS, SCROLL OFFSET, TOGGLES & BADGES
+ * ============================================================================ */
+section[id], div[id="vo3d-band"], div[id="choose-marketplace"] {
+  scroll-margin-top: 88px;
+}
+
+/* Crisp Marketplace Brand Logo Sizes */
+.mp-svg {
+  display: inline-block;
+  vertical-align: middle;
+  flex-shrink: 0;
+  border-radius: 7px;
+  box-shadow: 0 3px 10px rgba(15,23,42,0.18);
+}
+.mp-svg-xs { width: 18px; height: 18px; border-radius: 5px; }
+.mp-svg-sm { width: 22px; height: 22px; border-radius: 6px; }
+.mp-svg-md { width: 32px; height: 32px; border-radius: 8px; }
+.mp-svg-lg { width: 52px; height: 52px; border-radius: 13px; box-shadow: 0 10px 24px rgba(15,23,42,0.26); }
+.mp-svg-xl { width: 58px; height: 58px; border-radius: 15px; box-shadow: 0 12px 28px rgba(0,0,0,0.32); }
+
+/* Make all tab/chip/heading flex alignments spotless with SVG logos */
+.es-look-tab, .ws-tab, .ws-title-box h2, .es-mob-link span:first-child {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+/* Screenshot 6 Fix: Try the Workflow Toggle Pills Clear ON/OFF Visual Feedback */
+.es-wf-tog-pill {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 7px 14px; border-radius: 999px;
+  border: 1.5px solid #cbd5e1; background: #ffffff;
+  color: #64748b; font-weight: 800; font-size: 0.78rem;
+  cursor: pointer; transition: all 0.2s var(--es-ease);
+}
+.es-wf-tog-pill.on {
+  background: #ecfdf5; border-color: #16a34a; color: #166534;
+  box-shadow: 0 4px 12px rgba(22,163,74,0.14);
+}
+
+/* Screenshot 3 Upgrade: Unmistakable "Click Here to Crop Labels" Visual Cues on Poster Cards */
+.es-mp-brand-row {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 10px; margin-bottom: 14px; position: relative; z-index: 3;
+}
+.es-mp-crop-pill {
+  display: inline-flex; align-items: center; gap: 5px;
+  background: rgba(255,255,255,0.18); backdrop-filter: blur(8px);
+  border: 1px solid rgba(255,255,255,0.34); color: #ffffff;
+  font-size: 0.7rem; font-weight: 900; padding: 5px 11px; border-radius: 999px;
+  letter-spacing: 0.05em; text-transform: uppercase;
+}
+.es-mp-crop-tag {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: rgba(15,23,42,0.52); border: 1px solid rgba(255,255,255,0.22);
+  color: #fde047; font-size: 0.72rem; font-weight: 800;
+  padding: 5px 11px; border-radius: 8px; margin-top: 8px;
+}
+.es-drape-thumb .dt-ico {
+  display: inline-flex; align-items: center; justify-content: center; margin-bottom: 8px;
+}
+.es-drape-thumb .dt-ico .mp-svg { width: 34px; height: 34px; border-radius: 9px; }
+
+/* Workspace Back Bar Polish (Screenshot 4) */
+.ws-back-btn {
+  display: inline-flex; align-items: center; gap: 7px;
+  padding: 9px 16px; border-radius: 999px;
+  background: #0f172a; color: #ffffff; font-weight: 800; font-size: 0.84rem;
+  border: none; cursor: pointer; box-shadow: 0 6px 16px rgba(15,23,42,0.16);
+  transition: transform 0.2s, background 0.2s;
+}
+.ws-back-btn:hover { background: #1e3a8a; transform: translateX(-2px); }
