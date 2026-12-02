@@ -179,6 +179,7 @@
 
       <div class="sh-nav-lbl">Marketing &amp; Ads</div>
       <button id="atab-btn-ads" class="sh-nav-item" onclick="switchTab('ads')">🛍️ Product Ads &amp; Carousel <span id="adm-ads-nav-cnt" class="sh-cnt">0</span></button>
+      <button id="atab-btn-videos" class="sh-nav-item" onclick="switchTab('videos')">🎬 YouTube &amp; Reels Sync</button>
 
       <div class="sh-nav-lbl">Security &amp; Monitoring</div>
       <button id="atab-btn-sync" class="sh-nav-item" onclick="switchTab('sync')">🔐 Security, MFA &amp; Logs</button>
@@ -389,6 +390,36 @@
         </div>
       </div>
 
+      <!-- YOUTUBE & INSTAGRAM VIDEO SYNC -->
+      <div id="atab-videos" class="sh-pane">
+        <div class="sh-hdr">
+          <div><h2>🎬 Auto-Sync YouTube Shorts, Long Videos &amp; Instagram Hub</h2><p>Jaise hi aap YouTube par naya Short ya Long video publish karoge, website + APK + PWA par automatic dikhega (bina app update kiye!).</p></div>
+          <button type="button" class="sh-btn sh-btn-blue" onclick="testLiveYouTubeSync()">🧪 Test Live YouTube Feed</button>
+        </div>
+
+        <div class="sh-card">
+          <div class="sh-card-title">📡 Channel &amp; Social Auto-Sync Settings</div>
+          <div class="f-row-2" style="grid-template-columns:1fr 1fr 1fr;">
+            <div class="f-group"><label>Show Videos Section on Site</label><select id="adm-vid-enabled"><option value="1">✅ ON (Live on Website + App)</option><option value="0">❌ OFF (Hide Section)</option></select></div>
+            <div class="f-group"><label>Videos Per Page (Fast Load)</label><input type="number" id="adm-vid-max" min="3" max="12" value="9" title="Keeps website & APK fast even when 1,000+ videos are archived!" /></div>
+            <div class="f-group"><label>YouTube Channel ID (Optional UC...)</label><input type="text" id="adm-yt-cid" placeholder="Auto-detected from @E-COMSANDIP" /></div>
+          </div>
+          <div class="f-row-2">
+            <div class="f-group"><label>YouTube Channel URL / Handle</label><input type="text" id="adm-yt-url" value="https://www.youtube.com/@E-COMSANDIP" placeholder="https://www.youtube.com/@E-COMSANDIP" /></div>
+            <div class="f-group"><label>Instagram Profile URL</label><input type="text" id="adm-ig-url" value="https://www.instagram.com/ecommsandip/" placeholder="https://www.instagram.com/ecommsandip/" /></div>
+          </div>
+          <div id="adm-yt-test-status" style="font-size:0.83rem;font-weight:700;color:#475569;margin-top:6px;">ℹ️ Click "🧪 Test Live YouTube Feed" to verify automatic sync from Apps Script.</div>
+        </div>
+
+        <div class="sh-card">
+          <div class="sh-card-title">📌 Optional Pinned Videos / Instagram Reels (1 URL per line)</div>
+          <p style="font-size:0.82rem;color:#64748b;margin-bottom:10px;">Normal videos YouTube se automatic aayenge. Agar aap koi viral YouTube Short, tutorial, ya Instagram Reel sabse upar pin karna chahein toh yahan <code>URL | Optional Title</code> likh dein:</p>
+          <div class="f-group">
+            <textarea id="adm-pinned-videos" rows="4" placeholder="https://www.youtube.com/shorts/XXXXXXXXXXX | Part 1: App Kyun Banaya?&#10;https://www.instagram.com/reel/YYYYYYYYYYY/ | Viral Seller Reel"></textarea>
+          </div>
+        </div>
+      </div>
+
       <!-- SECURITY, MFA, BACKUP & LOGS -->
       <div id="atab-sync" class="sh-pane">
         <div class="sh-hdr"><div><h2>🔐 Security, MFA, Backups &amp; Audit Logs</h2><p>Manage your password, Email OTP MFA, JSON backup, and live security events.</p></div></div>
@@ -447,6 +478,7 @@
     { id: "vo3d-band", label: "🏢 Live 3D Virtual Office & Smart Warehouse Preview (Right Below Hero)" },
     { id: "try-workflow", label: "✨ Try the Workflow (Interactive Sample Preview + Hotspots)" },
     { id: "choose-marketplace", label: "🛍️ Choose Your Marketplace (Flipkart, Amazon & Meesho Poster Cards)" },
+    { id: "journey-videos", label: "🎬 Live Auto-Synced YouTube Shorts, Long Videos & Instagram Hub" },
     { id: "powerful-tools", label: "🚀 Every Tool, on the Rail (Hanging Depth-Blur Carousel)" },
     { id: "feel-automation", label: "⚡ Feel the Automation (Cinematic Bento Stage)" },
     { id: "custom-app", label: "🛠️ Custom Seller Software Banner" },
@@ -487,6 +519,12 @@
     sideAdsMinWidth: 1560,
     pwaPromptEnabled: false,
     pwaGuideModalEnabled: true,
+    videosEnabled: true,
+    youtubeUrl: "https://www.youtube.com/@E-COMSANDIP",
+    youtubeChannelId: "",
+    instagramUrl: "https://www.instagram.com/ecommsandip/",
+    videosMaxCount: 9,
+    pinnedVideos: [],
     footerTagline: "100% browser-local PDF label croppers, SKU sorting, Meesho QR stickers & custom warehouse automation software for Indian sellers.",
     adsIntervalSec: 4,
     adsPerSlide: 3,
@@ -622,7 +660,7 @@
   }
 
   function switchTab(name) {
-    ["home", "leads", "sections", "pricing", "theme", "overrides", "ads", "sync"].forEach(k => {
+    ["home", "leads", "sections", "pricing", "theme", "overrides", "ads", "videos", "sync"].forEach(k => {
       const p = document.getElementById("atab-" + k);
       const b = document.getElementById("atab-btn-" + k);
       if (p) p.classList.toggle("active", k === name);
@@ -688,6 +726,12 @@
     document.getElementById("adm-side-min-width").value = Math.max(1360, Math.min(1920, Number(SITE_CFG.sideAdsMinWidth) || 1560));
     document.getElementById("adm-pwa-prompt").value = (SITE_CFG.pwaPromptEnabled === true) ? "1" : "0";
     document.getElementById("adm-pwa-guide").value = (SITE_CFG.pwaGuideModalEnabled !== false) ? "1" : "0";
+    document.getElementById("adm-vid-enabled").value = (SITE_CFG.videosEnabled !== false) ? "1" : "0";
+    document.getElementById("adm-vid-max").value = Math.max(3, Math.min(12, Number(SITE_CFG.videosMaxCount) || 9));
+    document.getElementById("adm-yt-url").value = SITE_CFG.youtubeUrl || "https://www.youtube.com/@E-COMSANDIP";
+    document.getElementById("adm-yt-cid").value = SITE_CFG.youtubeChannelId || "";
+    document.getElementById("adm-ig-url").value = SITE_CFG.instagramUrl || "https://www.instagram.com/ecommsandip/";
+    document.getElementById("adm-pinned-videos").value = (Array.isArray(SITE_CFG.pinnedVideos) ? SITE_CFG.pinnedVideos : []).map(x => typeof x === "string" ? x : (x.title ? `${x.url} | ${x.title}` : (x.url || ""))).filter(Boolean).join("\n");
     document.getElementById("adm-apk-enabled").value = (SITE_CFG.apkDownloadEnabled !== false) ? "1" : "0";
     document.getElementById("adm-quota-guest").value = SITE_CFG.quotas?.guest ?? 1;
     document.getElementById("adm-quota-user").value = SITE_CFG.quotas?.user ?? 3;
@@ -963,6 +1007,37 @@
     rd.readAsText(f);
   });
 
+
+  async function testLiveYouTubeSync() {
+    const st = document.getElementById("adm-yt-test-status");
+    const ytUrl = document.getElementById("adm-yt-url").value.trim() || "https://www.youtube.com/@E-COMSANDIP";
+    const m = ytUrl.match(/youtube\.com\/(@[A-Za-z0-9._-]+)/i);
+    const handle = m ? m[1] : "@E-COMSANDIP";
+    const cid = document.getElementById("adm-yt-cid").value.trim();
+    st.textContent = "⏳ Fetching live YouTube feed from Google Apps Script...";
+    st.style.color = "#2563eb";
+    try {
+      const qs = new URLSearchParams({ action: "get_youtube_videos", handle, force: "1" });
+      if (/^UC[A-Za-z0-9_-]{20,26}$/.test(cid)) qs.set("channelId", cid);
+      const r = await fetch(`${LEAD_WEBHOOK_URL}?${qs.toString()}`);
+      const d = await r.json();
+      if (d && d.status === "OK" && Array.isArray(d.videos)) {
+        if (d.channelId && !cid) document.getElementById("adm-yt-cid").value = d.channelId;
+        const tot = (d.counts && d.counts.all) ? d.counts.all : (d.total || d.videos.length);
+        const sc = (d.counts && d.counts.short !== undefined) ? d.counts.short : d.videos.filter(v => v.type === "short").length;
+        const lc = (d.counts && d.counts.long !== undefined) ? d.counts.long : d.videos.filter(v => v.type === "long").length;
+        st.textContent = `✅ Auto-Archive Active! Total ${tot} videos saved in Sheet (${sc} Shorts, ${lc} Long) • Channel ID: ${d.channelId || handle}`;
+        st.style.color = "#15803d";
+      } else {
+        st.textContent = "⚠️ Apps Script me 'get_youtube_videos' code paste karke New Deployment publish karein (ZIP me guide file di hai).";
+        st.style.color = "#d97706";
+      }
+    } catch (e) {
+      st.textContent = "❌ Network error checking YouTube sync.";
+      st.style.color = "#dc2626";
+    }
+  }
+
   async function saveAndPublishAdminConfig() {
     if (_busyPublish) return;
     SITE_CFG.theme = {
@@ -1003,6 +1078,18 @@
     SITE_CFG.sideAdsMinWidth = Math.max(1360, Math.min(1920, Number(document.getElementById("adm-side-min-width").value) || 1560));
     SITE_CFG.pwaPromptEnabled = (document.getElementById("adm-pwa-prompt").value === "1");
     SITE_CFG.pwaGuideModalEnabled = (document.getElementById("adm-pwa-guide").value === "1");
+    SITE_CFG.videosEnabled = (document.getElementById("adm-vid-enabled").value === "1");
+    SITE_CFG.videosMaxCount = Math.max(3, Math.min(12, Number(document.getElementById("adm-vid-max").value) || 9));
+    SITE_CFG.youtubeUrl = safeUrl(document.getElementById("adm-yt-url").value.trim(), false) || "https://www.youtube.com/@E-COMSANDIP";
+    SITE_CFG.youtubeChannelId = document.getElementById("adm-yt-cid").value.trim().replace(/[^A-Za-z0-9_-]/g, "").slice(0, 32);
+    SITE_CFG.instagramUrl = safeUrl(document.getElementById("adm-ig-url").value.trim(), false) || "https://www.instagram.com/ecommsandip/";
+    SITE_CFG.pinnedVideos = document.getElementById("adm-pinned-videos").value.split(/\r?\n/).map(ln => ln.trim()).filter(Boolean).slice(0, 12).map(ln => {
+      const parts = ln.split("|");
+      const u = safeUrl(parts[0].trim(), false);
+      return u ? { url: u, title: (parts[1] || "").trim().slice(0, 90) } : null;
+    }).filter(Boolean);
+    SITE_CFG.sections = SITE_CFG.sections || {};
+    SITE_CFG.sections["journey-videos"] = SITE_CFG.videosEnabled;
     SITE_CFG.apkDownloadEnabled = (document.getElementById("adm-apk-enabled").value === "1");
     SITE_CFG.sections = SITE_CFG.sections || {};
     SITE_CFG.sections["ad-rail-left"] = (document.getElementById("adm-side-left-on").value === "1");

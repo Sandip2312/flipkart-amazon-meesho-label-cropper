@@ -68,7 +68,7 @@
   // --------------------------------------------------------------------------
   const navbar = document.getElementById("es-navbar");
   const navLinks = Array.from(document.querySelectorAll(".es-nav-link[data-spy]"));
-  const spySections = ["es-hero", "vo3d-band", "try-workflow", "choose-marketplace", "powerful-tools", "pricing", "faq"];
+  const spySections = ["es-hero", "vo3d-band", "try-workflow", "choose-marketplace", "journey-videos", "powerful-tools", "pricing", "faq"];
 
   function onScrollUpdateNav() {
     if (navbar) navbar.classList.toggle("is-scrolled", window.scrollY > 36);

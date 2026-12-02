@@ -19,7 +19,7 @@
   <meta name="application-name" content="Ecom Sandip" />
   <meta name="robots" content="index, follow" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self' https:; script-src 'self' 'unsafe-inline' https://unpkg.com https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' https: data: blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://cdnjs.cloudflare.com https://unpkg.com; worker-src 'self' blob: https://cdnjs.cloudflare.com; font-src 'self' data: https:; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests;" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' https:; script-src 'self' 'unsafe-inline' https://unpkg.com https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' https: data: blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://cdnjs.cloudflare.com https://unpkg.com; worker-src 'self' blob: https://cdnjs.cloudflare.com; frame-src https://www.youtube-nocookie.com; font-src 'self' data: https:; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests;" />
   <meta property="og:site_name" content="Ecom Sandip" />
   <meta property="og:title" content="Ecom Sandip - Free Flipkart Label Crop &amp; Meesho QR Sticker &amp; Amazon Label Crop" />
   <meta property="og:description" content="Free browser-based PDF tools for Flipkart, Meesho &amp; Amazon sellers. Crop labels locally in seconds, sort by SKU, and generate Meesho QR stickers + Brand Logo." />
@@ -37,7 +37,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,700;1,700&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Space+Grotesk:wght@600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./premium-ui.css?v=30" />
+  <link rel="stylesheet" href="./premium-ui.css?v=32" />
   <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin />
   <link rel="preconnect" href="https://unpkg.com" crossorigin />
 
@@ -654,6 +654,7 @@
     <a class="es-nav-link" data-spy="vo3d-band" href="#vo3d-band" onclick="openView('home')">3D Office</a>
     <a class="es-nav-link" data-spy="try-workflow" href="#try-workflow" onclick="openView('home')">Try Workflow</a>
     <a class="es-nav-link" data-spy="choose-marketplace" href="#choose-marketplace" onclick="openView('home')">Marketplaces</a>
+    <a class="es-nav-link" data-spy="journey-videos" href="#journey-videos" onclick="openView('home')">Videos</a>
     <a class="es-nav-link" data-spy="powerful-tools" href="#powerful-tools" onclick="openView('home')">The Rail</a>
     <a class="es-nav-link" data-spy="pricing" href="#pricing" onclick="openView('home')">Pricing</a>
     <a class="es-nav-link" data-spy="faq" href="#faq" onclick="openView('home')">FAQ</a>
@@ -679,6 +680,7 @@
   <button class="es-mob-link" onclick="toggleEsMobileMenu(false);openView('flipkart');"><span><img class="mp-img mp-img-xs" src="./logo-flipkart-icon.png" alt="Flipkart" /> Flipkart Cropper</span><span>→</span></button>
   <button class="es-mob-link" onclick="toggleEsMobileMenu(false);openView('amazon');"><span><img class="mp-img mp-img-xs" src="./logo-amazon-icon.png" alt="Amazon" /> Amazon Cropper</span><span>→</span></button>
   <button class="es-mob-link" onclick="toggleEsMobileMenu(false);openView('meesho');"><span><img class="mp-img mp-img-xs" src="./logo-meesho-icon.png" alt="Meesho" /> Meesho Cropper</span><span>→</span></button>
+  <a class="es-mob-link" style="border-color:#ef4444;color:#fca5a5;" href="#journey-videos" onclick="toggleEsMobileMenu(false);openView('home');"><span>🎬 Watch Journey &amp; Reels (YT + IG)</span><span>→</span></a>
   <a class="es-mob-link" href="#powerful-tools" onclick="toggleEsMobileMenu(false);openView('home');"><span>🚀 Every Tool, on the Rail</span><span>→</span></a>
   <a class="es-mob-link" href="#pricing" onclick="toggleEsMobileMenu(false);openView('home');"><span>💳 Pricing &amp; Plans</span><span>→</span></a>
   <a class="es-mob-link" href="#faq" onclick="toggleEsMobileMenu(false);openView('home');"><span>❓ FAQ</span><span>→</span></a>
@@ -1085,6 +1087,71 @@
             <span>Launch Meesho Cropper</span><span class="es-arrow">→</span>
           </button>
         </article>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- SECTION 4B: LIVE AUTO-SYNCED YOUTUBE SHORTS / VIDEOS + INSTAGRAM HYBRID HUB -->
+  <section id="journey-videos" class="es-sec es-vid-sec" data-no-ve="1">
+    <div class="es-container" style="max-width:1240px;">
+      <div class="es-vid-header es-reveal">
+        <div class="es-vid-head-left">
+          <span class="es-vid-kicker"><span class="es-vid-live-dot"></span> DAILY SELLER JOURNEY &amp; TUTORIALS · AUTO-SYNCED</span>
+          <h2 class="es-sec-h2" style="color:#ffffff;margin-bottom:8px;">Watch Our <span class="es-italic-accent" style="color:#38bdf8;">Journey &amp; Demos.</span></h2>
+          <p class="es-vid-lead">Daily 3 new Shorts &amp; Reels — dekhein Ecom Sandip kaise bana, software use karne ke shortcuts, aur live seller hacks.</p>
+        </div>
+
+        <div class="es-vid-social-ctas">
+          <a id="es-yt-sub-btn" class="es-soc-btn is-yt" href="https://www.youtube.com/@E-COMSANDIP?sub_confirmation=1" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg>
+            <span>Subscribe <strong id="es-yt-handle-lbl">@E-COMSANDIP</strong></span>
+          </a>
+          <a id="es-ig-fol-btn" class="es-soc-btn is-ig" href="https://www.instagram.com/ecommsandip/" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M12 2.2c3.2 0 3.6 0 4.9.1 1.2.1 1.9.2 2.3.4.6.2 1 .5 1.4.9.4.4.7.8.9 1.4.2.4.4 1.1.4 2.3.1 1.3.1 1.6.1 4.9s0 3.6-.1 4.9c-.1 1.2-.2 1.9-.4 2.3-.2.6-.5 1-.9 1.4-.4.4-.8.7-1.4.9-.4.2-1.1.4-2.3.4-1.3.1-1.6.1-4.9.1s-3.6 0-4.9-.1c-1.2-.1-1.9-.2-2.3-.4a3.9 3.9 0 0 1-1.4-.9 3.9 3.9 0 0 1-.9-1.4c-.2-.4-.4-1.1-.4-2.3C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.9c.1-1.2.2-1.9.4-2.3.2-.6.5-1 .9-1.4.4-.4.8-.7 1.4-.9.4-.2 1.1-.4 2.3-.4C8.4 2.2 8.8 2.2 12 2.2zm0 3.7a6.1 6.1 0 1 0 0 12.2 6.1 6.1 0 0 0 0-12.2zm0 10.1a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm7.8-10.4a1.4 1.4 0 1 1-2.8 0 1.4 1.4 0 0 1 2.8 0z"/></svg>
+            <span>Follow <strong id="es-ig-handle-lbl">@ecommsandip</strong></span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Filter Tabs + Live Search Across 1,000+ Archived Videos -->
+      <div class="es-vid-toolbar">
+        <div class="es-vid-tabs" role="tablist" aria-label="Video Format Filter">
+          <button type="button" class="es-vid-tab is-active" data-vfilter="all" onclick="setVideoFeedFilter('all')">All Videos <span id="vtab-cnt-all" class="es-vtab-cnt"></span></button>
+          <button type="button" class="es-vid-tab" data-vfilter="short" onclick="setVideoFeedFilter('short')">⚡ Shorts &amp; Reels <span id="vtab-cnt-short" class="es-vtab-cnt"></span></button>
+          <button type="button" class="es-vid-tab" data-vfilter="long" onclick="setVideoFeedFilter('long')">🎥 Long Tutorials <span id="vtab-cnt-long" class="es-vtab-cnt"></span></button>
+        </div>
+        <div class="es-vid-tools-right">
+          <div class="es-vid-search-wrap">
+            <span class="es-vid-search-ico" aria-hidden="true">🔍</span>
+            <input type="search" id="es-vid-search" class="es-vid-search-in" placeholder="Search Part, Flipkart, Meesho..." maxlength="50" oninput="onVideoSearchInput(this.value)" aria-label="Search Ecom Sandip videos" />
+            <button type="button" id="es-vid-search-clr" class="es-vid-search-clr" style="display:none;" onclick="clearVideoSearch()" aria-label="Clear search">×</button>
+          </div>
+          <div id="es-vid-sync-pill" class="es-vid-sync-pill">🔄 Syncing latest videos…</div>
+        </div>
+      </div>
+
+      <!-- Dynamic Responsive Video Grid (Loads 9 per page -> Fast even with 5,000+ videos!) -->
+      <div id="es-vid-grid" class="es-vid-grid">
+        <div class="es-vid-skel"></div>
+        <div class="es-vid-skel"></div>
+        <div class="es-vid-skel"></div>
+        <div class="es-vid-skel"></div>
+      </div>
+
+      <!-- Scalable Pagination Bar (Appears automatically when library grows beyond 1 page!) -->
+      <div id="es-vid-more-wrap" class="es-vid-more-wrap" style="display:none;">
+        <span id="es-vid-count-info" class="es-vid-count-info"></span>
+        <button type="button" id="es-vid-load-more-btn" class="es-vid-more-btn" onclick="loadMoreYouTubeVideos()">⬇️ Load More Videos</button>
+      </div>
+
+      <!-- Bottom Quick-Follow Bar for Both Platforms -->
+      <div class="es-vid-footbar">
+        <div class="es-vid-foot-txt">🎬 Same daily 3 videos upload hote hi YouTube &amp; Instagram dono par live — bina app update kiye yahin dekhein!</div>
+        <div class="es-vid-foot-links">
+          <a id="es-yt-shorts-link" href="https://www.youtube.com/@E-COMSANDIP/shorts" target="_blank" rel="noopener noreferrer">All YouTube Shorts →</a>
+          <a id="es-ig-reels-link" href="https://www.instagram.com/ecommsandip/reels/" target="_blank" rel="noopener noreferrer">All Instagram Reels →</a>
+        </div>
       </div>
     </div>
   </section>
@@ -1770,6 +1837,7 @@
           <li><a href="meesho-crop.html">Meesho Label Crop &amp; Sort</a></li>
           <li><a href="meesho-qr-sticker.html">Meesho QR Sticker Tool</a></li>
           <li><a href="#android-app-download" onclick="openView('home')">Android App (.APK &amp; PWA)</a></li>
+          <li><a href="#journey-videos" onclick="openView('home')">Journey Videos &amp; Reels</a></li>
           <li><a href="#vo3d-band" onclick="openView('home')">Live 3D Virtual Office</a></li>
         </ul>
       </div>
@@ -1885,6 +1953,26 @@
         </div>
       </div>
       <button type="button" class="btn btn-primary" style="width:100%;" onclick="closeModal('modal-ios-pwa')">Got It!</button>
+    </div>
+  </div>
+</div>
+
+
+<!-- IN-APP PRIVACY-SAFE VIDEO PLAYER MODAL (9:16 Vertical for Shorts, 16:9 Widescreen for Long Videos!) -->
+<div id="modal-yt-player" class="modal-bg" style="z-index:270;" onclick="if(event.target===this)closeVideoPlayerModal()" data-no-ve="1">
+  <div id="yt-player-box" class="modal-box es-yt-modal-box is-short">
+    <div class="es-yt-modal-hdr">
+      <div style="min-width:0;">
+        <span id="yt-player-badge" class="es-yt-mbadge">SHORTS</span>
+        <h3 id="yt-player-title" class="es-yt-mtitle">Ecom Sandip Video</h3>
+      </div>
+      <button type="button" class="modal-close" onclick="closeVideoPlayerModal()" aria-label="Close Video">×</button>
+    </div>
+    <div id="yt-player-frame-wrap" class="es-yt-frame-wrap"></div>
+    <div class="es-yt-modal-foot">
+      <a id="yt-modal-sub-btn" class="es-soc-btn is-yt is-sm" href="https://www.youtube.com/@E-COMSANDIP?sub_confirmation=1" target="_blank" rel="noopener noreferrer">▶ Subscribe YouTube</a>
+      <a id="yt-modal-ig-btn" class="es-soc-btn is-ig is-sm" href="https://www.instagram.com/ecommsandip/" target="_blank" rel="noopener noreferrer">📸 Follow Instagram</a>
+      <a id="yt-modal-ext-btn" class="es-soc-btn is-ghost is-sm" href="https://www.youtube.com/@E-COMSANDIP" target="_blank" rel="noopener noreferrer">↗ Open on YouTube</a>
     </div>
   </div>
 </div>
@@ -3713,6 +3801,12 @@
     sideAdsMinWidth: 1560,
     pwaPromptEnabled: false,
     pwaGuideModalEnabled: true,
+    videosEnabled: true,
+    youtubeUrl: "https://www.youtube.com/@E-COMSANDIP",
+    youtubeChannelId: "",
+    instagramUrl: "https://www.instagram.com/ecommsandip/",
+    videosMaxCount: 9,
+    pinnedVideos: [],
     footerTagline: "100% browser-local PDF label croppers, SKU sorting, Meesho QR stickers & custom warehouse automation software for Indian sellers.",
     adsIntervalSec: 4,
     adsPerSlide: 3,
@@ -4294,6 +4388,7 @@
     applyElementOverrides();
     if (typeof updateSmartSideAdsVisibility === "function") updateSmartSideAdsVisibility();
     if (typeof syncPwaInstallUI === "function") syncPwaInstallUI();
+    if (typeof loadAutoYouTubeFeed === "function") loadAutoYouTubeFeed(false);
   };
 
   // ============================================================================
@@ -4405,9 +4500,429 @@
       const ov = document.getElementById("vo3d-overlay");
       if (ov && ov.classList.contains("is-fullscreen")) toggleVirtualOfficeFullscreen(false);
       closeModal("modal-ios-pwa");
+      closeVideoPlayerModal();
     }
   });
 
+
+
+  // ============================================================================
+  //  SCALABLE AUTO-SYNC YOUTUBE (1,000+ VIDEOS ARCHIVE + SEARCH + PAGINATION)
+  //  & REAL NATIVE YOUTUBE SUBSCRIBE / INSTAGRAM FOLLOW HUB (v32)
+  // ============================================================================
+  const LS_YT_CACHE_KEY = "es_yt_feed_cache_v2";
+  let _esVideoList = [];
+  let _esVideoFilter = "all";
+  let _esVideoQuery = "";
+  let _esVideoPage = 1;
+  let _esVideoHasMore = false;
+  let _esVideoTotal = 0;
+  let _esVideoCounts = { all: 0, short: 0, long: 0 };
+  let _esVideoServerPaged = false;
+  let _esVideoBusy = false;
+  let _esVideoLoadedSig = "";
+  let _esVideoSearchTimer = null;
+
+  function extractYouTubeId(raw) {
+    const s = String(raw || "").trim();
+    if (/^[A-Za-z0-9_-]{11}$/.test(s)) return s;
+    const m = s.match(/(?:youtube\.com\/(?:shorts\/|watch\?v=|embed\/|live\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/i);
+    return m ? m[1] : "";
+  }
+
+  function extractHandleFromUrl(url, fallback) {
+    const s = String(url || "").trim();
+    const ym = s.match(/youtube\.com\/(@[A-Za-z0-9._-]+)/i);
+    if (ym) return ym[1];
+    const im = s.match(/instagram\.com\/([A-Za-z0-9._]+)/i);
+    if (im) return "@" + im[1];
+    return fallback;
+  }
+
+  function formatRelativeTime(isoStr) {
+    if (!isoStr) return "New";
+    const dt = new Date(isoStr);
+    if (isNaN(dt.getTime())) return "New";
+    const diffMs = Date.now() - dt.getTime();
+    const hrs = Math.floor(diffMs / 3600000);
+    if (hrs < 1) return "Just now";
+    if (hrs < 24) return hrs === 1 ? "1 hr ago" : `${hrs} hrs ago`;
+    const days = Math.floor(hrs / 24);
+    if (days === 1) return "Yesterday";
+    if (days < 30) return `${days} days ago`;
+    return dt.toLocaleDateString("en-IN", { day: "numeric", month: "short", year: days > 330 ? "2-digit" : undefined });
+  }
+
+  function syncSocialVideoLinksUI() {
+    const sec = document.getElementById("journey-videos");
+    if (!sec) return;
+    const enabled = (SITE_CFG.videosEnabled !== false) && (SITE_CFG.sections?.["journey-videos"] !== false);
+    sec.style.display = enabled ? "" : "none";
+    if (!enabled) return;
+
+    const ytBase = (safeUrl(SITE_CFG.youtubeUrl, false) || "https://www.youtube.com/@E-COMSANDIP").replace(/\/+$/, "");
+    const igBase = (safeUrl(SITE_CFG.instagramUrl, false) || "https://www.instagram.com/ecommsandip/").replace(/\?.*$/, "").replace(/\/?$/, "/");
+    const ytHandle = extractHandleFromUrl(ytBase, "@E-COMSANDIP");
+    const igHandle = extractHandleFromUrl(igBase, "@ecommsandip");
+
+    const setHref = (id, url) => { const el = document.getElementById(id); if (el) el.href = url; };
+    const setT = (id, txt) => { const el = document.getElementById(id); if (el) el.textContent = txt; };
+
+    // Official direct channel/profile URLs -> opens native YouTube & Instagram Apps so every Subscribe/Follow counts 100% natively!
+    setHref("es-yt-sub-btn", ytBase + "?sub_confirmation=1");
+    setHref("es-ig-fol-btn", igBase);
+    setHref("es-yt-shorts-link", ytBase + "/shorts");
+    setHref("es-ig-reels-link", igBase + "reels/");
+    setHref("yt-modal-sub-btn", ytBase + "?sub_confirmation=1");
+    setHref("yt-modal-ig-btn", igBase);
+    setT("es-yt-handle-lbl", ytHandle);
+    setT("es-ig-handle-lbl", igHandle);
+  }
+
+  function setVideoFeedFilter(f) {
+    const next = ["all", "short", "long"].includes(f) ? f : "all";
+    if (next === _esVideoFilter) return;
+    _esVideoFilter = next;
+    document.querySelectorAll(".es-vid-tab").forEach(btn => {
+      btn.classList.toggle("is-active", btn.getAttribute("data-vfilter") === _esVideoFilter);
+    });
+    if (_esVideoServerPaged && navigator.onLine) {
+      fetchVideoFeedPage(1, false);
+    } else {
+      renderVideoFeedGrid();
+    }
+  }
+
+  function onVideoSearchInput(val) {
+    const clean = String(val || "").replace(/[<>]/g, "").trim().slice(0, 50);
+    const clr = document.getElementById("es-vid-search-clr");
+    if (clr) clr.style.display = clean ? "inline-flex" : "none";
+    clearTimeout(_esVideoSearchTimer);
+    _esVideoSearchTimer = setTimeout(() => {
+      _esVideoQuery = clean;
+      if (_esVideoServerPaged && navigator.onLine) {
+        fetchVideoFeedPage(1, false);
+      } else {
+        renderVideoFeedGrid();
+      }
+    }, 340);
+  }
+
+  function clearVideoSearch() {
+    const inp = document.getElementById("es-vid-search");
+    if (inp) inp.value = "";
+    onVideoSearchInput("");
+  }
+
+  function openVideoPlayerModal(videoId, title, isShort) {
+    if (!/^[A-Za-z0-9_-]{11}$/.test(String(videoId || ""))) return;
+    const box = document.getElementById("yt-player-box");
+    const wrap = document.getElementById("yt-player-frame-wrap");
+    const titleEl = document.getElementById("yt-player-title");
+    const badgeEl = document.getElementById("yt-player-badge");
+    const extBtn = document.getElementById("yt-modal-ext-btn");
+    if (!box || !wrap) return;
+
+    box.classList.toggle("is-short", Boolean(isShort));
+    box.classList.toggle("is-long", !isShort);
+    if (titleEl) titleEl.textContent = String(title || "Ecom Sandip Video");
+    if (badgeEl) badgeEl.textContent = isShort ? "⚡ SHORTS · 9:16" : "🎥 TUTORIAL · 16:9";
+    if (extBtn) extBtn.href = isShort ? `https://www.youtube.com/shorts/${videoId}` : `https://www.youtube.com/watch?v=${videoId}`;
+
+    wrap.textContent = "";
+    const iframe = document.createElement("iframe");
+    iframe.src = `https://www.youtube-nocookie.com/embed/${videoId}?autoplay=1&rel=0&modestbranding=1&playsinline=1`;
+    iframe.title = String(title || "Ecom Sandip Video");
+    iframe.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+    iframe.allowFullscreen = true;
+    iframe.referrerPolicy = "strict-origin-when-cross-origin";
+    wrap.appendChild(iframe);
+
+    openModal("modal-yt-player");
+  }
+
+  function closeVideoPlayerModal() {
+    closeModal("modal-yt-player");
+    const wrap = document.getElementById("yt-player-frame-wrap");
+    if (wrap) wrap.textContent = "";
+  }
+
+  function buildPinnedVideoEntries() {
+    const rawList = Array.isArray(SITE_CFG.pinnedVideos) ? SITE_CFG.pinnedVideos : [];
+    const out = [];
+    rawList.forEach((item, idx) => {
+      const url = typeof item === "string" ? item.trim() : String(item?.url || "").trim();
+      const customTitle = typeof item === "object" ? String(item?.title || "").trim() : "";
+      const vid = extractYouTubeId(url);
+      if (vid) {
+        const isShort = /\/shorts\//i.test(url) || (typeof item === "object" && item?.type === "short");
+        out.push({
+          id: vid,
+          title: customTitle || `Ecom Sandip Featured Video #${idx + 1}`,
+          type: isShort ? "short" : "long",
+          published: "",
+          pinned: true,
+          source: "youtube"
+        });
+      } else if (/instagram\.com\/(reel|p)\//i.test(url)) {
+        const sUrl = safeUrl(url, false);
+        if (sUrl) {
+          out.push({
+            id: "ig_" + idx,
+            title: customTitle || "Watch Official Reel on Instagram (@ecommsandip)",
+            type: "short",
+            published: "",
+            pinned: true,
+            source: "instagram",
+            externalUrl: sUrl
+          });
+        }
+      }
+    });
+    return out;
+  }
+
+  function renderVideoFeedGrid() {
+    const grid = document.getElementById("es-vid-grid");
+    if (!grid) return;
+
+    const pinned = (!_esVideoQuery && _esVideoPage === 1) ? buildPinnedVideoEntries() : [];
+    const seen = new Set(pinned.map(x => x.id));
+    const merged = [...pinned];
+    for (const v of _esVideoList) {
+      if (v && v.id && !seen.has(v.id)) {
+        seen.add(v.id);
+        merged.push(v);
+      }
+    }
+
+    // Client-side filter fallback when offline or before server pagination kicks in
+    let shown = merged;
+    if (!_esVideoServerPaged) {
+      const ql = _esVideoQuery.toLowerCase();
+      if (_esVideoFilter !== "all") shown = shown.filter(v => v.type === _esVideoFilter);
+      if (ql) shown = shown.filter(v => String(v.title || "").toLowerCase().includes(ql));
+    }
+
+    const totalAll = _esVideoServerPaged ? Math.max(_esVideoCounts.all, shown.length) : merged.length;
+    const totalShort = _esVideoServerPaged ? _esVideoCounts.short : merged.filter(v => v.type === "short").length;
+    const totalLong = _esVideoServerPaged ? _esVideoCounts.long : merged.filter(v => v.type === "long").length;
+
+    const setC = (id, n) => { const el = document.getElementById(id); if (el) el.textContent = n ? `(${n.toLocaleString("en-IN")})` : ""; };
+    setC("vtab-cnt-all", totalAll);
+    setC("vtab-cnt-short", totalShort);
+    setC("vtab-cnt-long", totalLong);
+
+    // Update Load More bar cleanly (handles 1,000+ videos without DOM bloat!)
+    const moreWrap = document.getElementById("es-vid-more-wrap");
+    const moreBtn = document.getElementById("es-vid-load-more-btn");
+    const cntInfo = document.getElementById("es-vid-count-info");
+    if (moreWrap && moreBtn && cntInfo) {
+      const activeTotal = _esVideoServerPaged ? _esVideoTotal : shown.length;
+      if (_esVideoHasMore && activeTotal > shown.length) {
+        moreWrap.style.display = "flex";
+        cntInfo.textContent = `Showing ${shown.length.toLocaleString("en-IN")} of ${activeTotal.toLocaleString("en-IN")} videos`;
+        moreBtn.disabled = _esVideoBusy;
+        moreBtn.textContent = _esVideoBusy ? "⏳ Loading more videos..." : "⬇️ Load More Videos";
+      } else if (shown.length > 0 && activeTotal > 9) {
+        moreWrap.style.display = "flex";
+        cntInfo.textContent = `Showing all ${shown.length.toLocaleString("en-IN")} matching videos`;
+        moreBtn.style.display = "none";
+      } else {
+        moreWrap.style.display = "none";
+      }
+      if (_esVideoHasMore) moreBtn.style.display = "inline-flex";
+    }
+
+    grid.textContent = "";
+
+    if (!shown.length) {
+      const ytBase = (safeUrl(SITE_CFG.youtubeUrl, false) || "https://www.youtube.com/@E-COMSANDIP").replace(/\/+$/, "");
+      const igBase = (safeUrl(SITE_CFG.instagramUrl, false) || "https://www.instagram.com/ecommsandip/").replace(/\?.*$/, "").replace(/\/?$/, "/");
+      const empty = document.createElement("div");
+      empty.className = "es-vid-empty";
+      let hTxt = "Watch Daily Journey & Seller Reels";
+      let msg = "Hamare daily Shorts & Reels live dekhne ke liye YouTube ya Instagram open karein — jaise hi Apps Script sync active hoga, naye videos yahin automatic show honge.";
+      if (_esVideoQuery) {
+        hTxt = `No videos found for "${_esVideoQuery}"`;
+        msg = "Dusra keyword try karein (jaise Flipkart, Amazon, Meesho, Part 1) ya clear karke saare videos dekhein.";
+      } else if (_esVideoFilter === "long" && totalAll > 0) {
+        hTxt = "Long Tutorials Coming Soon!";
+        msg = "Long tutorial videos jald aa rahe hain! Abhi upar 'Shorts & Reels' tab me hamari daily journey series dekhein.";
+      }
+      empty.innerHTML =
+        `<div class="es-vid-empty-ico">🎬</div>` +
+        `<h4>${escHtml(hTxt)}</h4>` +
+        `<p>${escHtml(msg)}</p>` +
+        `<div class="es-vid-empty-btns">` +
+          `<a class="es-soc-btn is-yt" href="${escHtml(ytBase)}?sub_confirmation=1" target="_blank" rel="noopener noreferrer">▶ Subscribe YouTube</a>` +
+          `<a class="es-soc-btn is-ig" href="${escHtml(igBase)}" target="_blank" rel="noopener noreferrer">📸 Follow Instagram</a>` +
+        `</div>`;
+      grid.appendChild(empty);
+      return;
+    }
+
+    const allShortMode = shown.every(v => v.type === "short");
+    grid.classList.toggle("is-shorts-row", allShortMode);
+
+    shown.forEach(v => {
+      const card = document.createElement("article");
+      card.className = "es-vid-card " + (v.type === "short" ? "is-short" : "is-long");
+
+      if (v.source === "instagram" && v.externalUrl) {
+        card.onclick = () => window.open(v.externalUrl, "_blank", "noopener,noreferrer");
+        card.innerHTML =
+          `<div class="es-vid-thumb is-ig-card">` +
+            `<div class="es-vid-ig-bg"><img src="./es-logo-icon-dark.png" alt="ES" style="height:44px;width:auto;margin-bottom:8px;" /><span>INSTAGRAM REEL</span></div>` +
+            `<span class="es-vid-play-btn">▶</span>` +
+            `<span class="es-vid-tag is-ig">📸 REEL</span>` +
+          `</div>` +
+          `<div class="es-vid-meta">` +
+            `<h4 class="es-vid-title">${escHtml(v.title)}</h4>` +
+            `<div class="es-vid-sub"><span>@ecommsandip</span><span>Open Reel ↗</span></div>` +
+          `</div>`;
+      } else {
+        const thumbUrl = `https://i.ytimg.com/vi/${v.id}/hqdefault.jpg`;
+        card.onclick = () => openVideoPlayerModal(v.id, v.title, v.type === "short");
+        card.innerHTML =
+          `<div class="es-vid-thumb">` +
+            `<img loading="lazy" src="${thumbUrl}" alt="${escHtml(v.title)}" />` +
+            `<span class="es-vid-play-btn" aria-hidden="true">▶</span>` +
+            `<span class="es-vid-tag ${v.type === "short" ? "is-short" : "is-long"}">${v.type === "short" ? "⚡ SHORT" : "🎥 VIDEO"}</span>` +
+            `${v.pinned ? '<span class="es-vid-pin">📌 PINNED</span>' : ""}` +
+          `</div>` +
+          `<div class="es-vid-meta">` +
+            `<h4 class="es-vid-title">${escHtml(v.title)}</h4>` +
+            `<div class="es-vid-sub"><span>${escHtml(formatRelativeTime(v.published))}</span><span>Tap to Play ▶</span></div>` +
+          `</div>`;
+      }
+      grid.appendChild(card);
+    });
+  }
+
+  async function fetchVideoFeedPage(pageNum = 1, append = false, forceRefresh = false) {
+    if (_esVideoBusy) return;
+    if (!LEAD_WEBHOOK_URL || !navigator.onLine) {
+      renderVideoFeedGrid();
+      return;
+    }
+
+    _esVideoBusy = true;
+    const moreBtn = document.getElementById("es-vid-load-more-btn");
+    if (moreBtn && append) { moreBtn.disabled = true; moreBtn.textContent = "⏳ Loading more videos..."; }
+
+    const ytUrl = safeUrl(SITE_CFG.youtubeUrl, false) || "https://www.youtube.com/@E-COMSANDIP";
+    const handle = extractHandleFromUrl(ytUrl, "@E-COMSANDIP");
+    const cid = String(SITE_CFG.youtubeChannelId || "").trim();
+    const limit = Math.max(3, Math.min(12, Number(SITE_CFG.videosMaxCount) || 9));
+    const syncPill = document.getElementById("es-vid-sync-pill");
+
+    try {
+      const qs = new URLSearchParams({
+        action: "get_youtube_videos",
+        handle: handle,
+        page: String(pageNum),
+        limit: String(limit),
+        filter: _esVideoFilter
+      });
+      if (_esVideoQuery) qs.set("q", _esVideoQuery);
+      if (/^UC[A-Za-z0-9_-]{20,26}$/.test(cid)) qs.set("channelId", cid);
+      if (forceRefresh) qs.set("force", "1");
+
+      const resp = await fetch(`${LEAD_WEBHOOK_URL}?${qs.toString()}`);
+      const data = await resp.json();
+      if (data && data.status === "OK" && Array.isArray(data.videos)) {
+        const cleanPage = data.videos
+          .filter(v => v && /^[A-Za-z0-9_-]{11}$/.test(String(v.id || "")))
+          .map(v => ({
+            id: String(v.id),
+            title: String(v.title || "Ecom Sandip Video").slice(0, 110),
+            type: (v.type === "long") ? "long" : "short",
+            published: String(v.published || ""),
+            source: "youtube"
+          }));
+
+        _esVideoPage = pageNum;
+        _esVideoServerPaged = Boolean(data.paged);
+        _esVideoHasMore = Boolean(data.hasMore);
+        _esVideoTotal = Number(data.total ?? cleanPage.length);
+        if (data.counts) {
+          _esVideoCounts = {
+            all: Number(data.counts.all || 0),
+            short: Number(data.counts.short || 0),
+            long: Number(data.counts.long || 0)
+          };
+        }
+        _esVideoList = append ? _esVideoList.concat(cleanPage) : cleanPage;
+        _esVideoLoadedSig = `${handle}|${cid}`;
+
+        // Cache Default Page 1 in localStorage for instant paint & offline warehouse viewing
+        if (pageNum === 1 && _esVideoFilter === "all" && !_esVideoQuery) {
+          try {
+            localStorage.setItem(LS_YT_CACHE_KEY, JSON.stringify({
+              ts: Date.now(),
+              videos: cleanPage,
+              total: _esVideoTotal,
+              counts: _esVideoCounts,
+              hasMore: _esVideoHasMore,
+              paged: _esVideoServerPaged
+            }));
+          } catch (e) {}
+        }
+        if (syncPill) {
+          const totLabel = _esVideoCounts.all || _esVideoTotal || _esVideoList.length;
+          syncPill.textContent = `✅ Auto-Synced (${totLabel.toLocaleString("en-IN")} Videos)`;
+        }
+      } else if (syncPill) {
+        syncPill.textContent = "▶ Official Channel: " + handle;
+      }
+    } catch (e) {
+      if (syncPill) syncPill.textContent = "▶ Official Channel: " + handle;
+    } finally {
+      _esVideoBusy = false;
+      renderVideoFeedGrid();
+    }
+  }
+
+  function loadMoreYouTubeVideos() {
+    if (!_esVideoHasMore || _esVideoBusy) return;
+    fetchVideoFeedPage(_esVideoPage + 1, true, false);
+  }
+
+  async function loadAutoYouTubeFeed(forceRefresh = false) {
+    syncSocialVideoLinksUI();
+    const enabled = (SITE_CFG.videosEnabled !== false) && (SITE_CFG.sections?.["journey-videos"] !== false);
+    if (!enabled) return;
+
+    const ytUrl = safeUrl(SITE_CFG.youtubeUrl, false) || "https://www.youtube.com/@E-COMSANDIP";
+    const handle = extractHandleFromUrl(ytUrl, "@E-COMSANDIP");
+    const cid = String(SITE_CFG.youtubeChannelId || "").trim();
+    const sig = `${handle}|${cid}`;
+
+    // Instant first paint from local cache (zero flicker on mobile APK / PWA / offline)
+    if (!_esVideoList.length) {
+      try {
+        const cached = JSON.parse(localStorage.getItem(LS_YT_CACHE_KEY) || "null");
+        if (cached && Array.isArray(cached.videos) && cached.videos.length) {
+          _esVideoList = cached.videos;
+          _esVideoTotal = Number(cached.total || cached.videos.length);
+          if (cached.counts) _esVideoCounts = cached.counts;
+          _esVideoHasMore = Boolean(cached.hasMore);
+          _esVideoServerPaged = Boolean(cached.paged);
+          renderVideoFeedGrid();
+        }
+      } catch (e) {}
+    }
+
+    const syncPill = document.getElementById("es-vid-sync-pill");
+    if (!forceRefresh && _esVideoLoadedSig === sig && _esVideoList.length) return;
+    if (!navigator.onLine) {
+      if (syncPill) syncPill.textContent = "📴 Offline — Showing Cached Videos";
+      renderVideoFeedGrid();
+      return;
+    }
+    await fetchVideoFeedPage(1, false, forceRefresh);
+  }
 
   // ============================================================================
   //  PWA MOBILE APP ENGINE (1-Tap Install, Offline Service Worker & iOS Guide)
@@ -4567,6 +5082,6 @@
     setTimeout(() => toggleVirtualOfficeFullscreen(true), 400);
   }
 </script>
-<script defer src="./premium-ui.js?v=30"></script>
+<script defer src="./premium-ui.js?v=32"></script>
 </body>
 </html>
