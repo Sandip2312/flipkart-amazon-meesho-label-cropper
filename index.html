@@ -36,7 +36,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,700;1,700&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Space+Grotesk:wght@600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./premium-ui.css?v=28" />
+  <link rel="stylesheet" href="./premium-ui.css?v=29" />
   <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin />
   <link rel="preconnect" href="https://unpkg.com" crossorigin />
 
@@ -671,7 +671,8 @@
 <!-- ANIMATED MOBILE NAVIGATION DRAWER -->
 <div id="es-mobile-drawer" data-no-ve="1" aria-label="Mobile Menu">
   <button type="button" class="es-mob-close" onclick="toggleEsMobileMenu(false)" aria-label="Close Menu">×</button>
-  <button type="button" id="mob-drawer-pwa-btn" class="es-mob-link es-mob-pwa-cta" onclick="toggleEsMobileMenu(false);triggerPwaInstall();"><span>📲 Install Mobile App (Free • Offline)</span><span>↓</span></button>
+  <button type="button" id="mob-drawer-pwa-btn" class="es-mob-link es-mob-pwa-cta" onclick="toggleEsMobileMenu(false);triggerPwaInstall();"><span>📲 1-Tap Instant App (PWA)</span><span>↓</span></button>
+  <a class="es-mob-link es-mob-apk-cta js-apk-dl-btn" href="https://github.com/Sandip2312/flipkart-amazon-meesho-label-cropper/releases/download/v1.0/Ecom_Sandip_Label_Cropper.apk" download="Ecom_Sandip_Label_Cropper.apk" onclick="toggleEsMobileMenu(false);"><span>🤖 Download Android App (.APK)</span><span>↓</span></a>
   <button class="es-mob-link" onclick="toggleEsMobileMenu(false);openView('home');"><span>🏠 Home</span><span>→</span></button>
   <a class="es-mob-link" style="border-color:#38bdf8;color:#38bdf8;" href="#vo3d-band" onclick="toggleEsMobileMenu(false);openView('home');"><span>🏢 Live 3D Virtual Office</span><span>→</span></a>
   <button class="es-mob-link" onclick="toggleEsMobileMenu(false);openView('flipkart');"><span><img class="mp-img mp-img-xs" src="./logo-flipkart-icon.png" alt="Flipkart" /> Flipkart Cropper</span><span>→</span></button>
@@ -1378,6 +1379,55 @@
   <!-- SECTION 11: WINDOWS .EXE DOWNLOAD + 3-STEP INSTALL -->
   <section id="download-steps" class="es-sec es-sec-pearl">
     <div class="es-container">
+      <!-- ANDROID MOBILE APP DIRECT .APK + 1-TAP PWA DOWNLOAD CARD -->
+      <div id="android-app-download" class="es-apk-box es-reveal" data-no-ve="1">
+        <div class="es-apk-top">
+          <img src="./icon-192.png" alt="Ecom Sandip Android App Icon" class="es-apk-icon" />
+          <div class="es-apk-head-txt">
+            <span class="es-apk-kicker">ANDROID MOBILE APP · DIRECT .APK &amp; 1-TAP PWA</span>
+            <h2 class="es-apk-title">Download Ecom Sandip Android App <span id="dyn-apk-ver" class="es-apk-ver-pill">v1.0 · Free &amp; Offline</span></h2>
+            <p class="es-apk-sub">Flipkart, Amazon &amp; Meesho 4×6 label cropping seedha apne Android phone par — 100% local processing, zero Play Store fee, aur warehouse me bina internet bhi full speed.</p>
+          </div>
+        </div>
+
+        <div class="es-apk-actions">
+          <a class="es-apk-btn-primary js-apk-dl-btn" href="https://github.com/Sandip2312/flipkart-amazon-meesho-label-cropper/releases/download/v1.0/Ecom_Sandip_Label_Cropper.apk" download="Ecom_Sandip_Label_Cropper.apk">
+            <span>🤖</span><span>Download Android App (.APK)</span>
+          </a>
+          <button type="button" class="es-apk-btn-pwa" onclick="triggerPwaInstall()">
+            <span>📲</span><span>1-Tap Instant Install (No Warning)</span>
+          </button>
+        </div>
+
+        <div class="es-apk-steps">
+          <div class="es-apk-step">
+            <div class="es-apk-snum">1</div>
+            <div>
+              <h4>Download .APK File</h4>
+              <p>Upar <strong>Download Android App (.APK)</strong> par tap karein aur <code>Ecom_Sandip_Label_Cropper.apk</code> save karein.</p>
+            </div>
+          </div>
+          <div class="es-apk-step">
+            <div class="es-apk-snum">2</div>
+            <div>
+              <h4>Allow Install (1-Time)</h4>
+              <p>File open karne par agar Chrome permission maange toh <strong>Settings ➔ Allow from this source</strong> ON kar dein.</p>
+            </div>
+          </div>
+          <div class="es-apk-step">
+            <div class="es-apk-snum">3</div>
+            <div>
+              <h4>Crop Labels Offline!</h4>
+              <p>Home Screen se <strong>Ecom Sandip</strong> kholein — bina internet, bina server upload ke 4×6 labels crop &amp; share karein.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="es-apk-note">
+          🔒 <strong>100% Privacy-First:</strong> Aapki shipping PDFs kabhi kisi server par upload nahi hoti. Agar "Unknown apps" popup nahi chahiye toh upar <strong>1-Tap Instant Install (PWA)</strong> use karein — same ES app icon, zero warning!
+        </div>
+      </div>
+
       <div class="dl-box es-reveal" style="text-align:center;border-radius:26px;padding:36px 28px;">
         <span class="es-sec-kicker">WINDOWS 10 &amp; 11 DESKTOP SUITE</span>
         <h2 class="sec-title" style="margin-bottom:6px;">⬇️ Download Full Windows Software (.EXE) — Start in 2 Minutes</h2>
@@ -1718,6 +1768,7 @@
           <li><a href="amazon-crop.html">Amazon 3X SKU Crop</a></li>
           <li><a href="meesho-crop.html">Meesho Label Crop &amp; Sort</a></li>
           <li><a href="meesho-qr-sticker.html">Meesho QR Sticker Tool</a></li>
+          <li><a href="#android-app-download" onclick="openView('home')">Android App (.APK &amp; PWA)</a></li>
           <li><a href="#vo3d-band" onclick="openView('home')">Live 3D Virtual Office</a></li>
         </ul>
       </div>
@@ -1827,6 +1878,10 @@
           <li><strong>"Install app"</strong> ya <strong>"Add to Home screen"</strong> select karein.</li>
           <li><strong>Install</strong> par tap karein — aapka Ecom Sandip App full-screen icon ke saath ready ho jayega!</li>
         </ol>
+        <div class="js-apk-wrap" style="border-top:1px solid #e2e8f0;padding-top:12px;margin-bottom:12px;">
+          <p style="font-size:0.78rem;color:#64748b;margin-bottom:8px;font-weight:700;">Ya seedha Android .APK file download karein:</p>
+          <a class="btn js-apk-dl-btn" style="width:100%;background:#0f172a;color:#4ade80;border:1.5px solid #22c55e;justify-content:center;" href="https://github.com/Sandip2312/flipkart-amazon-meesho-label-cropper/releases/download/v1.0/Ecom_Sandip_Label_Cropper.apk" download="Ecom_Sandip_Label_Cropper.apk" onclick="closeModal('modal-ios-pwa')">🤖 Download Android App (.APK)</a>
+        </div>
       </div>
       <button type="button" class="btn btn-primary" style="width:100%;" onclick="closeModal('modal-ios-pwa')">Got It!</button>
     </div>
@@ -3640,6 +3695,9 @@
     whatsapp: "9724747690",
     email: "sandiprajput2312@gmail.com",
     exeUrl: "https://github.com/Sandip2312/flipkart-amazon-meesho-label-cropper/releases/download/v1.0/Sandip_Ecom_Master_Suite.exe",
+    apkUrl: "https://github.com/Sandip2312/flipkart-amazon-meesho-label-cropper/releases/download/v1.0/Ecom_Sandip_Label_Cropper.apk",
+    apkVersion: "v1.0 · Free & Offline",
+    apkDownloadEnabled: true,
     leftAd: {
       mode: "ROTATE_PRODUCTS",
       badge: "FEATURED PRODUCT",
@@ -3781,6 +3839,17 @@
         a.href = _safeExe;
       });
     }
+
+    // Update Direct Android .APK links, version badge & ON/OFF toggle from Admin Panel
+    const _safeApk = safeUrl(SITE_CFG.apkUrl, false);
+    if (_safeApk) {
+      document.querySelectorAll('a.js-apk-dl-btn').forEach(a => {
+        a.href = _safeApk;
+      });
+    }
+    if (SITE_CFG.apkVersion) setTxt("dyn-apk-ver", SITE_CFG.apkVersion);
+    const apkAllowed = (SITE_CFG.apkDownloadEnabled !== false) && Boolean(_safeApk);
+    document.body.classList.toggle("apk-disabled", !apkAllowed);
 
     // Left Sticky Product Card (Custom Fixed Product Mode)
     if (SITE_CFG.leftAd && SITE_CFG.leftAd.mode === "CUSTOM_PRODUCT") {
@@ -4065,6 +4134,7 @@
     { id: "ad-rail-left", label: "📌 Left Floating Featured Product Card (Desktop)" },
     { id: "ad-rail-right", label: "📋 Right Floating Product Ads Sidebar (Desktop)" },
     { id: "pricing", label: "💳 Pricing, Plans & Suite Weave Section" },
+    { id: "android-app-download", label: "🤖 Android App Direct .APK & PWA Download Card" },
     { id: "download-steps", label: "⬇️ Windows .EXE Download & 3-Step Install Guide" },
     { id: "faq", label: "❓ Frequently Asked Questions (FAQ)" }
   ];
@@ -4484,6 +4554,6 @@
     setTimeout(() => toggleVirtualOfficeFullscreen(true), 400);
   }
 </script>
-<script defer src="./premium-ui.js?v=28"></script>
+<script defer src="./premium-ui.js?v=29"></script>
 </body>
 </html>

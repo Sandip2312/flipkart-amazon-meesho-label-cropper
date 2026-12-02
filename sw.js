@@ -1,11 +1,11 @@
 /* ============================================================================
- *  ECOM SANDIP — OFFLINE-FIRST PWA SERVICE WORKER (v28)
+ *  ECOM SANDIP — OFFLINE-FIRST PWA SERVICE WORKER (v29)
  *  - Pre-caches App Shell, ES Brand Logos, Marketplace Icons & PDF/QR Engines
  *  - Enables 100% OFFLINE Flipkart / Amazon / Meesho Label Cropping
  *  - NEVER caches Admin Portal, Apps Script Webhooks, or any POST data!
  * ============================================================================ */
 
-const CACHE_NAME = "ecom-sandip-pwa-v28";
+const CACHE_NAME = "ecom-sandip-pwa-v29";
 
 const CORE_ASSETS = [
   "./",
