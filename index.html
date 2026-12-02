@@ -3,10 +3,15 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="theme-color" content="#0b1120" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Ecom Sandip" />
+  <link rel="manifest" href="./manifest.json" />
   <link rel="icon" href="./favicon.ico" sizes="any" />
   <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Ecom Sandip - Free Flipkart Label Crop &amp; Meesho QR Sticker &amp; Amazon Label Crop</title>
   <meta name="description" content="Ecom Sandip — Free browser-based PDF tools for Flipkart, Meesho &amp; Amazon sellers. Crop shipping labels, sort by SKU, download Single &amp; Multi-QTY PDFs separately, stamp Meesho QR Stickers &amp; Brand Logo, and print Amazon 3X Big Bold SKU." />
   <meta name="keywords" content="ecom sandip, e-com sandip, ecomm sandip, flipkart label crop, meesho qr sticker, meesho label crop, amazon label crop, flipkart shipping label cropper, meesho courier wise sort, free label cropper india" />
@@ -31,7 +36,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,700;1,700&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Space+Grotesk:wght@600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./premium-ui.css?v=27" />
+  <link rel="stylesheet" href="./premium-ui.css?v=28" />
   <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin />
   <link rel="preconnect" href="https://unpkg.com" crossorigin />
 
@@ -654,6 +659,7 @@
   </nav>
 
   <div class="es-nav-right">
+    <button type="button" id="nav-pwa-install-btn" class="es-pwa-nav-btn" onclick="triggerPwaInstall()" style="display:none;" title="Install Ecom Sandip App (Free &amp; Offline)">📲 Install App</button>
     <div id="nav-user-pill" class="user-pill" onclick="handleUserPillClick()" role="button" tabindex="0">
       <span id="nav-user-txt">🔓 Free Login (3/Day)</span>
       <span id="nav-quota-badge" class="quota-badge">1/1 Free</span>
@@ -665,6 +671,7 @@
 <!-- ANIMATED MOBILE NAVIGATION DRAWER -->
 <div id="es-mobile-drawer" data-no-ve="1" aria-label="Mobile Menu">
   <button type="button" class="es-mob-close" onclick="toggleEsMobileMenu(false)" aria-label="Close Menu">×</button>
+  <button type="button" id="mob-drawer-pwa-btn" class="es-mob-link es-mob-pwa-cta" onclick="toggleEsMobileMenu(false);triggerPwaInstall();"><span>📲 Install Mobile App (Free • Offline)</span><span>↓</span></button>
   <button class="es-mob-link" onclick="toggleEsMobileMenu(false);openView('home');"><span>🏠 Home</span><span>→</span></button>
   <a class="es-mob-link" style="border-color:#38bdf8;color:#38bdf8;" href="#vo3d-band" onclick="toggleEsMobileMenu(false);openView('home');"><span>🏢 Live 3D Virtual Office</span><span>→</span></a>
   <button class="es-mob-link" onclick="toggleEsMobileMenu(false);openView('flipkart');"><span><img class="mp-img mp-img-xs" src="./logo-flipkart-icon.png" alt="Flipkart" /> Flipkart Cropper</span><span>→</span></button>
@@ -1750,6 +1757,82 @@
   </div>
 </footer>
 
+
+<!-- OFFLINE STATUS TOAST (Shows when warehouse network drops — confirms 100% local offline mode!) -->
+<div id="es-offline-toast" class="es-offline-toast" role="status" aria-live="polite" data-no-ve="1">
+  <span>📴 Offline Mode Active — All 3 PDF Croppers Work 100% Locally!</span>
+</div>
+
+<!-- SMART FLOATING PWA INSTALL BANNER (Auto-hides once installed or dismissed) -->
+<div id="es-pwa-banner" class="es-pwa-banner" role="region" aria-label="Install Ecom Sandip App" data-no-ve="1">
+  <img src="./icon-192.png" alt="Ecom Sandip App Icon" class="es-pwa-b-icon" />
+  <div class="es-pwa-b-info">
+    <strong>Install Ecom Sandip App</strong>
+    <span>Free • 100% Offline • Home Screen Access</span>
+  </div>
+  <button type="button" class="es-pwa-b-btn" onclick="triggerPwaInstall()">Install</button>
+  <button type="button" class="es-pwa-b-close" onclick="dismissPwaBanner()" aria-label="Dismiss install banner">×</button>
+</div>
+
+<!-- NATIVE-STYLE MOBILE BOTTOM APP NAVIGATION BAR (Visible ONLY on Mobile <= 820px!) -->
+<nav id="es-mobile-tabbar" class="es-mobile-tabbar" aria-label="Mobile App Navigation" data-no-ve="1">
+  <button type="button" class="es-mtab is-active" data-mtab="home" onclick="openView('home')">
+    <span class="es-mtab-ico">🏠</span>
+    <span class="es-mtab-lbl">Home</span>
+  </button>
+  <button type="button" class="es-mtab" data-mtab="flipkart" onclick="openView('flipkart')">
+    <img class="es-mtab-img" src="./logo-flipkart-icon.png" alt="Flipkart" />
+    <span class="es-mtab-lbl">Flipkart</span>
+  </button>
+  <button type="button" class="es-mtab" data-mtab="amazon" onclick="openView('amazon')">
+    <img class="es-mtab-img" src="./logo-amazon-icon.png" alt="Amazon" />
+    <span class="es-mtab-lbl">Amazon</span>
+  </button>
+  <button type="button" class="es-mtab" data-mtab="meesho" onclick="openView('meesho')">
+    <img class="es-mtab-img" src="./logo-meesho-icon.png" alt="Meesho" />
+    <span class="es-mtab-lbl">Meesho</span>
+  </button>
+  <button type="button" id="es-mtab-install" class="es-mtab is-install" onclick="triggerPwaInstall()">
+    <span class="es-mtab-ico">📲</span>
+    <span class="es-mtab-lbl">Get App</span>
+  </button>
+</nav>
+
+<!-- iOS / MANUAL INSTALL GUIDE MODAL (For iPhone Safari or Browsers Without Native Prompt) -->
+<div id="modal-ios-pwa" class="modal-backdrop" onclick="if(event.target===this)closeModal('modal-ios-pwa')" data-no-ve="1">
+  <div class="modal-card" style="max-width:410px;">
+    <div class="modal-hdr" style="background:linear-gradient(135deg,#070d1c,#1e3a8a);">
+      <div style="display:flex;align-items:center;gap:10px;">
+        <img src="./icon-192.png" alt="ES" style="width:36px;height:36px;border-radius:9px;" />
+        <div>
+          <h3 style="font-size:1.05rem;">Install Ecom Sandip App</h3>
+          <p style="font-size:0.75rem;color:#93c5fd;">100% Free • Zero Play Store Needed • Offline Ready</p>
+        </div>
+      </div>
+      <button type="button" class="modal-close" onclick="closeModal('modal-ios-pwa')">×</button>
+    </div>
+    <div class="modal-body" style="padding:18px 20px;">
+      <div id="pwa-guide-ios" style="display:none;">
+        <p style="font-size:0.88rem;color:#334155;margin-bottom:12px;font-weight:600;">iPhone / iPad Safari me 2 seconds me install karein:</p>
+        <ol style="padding-left:18px;font-size:0.86rem;color:#0f172a;line-height:1.7;margin-bottom:14px;">
+          <li>Niche Safari ke <strong>Share (⬆️)</strong> icon par tap karein.</li>
+          <li>Scroll karke <strong>"Add to Home Screen"</strong> par tap karein.</li>
+          <li>Top-right <strong>"Add"</strong> dabate hi ES App Icon aapke Home Screen par aa jayega!</li>
+        </ol>
+      </div>
+      <div id="pwa-guide-android">
+        <p style="font-size:0.88rem;color:#334155;margin-bottom:12px;font-weight:600;">Android Chrome me 1-tap me install karein:</p>
+        <ol style="padding-left:18px;font-size:0.86rem;color:#0f172a;line-height:1.7;margin-bottom:14px;">
+          <li>Browser ke top-right <strong>⋮ (3 dots menu)</strong> par tap karein.</li>
+          <li><strong>"Install app"</strong> ya <strong>"Add to Home screen"</strong> select karein.</li>
+          <li><strong>Install</strong> par tap karein — aapka Ecom Sandip App full-screen icon ke saath ready ho jayega!</li>
+        </ol>
+      </div>
+      <button type="button" class="btn btn-primary" style="width:100%;" onclick="closeModal('modal-ios-pwa')">Got It!</button>
+    </div>
+  </div>
+</div>
+
 <!-- Floating Big WhatsApp Button -->
 <a class="wa-float btn-es-wa-float" href="https://wa.me/919724747690?text=Hello%20Sandip%20Support!%20Mujhe%20Flipkart%2FAmazon%2FMeesho%20Label%20Cropper%20ke%20baare%20me%20help%20chahiye." target="_blank" rel="noopener noreferrer" title="Chat on WhatsApp: 9724747690" aria-label="WhatsApp Support">
   <svg viewBox="0 0 32 32"><path d="M16.01 3.2c-7.07 0-12.8 5.73-12.8 12.8 0 2.26.59 4.46 1.71 6.4L3.1 28.8l6.58-1.73a12.75 12.75 0 0 0 6.33 1.67h.01c7.06 0 12.8-5.73 12.8-12.8 0-3.42-1.33-6.64-3.75-9.05A12.72 12.72 0 0 0 16.01 3.2zm7.47 18.17c-.31.88-1.83 1.68-2.53 1.78-.65.1-1.48.14-2.39-.15-.55-.18-1.26-.41-2.16-.8-3.8-1.64-6.28-5.47-6.47-5.72-.19-.25-1.55-2.06-1.55-3.93 0-1.87.98-2.79 1.33-3.17.35-.38.76-.48 1.01-.48.25 0 .51.01.73.02.23.01.55-.09.86.66.31.76 1.08 2.63 1.17 2.82.1.19.16.41.03.66-.13.25-.19.41-.38.63-.19.22-.4.49-.57.66-.19.19-.39.4-.17.78.22.38.98 1.61 2.11 2.61 1.45 1.29 2.67 1.69 3.05 1.88.38.19.6.16.82-.1.22-.25.95-1.11 1.2-1.49.25-.38.51-.32.85-.19.35.13 2.21 1.04 2.59 1.23.38.19.63.28.73.44.09.16.09.92-.22 1.8z"/></svg>
@@ -1932,6 +2015,9 @@
       } catch (e) {}
     }
     _currentViewName = valid;
+    document.querySelectorAll("#es-mobile-tabbar .es-mtab[data-mtab]").forEach(btn => {
+      btn.classList.toggle("is-active", btn.getAttribute("data-mtab") === valid);
+    });
     refreshQuotaUI();
     if (typeof updateSmartSideAdsVisibility === "function") setTimeout(updateSmartSideAdsVisibility, 60);
   }
@@ -2283,9 +2369,16 @@
     return `${String(d.getDate()).padStart(2,"0")}-${String(d.getMonth()+1).padStart(2,"0")}-${d.getFullYear()}`;
   }
 
-  function triggerBlobDownload(bytes, filename, mime = "application/pdf") {
-    const blob = new Blob([bytes], { type: mime });
+  const _blobRegistry = new Map();
+  function registerOutputBlob(data, filename, mime = "application/pdf") {
+    const blob = (data instanceof Blob) ? data : new Blob([data], { type: mime });
     const url = URL.createObjectURL(blob);
+    _blobRegistry.set(url, { blob, filename: String(filename || "output.pdf"), mime });
+    return url;
+  }
+
+  function triggerBlobDownload(bytes, filename, mime = "application/pdf") {
+    const url = registerOutputBlob(bytes, filename, mime);
     const a = document.createElement("a");
     a.href = url;
     a.download = filename;
@@ -2293,6 +2386,28 @@
     a.click();
     document.body.removeChild(a);
     return url;
+  }
+
+  async function shareOutputFile(url) {
+    const entry = _blobRegistry.get(url);
+    if (!entry) return;
+    try {
+      const file = new File([entry.blob], entry.filename, { type: entry.mime });
+      if (navigator.canShare && navigator.canShare({ files: [file] })) {
+        await navigator.share({
+          title: entry.filename,
+          text: "Cropped 4x6 shipping labels — Ecom Sandip",
+          files: [file]
+        });
+        return;
+      }
+    } catch (e) {
+      if (e && e.name === "AbortError") return;
+    }
+    // Fallback to direct download if Web Share API is unavailable on desktop
+    const a = document.createElement("a");
+    a.href = url; a.download = entry.filename;
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
   }
 
   function setStatus(prefix, msg, state = "", pct = null) {
@@ -2521,16 +2636,31 @@
 
     const row = document.createElement("div");
     row.className = "dl-btn-row";
+    const canNativeShare = Boolean(navigator.share && navigator.canShare);
     (downloadItems || []).forEach((d, idx) => {
+      const wrap = document.createElement("div");
+      wrap.className = "dl-item-pair";
+
       const a = document.createElement("a");
       a.className = "btn " + (idx === 0 ? "btn-primary" : "btn-dark");
-      a.style.padding = "9px 15px";
+      a.style.padding = "10px 15px";
       a.style.fontSize = "0.86rem";
       const safeBlob = String(d.url || "").startsWith("blob:") ? d.url : "#";
       a.setAttribute("href", safeBlob);
       a.setAttribute("download", String(d.filename || "download.pdf"));
       a.textContent = String(d.label || "Download");
-      row.appendChild(a);
+      wrap.appendChild(a);
+
+      // On Android / iOS mobile: add 1-tap Share / Thermal Print button for PDFs!
+      if (canNativeShare && safeBlob.startsWith("blob:") && String(d.filename || "").toLowerCase().endsWith(".pdf")) {
+        const shBtn = document.createElement("button");
+        shBtn.type = "button";
+        shBtn.className = "btn es-share-pdf-btn";
+        shBtn.textContent = "📤 Share / Print";
+        shBtn.onclick = () => shareOutputFile(safeBlob);
+        wrap.appendChild(shBtn);
+      }
+      row.appendChild(wrap);
     });
     box.appendChild(row);
 
@@ -2696,7 +2826,7 @@
 
       // SKU Summary CSV download button
       const csvStr = buildCsvSkuSummary(parsed, "Flipkart");
-      const csvUrl = URL.createObjectURL(new Blob([csvStr], { type: "text/csv;charset=utf-8" }));
+      const csvUrl = registerOutputBlob(csvStr, `SANDIP_SKU_Summary_${dTag}.csv`, "text/csv;charset=utf-8");
       downloads.push({ url: csvUrl, filename: `SANDIP_Flipkart_SKU_Summary_${dTag}.csv`, label: "📊 SKU Summary Excel (CSV)" });
 
       incrementTodayUsage("Flipkart", parsed.length);
@@ -2916,7 +3046,7 @@
       }
 
       const csvStr = buildCsvSkuSummary(parsed, "Amazon");
-      const csvUrl = URL.createObjectURL(new Blob([csvStr], { type: "text/csv;charset=utf-8" }));
+      const csvUrl = registerOutputBlob(csvStr, `SANDIP_SKU_Summary_${dTag}.csv`, "text/csv;charset=utf-8");
       downloads.push({ url: csvUrl, filename: `SANDIP_Amazon_SKU_Summary_${dTag}.csv`, label: "📊 SKU Summary Excel (CSV)" });
 
       incrementTodayUsage("Amazon", parsed.length);
@@ -3458,14 +3588,14 @@
           for (const [cn, clist] of cEntries) {
             const cb = await buildMeeshoPdf(clist, 88, 10);
             const cFn = `SANDIP_Meesho_${cn}_SKU_Sorted_${clist.length}_${dTag}.pdf`;
-            const cUrl = URL.createObjectURL(new Blob([cb], { type: "application/pdf" }));
+            const cUrl = registerOutputBlob(cb, cFn, "application/pdf");
             downloads.push({ url: cUrl, filename: cFn, label: `🚚 ${cn} PDF (${clist.length})` });
           }
         }
       }
 
       const csvStr = buildCsvSkuSummary(ordered, "Meesho");
-      const csvUrl = URL.createObjectURL(new Blob([csvStr], { type: "text/csv;charset=utf-8" }));
+      const csvUrl = registerOutputBlob(csvStr, `SANDIP_SKU_Summary_${dTag}.csv`, "text/csv;charset=utf-8");
       downloads.push({ url: csvUrl, filename: `SANDIP_Meesho_SKU_Summary_${dTag}.csv`, label: "📊 SKU Summary Excel (CSV)" });
 
       incrementTodayUsage("Meesho", ordered.length);
@@ -3521,6 +3651,7 @@
     sideAdsAfter3D: true,
     sideAdsHideFooter: true,
     sideAdsMinWidth: 1560,
+    pwaPromptEnabled: true,
     footerTagline: "100% browser-local PDF label croppers, SKU sorting, Meesho QR stickers & custom warehouse automation software for Indian sellers.",
     adsIntervalSec: 4,
     adsPerSlide: 3,
@@ -4089,6 +4220,7 @@
     applySectionsAndQuotas();
     applyElementOverrides();
     if (typeof updateSmartSideAdsVisibility === "function") updateSmartSideAdsVisibility();
+    if (typeof syncPwaInstallUI === "function") syncPwaInstallUI();
   };
 
   // ============================================================================
@@ -4202,6 +4334,135 @@
     }
   });
 
+
+  // ============================================================================
+  //  PWA MOBILE APP ENGINE (1-Tap Install, Offline Service Worker & iOS Guide)
+  // ============================================================================
+  let _deferredPwaPrompt = null;
+  const _isStandalonePwa = () =>
+    window.matchMedia("(display-mode: standalone)").matches ||
+    window.navigator.standalone === true;
+  const _isIosDevice = () =>
+    /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream;
+
+  function syncPwaInstallUI() {
+    const installed = _isStandalonePwa();
+    const adminAllowed = (SITE_CFG.pwaPromptEnabled !== false);
+    document.body.classList.toggle("pwa-standalone", installed);
+    document.body.classList.toggle("pwa-prompt-disabled", !adminAllowed);
+
+    const navBtn = document.getElementById("nav-pwa-install-btn");
+    const mobDrawerBtn = document.getElementById("mob-drawer-pwa-btn");
+    const tabInstallBtn = document.getElementById("es-mtab-install");
+    const banner = document.getElementById("es-pwa-banner");
+
+    if (installed) {
+      if (navBtn) navBtn.style.display = "none";
+      if (mobDrawerBtn) mobDrawerBtn.style.display = "none";
+      if (banner) banner.classList.remove("is-visible");
+      if (tabInstallBtn) {
+        tabInstallBtn.classList.remove("is-install");
+        tabInstallBtn.classList.add("is-installed");
+        tabInstallBtn.innerHTML = '<span class="es-mtab-ico">⚡</span><span class="es-mtab-lbl">Offline OK</span>';
+        tabInstallBtn.onclick = () => showOfflineStatusToast("⚡ App Installed! All 3 PDF Croppers Work Offline.");
+      }
+      return;
+    }
+
+    // Show navbar install pill when native prompt is ready
+    if (navBtn) navBtn.style.display = (_deferredPwaPrompt && adminAllowed) ? "inline-flex" : "none";
+    if (mobDrawerBtn) mobDrawerBtn.style.display = adminAllowed ? "flex" : "none";
+
+    // Show clean floating banner on mobile/tablet if not dismissed in this session
+    let dismissed = false;
+    try { dismissed = sessionStorage.getItem("es_pwa_banner_dismissed") === "1"; } catch (e) {}
+    if (banner) {
+      const shouldShow = adminAllowed && !dismissed && (_deferredPwaPrompt || (_isIosDevice() && window.innerWidth <= 900));
+      banner.classList.toggle("is-visible", Boolean(shouldShow));
+    }
+  }
+
+  window.addEventListener("beforeinstallprompt", (e) => {
+    e.preventDefault();
+    _deferredPwaPrompt = e;
+    syncPwaInstallUI();
+  });
+
+  window.addEventListener("appinstalled", () => {
+    _deferredPwaPrompt = null;
+    syncPwaInstallUI();
+    showOfflineStatusToast("✅ Ecom Sandip App Installed! Home Screen par ES icon ready hai.");
+  });
+
+  async function triggerPwaInstall() {
+    if (_isStandalonePwa()) {
+      showOfflineStatusToast("⚡ Ecom Sandip App pehle se installed hai — 100% Offline Ready!");
+      return;
+    }
+    if (_deferredPwaPrompt) {
+      try {
+        _deferredPwaPrompt.prompt();
+        const choice = await _deferredPwaPrompt.userChoice;
+        if (choice && choice.outcome === "accepted") {
+          _deferredPwaPrompt = null;
+        }
+        syncPwaInstallUI();
+        return;
+      } catch (e) {}
+    }
+    // Fallback: clean 2-step guide for iOS Safari or browsers without native prompt
+    const iosBox = document.getElementById("pwa-guide-ios");
+    const andBox = document.getElementById("pwa-guide-android");
+    if (iosBox && andBox) {
+      const ios = _isIosDevice();
+      iosBox.style.display = ios ? "block" : "none";
+      andBox.style.display = ios ? "none" : "block";
+    }
+    openModal("modal-ios-pwa");
+  }
+
+  function dismissPwaBanner() {
+    const banner = document.getElementById("es-pwa-banner");
+    if (banner) banner.classList.remove("is-visible");
+    try { sessionStorage.setItem("es_pwa_banner_dismissed", "1"); } catch (e) {}
+  }
+
+  let _offlineToastTimer = null;
+  function showOfflineStatusToast(customMsg) {
+    const t = document.getElementById("es-offline-toast");
+    if (!t) return;
+    if (customMsg) t.querySelector("span").textContent = customMsg;
+    t.classList.add("is-visible");
+    clearTimeout(_offlineToastTimer);
+    if (navigator.onLine) {
+      _offlineToastTimer = setTimeout(() => t.classList.remove("is-visible"), 4200);
+    }
+  }
+
+  function updateOnlineOfflineState() {
+    const t = document.getElementById("es-offline-toast");
+    if (!t) return;
+    if (!navigator.onLine) {
+      t.querySelector("span").textContent = "📴 Offline Mode Active — All 3 PDF Croppers Work 100% Locally!";
+      t.classList.add("is-visible");
+    } else {
+      t.classList.remove("is-visible");
+    }
+  }
+  window.addEventListener("offline", updateOnlineOfflineState);
+  window.addEventListener("online", () => {
+    showOfflineStatusToast("🌐 Back Online — Synced!");
+  });
+
+  // Register Offline-First Service Worker (HTTPS / localhost only)
+  if ("serviceWorker" in navigator && (window.location.protocol === "https:" || /^(localhost|127\.0\.0\.1)$/i.test(window.location.hostname))) {
+    window.addEventListener("load", () => {
+      navigator.serviceWorker.register("./sw.js", { scope: "./" }).catch(() => {});
+    });
+  }
+  syncPwaInstallUI();
+  updateOnlineOfflineState();
+
   loadLocalSiteCfg();
   applySiteConfigToDOM();
   fetchCloudSiteCfg();
@@ -4223,6 +4484,6 @@
     setTimeout(() => toggleVirtualOfficeFullscreen(true), 400);
   }
 </script>
-<script defer src="./premium-ui.js?v=27"></script>
+<script defer src="./premium-ui.js?v=28"></script>
 </body>
 </html>

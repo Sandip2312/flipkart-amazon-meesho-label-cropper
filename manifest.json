@@ -1,0 +1,84 @@
+{
+  "id": "./",
+  "name": "Ecom Sandip – Label Cropper",
+  "short_name": "Ecom Sandip",
+  "description": "Free browser-local Flipkart, Amazon & Meesho shipping label cropper with SKU sorting, Single/Multi split & Meesho QR + Brand Logo. Works 100% offline.",
+  "start_url": "./index.html?source=pwa",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": [
+    "standalone",
+    "minimal-ui"
+  ],
+  "orientation": "portrait-primary",
+  "background_color": "#070d1c",
+  "theme_color": "#0b1120",
+  "lang": "en-IN",
+  "dir": "ltr",
+  "categories": [
+    "business",
+    "productivity",
+    "utilities"
+  ],
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Flipkart Label Crop",
+      "short_name": "Flipkart",
+      "description": "Crop Flipkart 4x6 labels & split Single/Multi PDFs",
+      "url": "./index.html#flipkart-crop",
+      "icons": [
+        {
+          "src": "./logo-flipkart-icon.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Amazon Label Crop",
+      "short_name": "Amazon",
+      "description": "Crop Amazon labels with 3X Big Bold SKU & QTY",
+      "url": "./index.html#amazon-crop",
+      "icons": [
+        {
+          "src": "./logo-amazon-icon.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Meesho Crop + QR",
+      "short_name": "Meesho",
+      "description": "Courier split + Brand Logo & Store Follow QR",
+      "url": "./index.html#meesho-crop",
+      "icons": [
+        {
+          "src": "./logo-meesho-icon.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    }
+  ]
+}

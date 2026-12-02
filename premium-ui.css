@@ -1789,3 +1789,433 @@ footer.es-footer {
 @media (max-width: 980px) {
   .es-mp-pro-grid { grid-template-columns: 1fr; max-width: 480px; margin: 0 auto; }
 }
+
+
+/* ============================================================================
+ *  v28 MOBILE-FRIENDLY PWA APP SHELL (NATIVE ANDROID / iOS FEEL, ZERO OVERFLOW!)
+ * ============================================================================ */
+html, body {
+  overflow-x: clip;
+  -webkit-tap-highlight-color: transparent;
+}
+button, a, label, input, select {
+  touch-action: manipulation;
+}
+
+/* Desktop / Tablet Navbar Subtle Install App Pill */
+.es-pwa-nav-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 7px 13px;
+  border-radius: 999px;
+  border: 1px solid rgba(56, 189, 248, 0.48);
+  background: linear-gradient(135deg, rgba(37, 99, 235, 0.28), rgba(14, 165, 233, 0.24));
+  color: #e0f2fe;
+  font-size: 0.78rem;
+  font-weight: 800;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+.es-pwa-nav-btn:hover {
+  transform: translateY(-1px);
+  background: linear-gradient(135deg, #2563eb, #0284c7);
+  color: #ffffff;
+}
+
+/* Mobile Drawer Featured Install CTA */
+.es-mob-pwa-cta {
+  background: linear-gradient(135deg, rgba(37, 99, 235, 0.24), rgba(14, 165, 233, 0.18)) !important;
+  border-color: rgba(56, 189, 248, 0.65) !important;
+  color: #e0f2fe !important;
+}
+
+/* Native Mobile Share / Thermal Print Button beside PDF Downloads */
+.dl-item-pair {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.es-share-pdf-btn {
+  background: #0f172a !important;
+  color: #38bdf8 !important;
+  border: 1.5px solid #38bdf8 !important;
+  padding: 9px 14px !important;
+  font-size: 0.84rem !important;
+  font-weight: 800 !important;
+  border-radius: 10px !important;
+}
+.es-share-pdf-btn:hover {
+  background: #1e293b !important;
+  color: #ffffff !important;
+}
+
+/* Offline / Status Toast */
+.es-offline-toast {
+  position: fixed;
+  top: 76px;
+  left: 50%;
+  transform: translateX(-50%) translateY(-14px);
+  background: rgba(7, 13, 28, 0.96);
+  color: #e0f2fe;
+  border: 1px solid rgba(56, 189, 248, 0.45);
+  border-radius: 999px;
+  padding: 9px 18px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  box-shadow: 0 14px 36px rgba(2, 6, 23, 0.45);
+  z-index: 210;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  max-width: calc(100vw - 24px);
+  text-align: center;
+  transition: opacity 0.28s ease, transform 0.28s ease, visibility 0.28s ease;
+}
+.es-offline-toast.is-visible {
+  opacity: 1;
+  visibility: visible;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* Smart Floating PWA Install Banner */
+.es-pwa-banner {
+  position: fixed;
+  left: 50%;
+  bottom: 22px;
+  transform: translateX(-50%) translateY(24px);
+  width: min(440px, calc(100vw - 24px));
+  background: rgba(9, 15, 32, 0.96);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(56, 189, 248, 0.42);
+  border-radius: 18px;
+  padding: 11px 12px;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  box-shadow: 0 20px 50px rgba(2, 6, 23, 0.55);
+  z-index: 185;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.3s ease, transform 0.3s ease, visibility 0.3s ease;
+}
+.es-pwa-banner.is-visible {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateX(-50%) translateY(0);
+}
+.es-pwa-b-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 11px;
+  flex-shrink: 0;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+}
+.es-pwa-b-info {
+  flex: 1;
+  min-width: 0;
+}
+.es-pwa-b-info strong {
+  display: block;
+  color: #ffffff;
+  font-size: 0.88rem;
+  font-weight: 800;
+  line-height: 1.25;
+}
+.es-pwa-b-info span {
+  display: block;
+  color: #93c5fd;
+  font-size: 0.72rem;
+  font-weight: 600;
+}
+.es-pwa-b-btn {
+  background: linear-gradient(135deg, #2563eb, #0ea5e9);
+  color: #ffffff;
+  border: none;
+  border-radius: 10px;
+  padding: 9px 15px;
+  font-size: 0.82rem;
+  font-weight: 800;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.es-pwa-b-close {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(255, 255, 255, 0.1);
+  color: #cbd5e1;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+/* Native-Style Mobile Bottom App Navigation Bar (Hidden on Desktop!) */
+.es-mobile-tabbar {
+  display: none;
+}
+
+body.vo3d-fullscreen-active .es-mobile-tabbar,
+body.vo3d-fullscreen-active .es-pwa-banner {
+  display: none !important;
+}
+
+/* ----------------------------------------------------------------------------
+ * MOBILE-FRIENDLY APP EXPERIENCE (<= 820px: Smartphones & Compact Tablets)
+ * ---------------------------------------------------------------------------- */
+@media (max-width: 820px) {
+  body {
+    padding-bottom: calc(74px + env(safe-area-inset-bottom, 0px));
+  }
+
+  /* Compact Clean Top Pill Navbar on Mobile */
+  header.es-navbar {
+    top: max(8px, env(safe-area-inset-top, 8px));
+    width: calc(100% - 16px) !important;
+    padding: 7px 10px 7px 13px !important;
+    gap: 6px;
+  }
+  header.es-navbar .logo {
+    font-size: 0.9rem !important;
+    gap: 7px !important;
+  }
+  .es-logo-img {
+    height: 25px !important;
+  }
+  .es-pwa-nav-btn {
+    display: none !important; /* Install lives in Bottom Tab Bar & Banner on mobile */
+  }
+  #nav-user-pill.user-pill {
+    padding: 5px 9px !important;
+    font-size: 0.72rem !important;
+    gap: 5px !important;
+    max-width: 165px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  #nav-user-pill .quota-badge {
+    font-size: 0.66rem !important;
+    padding: 2px 6px !important;
+  }
+
+  /* Show Native-Style Frosted Bottom Tab Bar */
+  .es-mobile-tabbar {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    align-items: center;
+    background: rgba(7, 13, 28, 0.96);
+    backdrop-filter: blur(20px) saturate(165%);
+    -webkit-backdrop-filter: blur(20px) saturate(165%);
+    border-top: 1px solid rgba(148, 163, 184, 0.22);
+    padding: 6px 4px calc(7px + env(safe-area-inset-bottom, 0px));
+    z-index: 190;
+    box-shadow: 0 -10px 30px rgba(2, 6, 23, 0.35);
+  }
+  .es-mtab {
+    background: transparent;
+    border: none;
+    color: #94a3b8;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    padding: 5px 2px;
+    border-radius: 12px;
+    cursor: pointer;
+    min-height: 50px;
+    transition: color 0.18s ease, background 0.18s ease;
+  }
+  .es-mtab-ico {
+    font-size: 1.18rem;
+    line-height: 1;
+  }
+  .es-mtab-img {
+    width: 22px;
+    height: 22px;
+    border-radius: 6px;
+    object-fit: contain;
+    background: #ffffff;
+    padding: 1px;
+  }
+  .es-mtab-lbl {
+    font-size: 0.67rem;
+    font-weight: 800;
+    letter-spacing: 0.01em;
+    white-space: nowrap;
+  }
+  .es-mtab.is-active {
+    color: #ffffff;
+    background: rgba(37, 99, 235, 0.24);
+  }
+  .es-mtab.is-install {
+    color: #38bdf8;
+  }
+  .es-mtab.is-installed {
+    color: #4ade80;
+  }
+
+  /* Keep Floating Install Banner, WhatsApp Float & DPDP Bar neatly ABOVE Bottom Tab Bar! */
+  .es-pwa-banner {
+    bottom: calc(78px + env(safe-area-inset-bottom, 0px));
+  }
+  .wa-float {
+    width: 52px !important;
+    height: 52px !important;
+    right: 14px !important;
+    bottom: calc(82px + env(safe-area-inset-bottom, 0px)) !important;
+  }
+  .wa-float svg {
+    width: 28px !important;
+    height: 28px !important;
+  }
+  #dpdp-cookie-bar {
+    left: 10px !important;
+    right: 10px !important;
+    max-width: none !important;
+    bottom: calc(78px + env(safe-area-inset-bottom, 0px)) !important;
+  }
+
+  /* Clean Mobile Hero & 3D Section Sizing */
+  .es-hero {
+    padding: 86px 4% 28px !important;
+    min-height: auto !important;
+  }
+  .es-hero-title {
+    font-size: clamp(1.75rem, 7.6vw, 2.5rem) !important;
+  }
+  .es-hero-ctas {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .es-hero-ctas .es-btn {
+    width: 100%;
+    justify-content: center;
+    min-height: 48px;
+  }
+  .es-hero-stage {
+    height: 360px !important;
+    transform: scale(0.88);
+  }
+  #vo3d-overlay {
+    height: 56vh !important;
+    min-height: 360px !important;
+    border-radius: 18px !important;
+  }
+
+  /* Thumb-Friendly Mobile Workspaces (Flipkart / Amazon / Meesho) */
+  .workspace-wrap {
+    padding: 82px 14px 36px !important;
+  }
+  .ws-topbar {
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+  .ws-switch {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+  }
+  .ws-tab {
+    justify-content: center;
+    padding: 9px 6px !important;
+    font-size: 0.74rem !important;
+    min-height: 44px;
+  }
+  .ws-title-box h2 {
+    font-size: 1.2rem !important;
+    line-height: 1.25;
+  }
+  .dropzone {
+    padding: 26px 14px !important;
+    border-radius: 16px !important;
+  }
+  .dropzone h3 {
+    font-size: 1.08rem !important;
+  }
+  .opt-card {
+    padding: 14px !important;
+    gap: 12px !important;
+  }
+  .action-bar {
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 12px !important;
+    padding: 14px !important;
+  }
+  .action-bar > div:last-child {
+    display: grid !important;
+    grid-template-columns: 1fr auto;
+    width: 100%;
+  }
+  .action-bar .btn {
+    min-height: 48px;
+    font-size: 0.92rem !important;
+    justify-content: center;
+  }
+  .dl-btn-row {
+    flex-direction: column !important;
+    align-items: stretch !important;
+  }
+  .dl-item-pair {
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr auto;
+  }
+  .dl-item-pair .btn {
+    min-height: 46px;
+    justify-content: center;
+  }
+
+  /* Prevent iOS Safari input auto-zoom (minimum 16px on inputs!) */
+  input[type="text"],
+  input[type="email"],
+  input[type="tel"],
+  input[type="url"],
+  input[type="number"],
+  select,
+  textarea {
+    font-size: 16px !important;
+  }
+
+  /* Meesho Brand Panel Mobile Stack */
+  .msh-brand-grid {
+    grid-template-columns: 1fr !important;
+  }
+  .acct-row {
+    flex-direction: column !important;
+    align-items: stretch !important;
+  }
+
+  /* Clean Wide Footer on Mobile */
+  footer.es-footer {
+    padding: 46px 5% 30px !important;
+  }
+}
+
+@media (max-width: 420px) {
+  #nav-user-txt {
+    display: none;
+  }
+  .es-hero-stage {
+    height: 310px !important;
+    transform: scale(0.76);
+  }
+}

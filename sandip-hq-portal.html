@@ -319,6 +319,7 @@
             <div class="f-group"><label>Left Floating Side Ad</label><select id="adm-side-left-on" onchange="SITE_CFG.sections=SITE_CFG.sections||{};SITE_CFG.sections['ad-rail-left']=(this.value==='1');renderSectionsList();"><option value="1">✅ Show in Left Space</option><option value="0">❌ Hide Left Ad</option></select></div>
             <div class="f-group"><label>Right Floating Side Ad</label><select id="adm-side-right-on" onchange="SITE_CFG.sections=SITE_CFG.sections||{};SITE_CFG.sections['ad-rail-right']=(this.value==='1');renderSectionsList();"><option value="1">✅ Show in Right Space</option><option value="0">❌ Hide Right Ad</option></select></div>
             <div class="f-group"><label>Empty Gutter Min Width (px)</label><input type="number" id="adm-side-min-width" min="1360" max="1920" value="1560" title="Side ads only appear when screen width is wide enough to leave clean side margin space" /></div>
+            <div class="f-group"><label>📲 Mobile Install App Banner (PWA)</label><select id="adm-pwa-prompt"><option value="1">✅ ON (1-Tap Install)</option><option value="0">❌ OFF</option></select></div>
           </div>
           <div class="f-row-2">
             <div class="f-group"><label>Left Fixed Badge</label><input type="text" id="adm-left-badge" /></div>
@@ -474,6 +475,7 @@
     sideAdsAfter3D: true,
     sideAdsHideFooter: true,
     sideAdsMinWidth: 1560,
+    pwaPromptEnabled: true,
     footerTagline: "100% browser-local PDF label croppers, SKU sorting, Meesho QR stickers & custom warehouse automation software for Indian sellers.",
     adsIntervalSec: 4,
     adsPerSlide: 3,
@@ -670,6 +672,7 @@
     document.getElementById("adm-side-left-on").value = (SITE_CFG.sections?.["ad-rail-left"] !== false) ? "1" : "0";
     document.getElementById("adm-side-right-on").value = (SITE_CFG.sections?.["ad-rail-right"] !== false) ? "1" : "0";
     document.getElementById("adm-side-min-width").value = Math.max(1360, Math.min(1920, Number(SITE_CFG.sideAdsMinWidth) || 1560));
+    document.getElementById("adm-pwa-prompt").value = (SITE_CFG.pwaPromptEnabled !== false) ? "1" : "0";
     document.getElementById("adm-quota-guest").value = SITE_CFG.quotas?.guest ?? 1;
     document.getElementById("adm-quota-user").value = SITE_CFG.quotas?.user ?? 3;
 
@@ -979,6 +982,7 @@
     SITE_CFG.sideAdsAfter3D = (document.getElementById("adm-side-after-3d").value === "1");
     SITE_CFG.sideAdsHideFooter = (document.getElementById("adm-side-hide-footer").value === "1");
     SITE_CFG.sideAdsMinWidth = Math.max(1360, Math.min(1920, Number(document.getElementById("adm-side-min-width").value) || 1560));
+    SITE_CFG.pwaPromptEnabled = (document.getElementById("adm-pwa-prompt").value === "1");
     SITE_CFG.sections = SITE_CFG.sections || {};
     SITE_CFG.sections["ad-rail-left"] = (document.getElementById("adm-side-left-on").value === "1");
     SITE_CFG.sections["ad-rail-right"] = (document.getElementById("adm-side-right-on").value === "1");
