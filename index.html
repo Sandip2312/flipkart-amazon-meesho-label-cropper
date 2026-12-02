@@ -8,6 +8,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Ecom Sandip" />
   <link rel="manifest" href="./manifest.json" />
+  <script>window.__ES_DEFERRED_PWA_PROMPT=null;window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();window.__ES_DEFERRED_PWA_PROMPT=e;});</script>
   <link rel="icon" href="./favicon.ico" sizes="any" />
   <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
@@ -36,7 +37,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,700;1,700&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Space+Grotesk:wght@600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./premium-ui.css?v=29" />
+  <link rel="stylesheet" href="./premium-ui.css?v=30" />
   <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin />
   <link rel="preconnect" href="https://unpkg.com" crossorigin />
 
@@ -672,7 +673,7 @@
 <div id="es-mobile-drawer" data-no-ve="1" aria-label="Mobile Menu">
   <button type="button" class="es-mob-close" onclick="toggleEsMobileMenu(false)" aria-label="Close Menu">×</button>
   <button type="button" id="mob-drawer-pwa-btn" class="es-mob-link es-mob-pwa-cta" onclick="toggleEsMobileMenu(false);triggerPwaInstall();"><span>📲 1-Tap Instant App (PWA)</span><span>↓</span></button>
-  <a class="es-mob-link es-mob-apk-cta js-apk-dl-btn" href="https://github.com/Sandip2312/flipkart-amazon-meesho-label-cropper/releases/download/v1.0/Ecom_Sandip_Label_Cropper.apk" download="Ecom_Sandip_Label_Cropper.apk" onclick="toggleEsMobileMenu(false);"><span>🤖 Download Android App (.APK)</span><span>↓</span></a>
+  <a class="es-mob-link es-mob-apk-cta js-apk-dl-btn" href="./Ecom_Sandip_Label_Cropper.apk" download="Ecom_Sandip_Label_Cropper.apk" onclick="toggleEsMobileMenu(false);"><span>🤖 Download Android App (.APK)</span><span>↓</span></a>
   <button class="es-mob-link" onclick="toggleEsMobileMenu(false);openView('home');"><span>🏠 Home</span><span>→</span></button>
   <a class="es-mob-link" style="border-color:#38bdf8;color:#38bdf8;" href="#vo3d-band" onclick="toggleEsMobileMenu(false);openView('home');"><span>🏢 Live 3D Virtual Office</span><span>→</span></a>
   <button class="es-mob-link" onclick="toggleEsMobileMenu(false);openView('flipkart');"><span><img class="mp-img mp-img-xs" src="./logo-flipkart-icon.png" alt="Flipkart" /> Flipkart Cropper</span><span>→</span></button>
@@ -1391,7 +1392,7 @@
         </div>
 
         <div class="es-apk-actions">
-          <a class="es-apk-btn-primary js-apk-dl-btn" href="https://github.com/Sandip2312/flipkart-amazon-meesho-label-cropper/releases/download/v1.0/Ecom_Sandip_Label_Cropper.apk" download="Ecom_Sandip_Label_Cropper.apk">
+          <a class="es-apk-btn-primary js-apk-dl-btn" href="./Ecom_Sandip_Label_Cropper.apk" download="Ecom_Sandip_Label_Cropper.apk">
             <span>🤖</span><span>Download Android App (.APK)</span>
           </a>
           <button type="button" class="es-apk-btn-pwa" onclick="triggerPwaInstall()">
@@ -1850,8 +1851,8 @@
 </nav>
 
 <!-- iOS / MANUAL INSTALL GUIDE MODAL (For iPhone Safari or Browsers Without Native Prompt) -->
-<div id="modal-ios-pwa" class="modal-backdrop" onclick="if(event.target===this)closeModal('modal-ios-pwa')" data-no-ve="1">
-  <div class="modal-card" style="max-width:410px;">
+<div id="modal-ios-pwa" class="modal-bg" style="z-index:260;" onclick="if(event.target===this)closeModal('modal-ios-pwa')" data-no-ve="1">
+  <div class="modal-box" style="max-width:420px;">
     <div class="modal-hdr" style="background:linear-gradient(135deg,#070d1c,#1e3a8a);">
       <div style="display:flex;align-items:center;gap:10px;">
         <img src="./icon-192.png" alt="ES" style="width:36px;height:36px;border-radius:9px;" />
@@ -1880,7 +1881,7 @@
         </ol>
         <div class="js-apk-wrap" style="border-top:1px solid #e2e8f0;padding-top:12px;margin-bottom:12px;">
           <p style="font-size:0.78rem;color:#64748b;margin-bottom:8px;font-weight:700;">Ya seedha Android .APK file download karein:</p>
-          <a class="btn js-apk-dl-btn" style="width:100%;background:#0f172a;color:#4ade80;border:1.5px solid #22c55e;justify-content:center;" href="https://github.com/Sandip2312/flipkart-amazon-meesho-label-cropper/releases/download/v1.0/Ecom_Sandip_Label_Cropper.apk" download="Ecom_Sandip_Label_Cropper.apk" onclick="closeModal('modal-ios-pwa')">🤖 Download Android App (.APK)</a>
+          <a class="btn js-apk-dl-btn" style="width:100%;background:#0f172a;color:#4ade80;border:1.5px solid #22c55e;justify-content:center;" href="./Ecom_Sandip_Label_Cropper.apk" download="Ecom_Sandip_Label_Cropper.apk" onclick="closeModal('modal-ios-pwa')">🤖 Download Android App (.APK)</a>
         </div>
       </div>
       <button type="button" class="btn btn-primary" style="width:100%;" onclick="closeModal('modal-ios-pwa')">Got It!</button>
@@ -2363,6 +2364,7 @@
     if (!s) return "";
     if (s.startsWith("#")) return s;
     if (/^https?:\/\//i.test(s)) return s;
+    if (/^\.\/[A-Za-z0-9._-]+$/.test(s) && !s.includes("..")) return s;
     if (allowDataImage && /^data:image\/(png|jpeg|jpg|webp|gif);base64,[A-Za-z0-9+/=]+$/i.test(s)) return s;
     return "";
   }
@@ -3695,7 +3697,7 @@
     whatsapp: "9724747690",
     email: "sandiprajput2312@gmail.com",
     exeUrl: "https://github.com/Sandip2312/flipkart-amazon-meesho-label-cropper/releases/download/v1.0/Sandip_Ecom_Master_Suite.exe",
-    apkUrl: "https://github.com/Sandip2312/flipkart-amazon-meesho-label-cropper/releases/download/v1.0/Ecom_Sandip_Label_Cropper.apk",
+    apkUrl: "./Ecom_Sandip_Label_Cropper.apk",
     apkVersion: "v1.0 · Free & Offline",
     apkDownloadEnabled: true,
     leftAd: {
@@ -3709,7 +3711,8 @@
     sideAdsAfter3D: true,
     sideAdsHideFooter: true,
     sideAdsMinWidth: 1560,
-    pwaPromptEnabled: true,
+    pwaPromptEnabled: false,
+    pwaGuideModalEnabled: true,
     footerTagline: "100% browser-local PDF label croppers, SKU sorting, Meesho QR stickers & custom warehouse automation software for Indian sellers.",
     adsIntervalSec: 4,
     adsPerSlide: 3,
@@ -4401,6 +4404,7 @@
     if (e.key === "Escape") {
       const ov = document.getElementById("vo3d-overlay");
       if (ov && ov.classList.contains("is-fullscreen")) toggleVirtualOfficeFullscreen(false);
+      closeModal("modal-ios-pwa");
     }
   });
 
@@ -4408,7 +4412,7 @@
   // ============================================================================
   //  PWA MOBILE APP ENGINE (1-Tap Install, Offline Service Worker & iOS Guide)
   // ============================================================================
-  let _deferredPwaPrompt = null;
+  let _deferredPwaPrompt = window.__ES_DEFERRED_PWA_PROMPT || null;
   const _isStandalonePwa = () =>
     window.matchMedia("(display-mode: standalone)").matches ||
     window.navigator.standalone === true;
@@ -4417,9 +4421,9 @@
 
   function syncPwaInstallUI() {
     const installed = _isStandalonePwa();
-    const adminAllowed = (SITE_CFG.pwaPromptEnabled !== false);
+    const bannerAllowed = (SITE_CFG.pwaPromptEnabled === true);
     document.body.classList.toggle("pwa-standalone", installed);
-    document.body.classList.toggle("pwa-prompt-disabled", !adminAllowed);
+    document.body.classList.toggle("pwa-banner-disabled", !bannerAllowed);
 
     const navBtn = document.getElementById("nav-pwa-install-btn");
     const mobDrawerBtn = document.getElementById("mob-drawer-pwa-btn");
@@ -4439,15 +4443,15 @@
       return;
     }
 
-    // Show navbar install pill when native prompt is ready
-    if (navBtn) navBtn.style.display = (_deferredPwaPrompt && adminAllowed) ? "inline-flex" : "none";
-    if (mobDrawerBtn) mobDrawerBtn.style.display = adminAllowed ? "flex" : "none";
+    // Show subtle navbar install pill whenever Chrome's native 1-tap prompt is ready
+    if (navBtn) navBtn.style.display = _deferredPwaPrompt ? "inline-flex" : "none";
+    if (mobDrawerBtn) mobDrawerBtn.style.display = "flex";
 
-    // Show clean floating banner on mobile/tablet if not dismissed in this session
+    // Floating bottom install banner ONLY shows if Admin explicitly enabled it
     let dismissed = false;
     try { dismissed = sessionStorage.getItem("es_pwa_banner_dismissed") === "1"; } catch (e) {}
     if (banner) {
-      const shouldShow = adminAllowed && !dismissed && (_deferredPwaPrompt || (_isIosDevice() && window.innerWidth <= 900));
+      const shouldShow = bannerAllowed && !dismissed && (_deferredPwaPrompt || (_isIosDevice() && window.innerWidth <= 900));
       banner.classList.toggle("is-visible", Boolean(shouldShow));
     }
   }
@@ -4455,11 +4459,13 @@
   window.addEventListener("beforeinstallprompt", (e) => {
     e.preventDefault();
     _deferredPwaPrompt = e;
+    window.__ES_DEFERRED_PWA_PROMPT = e;
     syncPwaInstallUI();
   });
 
   window.addEventListener("appinstalled", () => {
     _deferredPwaPrompt = null;
+    window.__ES_DEFERRED_PWA_PROMPT = null;
     syncPwaInstallUI();
     showOfflineStatusToast("✅ Ecom Sandip App Installed! Home Screen par ES icon ready hai.");
   });
@@ -4469,18 +4475,25 @@
       showOfflineStatusToast("⚡ Ecom Sandip App pehle se installed hai — 100% Offline Ready!");
       return;
     }
-    if (_deferredPwaPrompt) {
+    const promptEv = _deferredPwaPrompt || window.__ES_DEFERRED_PWA_PROMPT;
+    if (promptEv) {
       try {
-        _deferredPwaPrompt.prompt();
-        const choice = await _deferredPwaPrompt.userChoice;
+        promptEv.prompt();
+        const choice = await promptEv.userChoice;
         if (choice && choice.outcome === "accepted") {
           _deferredPwaPrompt = null;
+          window.__ES_DEFERRED_PWA_PROMPT = null;
         }
         syncPwaInstallUI();
         return;
       } catch (e) {}
     }
-    // Fallback: clean 2-step guide for iOS Safari or browsers without native prompt
+    // If Admin turned OFF the fallback guide popup, show a quick non-intrusive toast instead
+    if (SITE_CFG.pwaGuideModalEnabled === false) {
+      showOfflineStatusToast("📲 Browser menu (⋮) -> 'Install app' ya 'Add to Home screen' par tap karein!");
+      return;
+    }
+    // Clean centered popup guide for iOS Safari / browsers where native prompt hasn't fired yet
     const iosBox = document.getElementById("pwa-guide-ios");
     const andBox = document.getElementById("pwa-guide-android");
     if (iosBox && andBox) {
@@ -4554,6 +4567,6 @@
     setTimeout(() => toggleVirtualOfficeFullscreen(true), 400);
   }
 </script>
-<script defer src="./premium-ui.js?v=29"></script>
+<script defer src="./premium-ui.js?v=30"></script>
 </body>
 </html>

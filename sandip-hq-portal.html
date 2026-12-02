@@ -275,7 +275,7 @@
             <div class="f-group"><label>Windows .EXE Download URL</label><input type="text" id="adm-exe-url" /></div>
           </div>
           <div class="f-row-2">
-            <div class="f-group"><label>🤖 Android .APK Direct Download URL (GitHub Releases)</label><input type="text" id="adm-apk-url" placeholder="https://github.com/Sandip2312/.../Ecom_Sandip_Label_Cropper.apk" /></div>
+            <div class="f-group"><label>🤖 Android .APK File Path / Download URL</label><input type="text" id="adm-apk-url" placeholder="./Ecom_Sandip_Label_Cropper.apk (ya GitHub Releases HTTPS URL)" /></div>
             <div class="f-group"><label>Android .APK Version Badge</label><input type="text" id="adm-apk-ver" placeholder="v1.0 · Free & Offline" /></div>
           </div>
           <div class="f-group"><label>Top Eyebrow Badge Text (Luxury Hero)</label><input type="text" id="adm-hero-badge" placeholder="E-COMMERCE AUTOMATION & SELLER SOFTWARE" /></div>
@@ -323,7 +323,8 @@
             <div class="f-group"><label>Left Floating Side Ad</label><select id="adm-side-left-on" onchange="SITE_CFG.sections=SITE_CFG.sections||{};SITE_CFG.sections['ad-rail-left']=(this.value==='1');renderSectionsList();"><option value="1">✅ Show in Left Space</option><option value="0">❌ Hide Left Ad</option></select></div>
             <div class="f-group"><label>Right Floating Side Ad</label><select id="adm-side-right-on" onchange="SITE_CFG.sections=SITE_CFG.sections||{};SITE_CFG.sections['ad-rail-right']=(this.value==='1');renderSectionsList();"><option value="1">✅ Show in Right Space</option><option value="0">❌ Hide Right Ad</option></select></div>
             <div class="f-group"><label>Empty Gutter Min Width (px)</label><input type="number" id="adm-side-min-width" min="1360" max="1920" value="1560" title="Side ads only appear when screen width is wide enough to leave clean side margin space" /></div>
-            <div class="f-group"><label>📲 Mobile Install App Banner (PWA)</label><select id="adm-pwa-prompt"><option value="1">✅ ON (1-Tap Install)</option><option value="0">❌ OFF</option></select></div>
+            <div class="f-group"><label>📲 Floating Bottom Install Banner</label><select id="adm-pwa-prompt"><option value="0">❌ OFF (Clean Page — Recommended)</option><option value="1">✅ ON (Show Floating Banner)</option></select></div>
+            <div class="f-group"><label>📲 Install Guide Popup (On Click)</label><select id="adm-pwa-guide"><option value="1">✅ ON (Centered Popup)</option><option value="0">❌ OFF (Toast Only)</option></select></div>
             <div class="f-group"><label>🤖 Direct Android .APK Download</label><select id="adm-apk-enabled"><option value="1">✅ ON (Show .APK Download)</option><option value="0">❌ OFF (Hide Until Uploaded)</option></select></div>
           </div>
           <div class="f-row-2">
@@ -476,7 +477,7 @@
     whatsapp: "9724747690",
     email: "sandiprajput2312@gmail.com",
     exeUrl: "https://github.com/Sandip2312/flipkart-amazon-meesho-label-cropper/releases/download/v1.0/Sandip_Ecom_Master_Suite.exe",
-    apkUrl: "https://github.com/Sandip2312/flipkart-amazon-meesho-label-cropper/releases/download/v1.0/Ecom_Sandip_Label_Cropper.apk",
+    apkUrl: "./Ecom_Sandip_Label_Cropper.apk",
     apkVersion: "v1.0 · Free & Offline",
     apkDownloadEnabled: true,
     leftAd: { mode: "ROTATE_PRODUCTS", badge: "FEATURED PRODUCT", title: "", desc: "", img: "" },
@@ -484,7 +485,8 @@
     sideAdsAfter3D: true,
     sideAdsHideFooter: true,
     sideAdsMinWidth: 1560,
-    pwaPromptEnabled: true,
+    pwaPromptEnabled: false,
+    pwaGuideModalEnabled: true,
     footerTagline: "100% browser-local PDF label croppers, SKU sorting, Meesho QR stickers & custom warehouse automation software for Indian sellers.",
     adsIntervalSec: 4,
     adsPerSlide: 3,
@@ -508,6 +510,7 @@
     const s = String(raw || "").trim();
     if (!s) return "";
     if (/^https?:\/\//i.test(s)) return s;
+    if (/^\.\/[A-Za-z0-9._-]+$/.test(s) && !s.includes("..")) return s;
     if (allowDataImage && /^data:image\/(png|jpeg|jpg|webp|gif);base64,[A-Za-z0-9+/=]+$/i.test(s)) return s;
     return "";
   }
@@ -658,7 +661,7 @@
     document.getElementById("adm-wa-num").value = SITE_CFG.whatsapp || "9724747690";
     document.getElementById("adm-email").value = SITE_CFG.email || "";
     document.getElementById("adm-exe-url").value = SITE_CFG.exeUrl || "";
-    document.getElementById("adm-apk-url").value = SITE_CFG.apkUrl || "https://github.com/Sandip2312/flipkart-amazon-meesho-label-cropper/releases/download/v1.0/Ecom_Sandip_Label_Cropper.apk";
+    document.getElementById("adm-apk-url").value = SITE_CFG.apkUrl || "./Ecom_Sandip_Label_Cropper.apk";
     document.getElementById("adm-apk-ver").value = SITE_CFG.apkVersion || "v1.0 · Free & Offline";
     const lh = SITE_CFG.luxuryHero || {};
     document.getElementById("adm-hero-badge").value = lh.eyebrow || "E-COMMERCE AUTOMATION & SELLER SOFTWARE";
@@ -683,7 +686,8 @@
     document.getElementById("adm-side-left-on").value = (SITE_CFG.sections?.["ad-rail-left"] !== false) ? "1" : "0";
     document.getElementById("adm-side-right-on").value = (SITE_CFG.sections?.["ad-rail-right"] !== false) ? "1" : "0";
     document.getElementById("adm-side-min-width").value = Math.max(1360, Math.min(1920, Number(SITE_CFG.sideAdsMinWidth) || 1560));
-    document.getElementById("adm-pwa-prompt").value = (SITE_CFG.pwaPromptEnabled !== false) ? "1" : "0";
+    document.getElementById("adm-pwa-prompt").value = (SITE_CFG.pwaPromptEnabled === true) ? "1" : "0";
+    document.getElementById("adm-pwa-guide").value = (SITE_CFG.pwaGuideModalEnabled !== false) ? "1" : "0";
     document.getElementById("adm-apk-enabled").value = (SITE_CFG.apkDownloadEnabled !== false) ? "1" : "0";
     document.getElementById("adm-quota-guest").value = SITE_CFG.quotas?.guest ?? 1;
     document.getElementById("adm-quota-user").value = SITE_CFG.quotas?.user ?? 3;
@@ -998,6 +1002,7 @@
     SITE_CFG.sideAdsHideFooter = (document.getElementById("adm-side-hide-footer").value === "1");
     SITE_CFG.sideAdsMinWidth = Math.max(1360, Math.min(1920, Number(document.getElementById("adm-side-min-width").value) || 1560));
     SITE_CFG.pwaPromptEnabled = (document.getElementById("adm-pwa-prompt").value === "1");
+    SITE_CFG.pwaGuideModalEnabled = (document.getElementById("adm-pwa-guide").value === "1");
     SITE_CFG.apkDownloadEnabled = (document.getElementById("adm-apk-enabled").value === "1");
     SITE_CFG.sections = SITE_CFG.sections || {};
     SITE_CFG.sections["ad-rail-left"] = (document.getElementById("adm-side-left-on").value === "1");
