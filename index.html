@@ -37,7 +37,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,700;1,700&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Space+Grotesk:wght@600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./premium-ui.css?v=32" />
+  <link rel="stylesheet" href="./premium-ui.css?v=33" />
   <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin />
   <link rel="preconnect" href="https://unpkg.com" crossorigin />
 
@@ -1094,12 +1094,10 @@
 
   <!-- SECTION 4B: LIVE AUTO-SYNCED YOUTUBE SHORTS / VIDEOS + INSTAGRAM HYBRID HUB -->
   <section id="journey-videos" class="es-sec es-vid-sec" data-no-ve="1">
-    <div class="es-container" style="max-width:1240px;">
+    <div class="es-container" style="max-width:1260px;">
       <div class="es-vid-header es-reveal">
         <div class="es-vid-head-left">
-          <span class="es-vid-kicker"><span class="es-vid-live-dot"></span> DAILY SELLER JOURNEY &amp; TUTORIALS · AUTO-SYNCED</span>
-          <h2 class="es-sec-h2" style="color:#ffffff;margin-bottom:8px;">Watch Our <span class="es-italic-accent" style="color:#38bdf8;">Journey &amp; Demos.</span></h2>
-          <p class="es-vid-lead">Daily 3 new Shorts &amp; Reels — dekhein Ecom Sandip kaise bana, software use karne ke shortcuts, aur live seller hacks.</p>
+          <h2 class="es-sec-h2" style="color:#ffffff;margin-bottom:0;">Watch Our <span class="es-italic-accent" style="color:#38bdf8;">Journey &amp; Demos.</span></h2>
         </div>
 
         <div class="es-vid-social-ctas">
@@ -1114,7 +1112,7 @@
         </div>
       </div>
 
-      <!-- Filter Tabs + Live Search Across 1,000+ Archived Videos -->
+      <!-- Filter Tabs + Live Search + Quick Slider Arrows -->
       <div class="es-vid-toolbar">
         <div class="es-vid-tabs" role="tablist" aria-label="Video Format Filter">
           <button type="button" class="es-vid-tab is-active" data-vfilter="all" onclick="setVideoFeedFilter('all')">All Videos <span id="vtab-cnt-all" class="es-vtab-cnt"></span></button>
@@ -1127,27 +1125,29 @@
             <input type="search" id="es-vid-search" class="es-vid-search-in" placeholder="Search Part, Flipkart, Meesho..." maxlength="50" oninput="onVideoSearchInput(this.value)" aria-label="Search Ecom Sandip videos" />
             <button type="button" id="es-vid-search-clr" class="es-vid-search-clr" style="display:none;" onclick="clearVideoSearch()" aria-label="Clear search">×</button>
           </div>
-          <div id="es-vid-sync-pill" class="es-vid-sync-pill">🔄 Syncing latest videos…</div>
+          <div class="es-vid-nav-pair" aria-label="Slide Videos">
+            <button type="button" id="es-vid-prev-top" class="es-vid-mini-arrow" onclick="slideVideosRow(-1)" title="Previous Videos" aria-label="Previous Videos">←</button>
+            <button type="button" id="es-vid-next-top" class="es-vid-mini-arrow" onclick="slideVideosRow(1)" title="Next Videos" aria-label="Next Videos">→</button>
+          </div>
         </div>
       </div>
 
-      <!-- Dynamic Responsive Video Grid (Loads 9 per page -> Fast even with 5,000+ videos!) -->
-      <div id="es-vid-grid" class="es-vid-grid">
-        <div class="es-vid-skel"></div>
-        <div class="es-vid-skel"></div>
-        <div class="es-vid-skel"></div>
-        <div class="es-vid-skel"></div>
+      <!-- Horizontal Arrow-Driven Video Slider (Smooth Slide + Auto-Loads Next Page for 1,000+ Videos!) -->
+      <div class="es-vid-slider-shell">
+        <button type="button" id="es-vid-prev" class="es-vid-edge-arrow is-prev" onclick="slideVideosRow(-1)" title="Slide Left" aria-label="Previous Videos">‹</button>
+        <div id="es-vid-grid" class="es-vid-slider" onscroll="updateVideoSliderArrows()">
+          <div class="es-vid-skel"></div>
+          <div class="es-vid-skel"></div>
+          <div class="es-vid-skel"></div>
+          <div class="es-vid-skel"></div>
+          <div class="es-vid-skel"></div>
+        </div>
+        <button type="button" id="es-vid-next" class="es-vid-edge-arrow is-next" onclick="slideVideosRow(1)" title="Slide Right" aria-label="Next Videos">›</button>
       </div>
 
-      <!-- Scalable Pagination Bar (Appears automatically when library grows beyond 1 page!) -->
-      <div id="es-vid-more-wrap" class="es-vid-more-wrap" style="display:none;">
-        <span id="es-vid-count-info" class="es-vid-count-info"></span>
-        <button type="button" id="es-vid-load-more-btn" class="es-vid-more-btn" onclick="loadMoreYouTubeVideos()">⬇️ Load More Videos</button>
-      </div>
-
-      <!-- Bottom Quick-Follow Bar for Both Platforms -->
+      <!-- Bottom Quick-Links + Count Bar -->
       <div class="es-vid-footbar">
-        <div class="es-vid-foot-txt">🎬 Same daily 3 videos upload hote hi YouTube &amp; Instagram dono par live — bina app update kiye yahin dekhein!</div>
+        <div id="es-vid-count-info" class="es-vid-count-info"></div>
         <div class="es-vid-foot-links">
           <a id="es-yt-shorts-link" href="https://www.youtube.com/@E-COMSANDIP/shorts" target="_blank" rel="noopener noreferrer">All YouTube Shorts →</a>
           <a id="es-ig-reels-link" href="https://www.instagram.com/ecommsandip/reels/" target="_blank" rel="noopener noreferrer">All Instagram Reels →</a>
@@ -4023,6 +4023,18 @@
         }
       }
     }
+
+    // Hide Left & Right floating side ads cleanly ONLY while #journey-videos is on screen (visible above & below!)
+    if (_currentViewName === "home") {
+      const vidSec = document.getElementById("journey-videos");
+      if (vidSec && vidSec.style.display !== "none") {
+        const vr = vidSec.getBoundingClientRect();
+        if (vr.top < window.innerHeight - 90 && vr.bottom > 90) {
+          document.body.classList.remove("side-ads-visible");
+          return;
+        }
+      }
+    }
     document.body.classList.add("side-ads-visible");
   }
 
@@ -4586,6 +4598,8 @@
     document.querySelectorAll(".es-vid-tab").forEach(btn => {
       btn.classList.toggle("is-active", btn.getAttribute("data-vfilter") === _esVideoFilter);
     });
+    const sc = document.getElementById("es-vid-grid");
+    if (sc) sc.scrollLeft = 0;
     if (_esVideoServerPaged && navigator.onLine) {
       fetchVideoFeedPage(1, false);
     } else {
@@ -4713,25 +4727,16 @@
     setC("vtab-cnt-short", totalShort);
     setC("vtab-cnt-long", totalLong);
 
-    // Update Load More bar cleanly (handles 1,000+ videos without DOM bloat!)
-    const moreWrap = document.getElementById("es-vid-more-wrap");
-    const moreBtn = document.getElementById("es-vid-load-more-btn");
     const cntInfo = document.getElementById("es-vid-count-info");
-    if (moreWrap && moreBtn && cntInfo) {
+    if (cntInfo) {
       const activeTotal = _esVideoServerPaged ? _esVideoTotal : shown.length;
-      if (_esVideoHasMore && activeTotal > shown.length) {
-        moreWrap.style.display = "flex";
-        cntInfo.textContent = `Showing ${shown.length.toLocaleString("en-IN")} of ${activeTotal.toLocaleString("en-IN")} videos`;
-        moreBtn.disabled = _esVideoBusy;
-        moreBtn.textContent = _esVideoBusy ? "⏳ Loading more videos..." : "⬇️ Load More Videos";
-      } else if (shown.length > 0 && activeTotal > 9) {
-        moreWrap.style.display = "flex";
-        cntInfo.textContent = `Showing all ${shown.length.toLocaleString("en-IN")} matching videos`;
-        moreBtn.style.display = "none";
+      if (shown.length > 0 && activeTotal > shown.length) {
+        cntInfo.textContent = `Showing ${shown.length.toLocaleString("en-IN")} of ${activeTotal.toLocaleString("en-IN")} videos — click → to view more`;
+      } else if (shown.length > 0) {
+        cntInfo.textContent = `${shown.length.toLocaleString("en-IN")} video${shown.length === 1 ? "" : "s"}`;
       } else {
-        moreWrap.style.display = "none";
+        cntInfo.textContent = "";
       }
-      if (_esVideoHasMore) moreBtn.style.display = "inline-flex";
     }
 
     grid.textContent = "";
@@ -4798,7 +4803,46 @@
       }
       grid.appendChild(card);
     });
+    requestAnimationFrame(updateVideoSliderArrows);
   }
+
+  function updateVideoSliderArrows() {
+    const sc = document.getElementById("es-vid-grid");
+    if (!sc) return;
+    const atStart = sc.scrollLeft <= 6;
+    const maxScroll = Math.max(0, sc.scrollWidth - sc.clientWidth);
+    const atEnd = (sc.scrollLeft >= maxScroll - 8) && !_esVideoHasMore;
+    ["es-vid-prev", "es-vid-prev-top"].forEach(id => {
+      const b = document.getElementById(id);
+      if (b) b.disabled = atStart;
+    });
+    ["es-vid-next", "es-vid-next-top"].forEach(id => {
+      const b = document.getElementById(id);
+      if (b) b.disabled = atEnd;
+    });
+  }
+
+  async function slideVideosRow(dir) {
+    const sc = document.getElementById("es-vid-grid");
+    if (!sc) return;
+    const firstCard = sc.querySelector(".es-vid-card");
+    const step = firstCard
+      ? Math.max(240, (firstCard.offsetWidth + 16) * (window.innerWidth >= 900 ? 2 : 1))
+      : Math.max(260, Math.round(sc.clientWidth * 0.78));
+
+    const maxScroll = Math.max(0, sc.scrollWidth - sc.clientWidth);
+    // If clicking Next near the right edge and more videos exist in Sheet archive, auto-fetch next batch & slide!
+    if (dir > 0 && sc.scrollLeft >= maxScroll - 24 && _esVideoHasMore && !_esVideoBusy) {
+      await fetchVideoFeedPage(_esVideoPage + 1, true, false);
+      sc.scrollBy({ left: step, behavior: "smooth" });
+      setTimeout(updateVideoSliderArrows, 380);
+      return;
+    }
+
+    sc.scrollBy({ left: dir * step, behavior: "smooth" });
+    setTimeout(updateVideoSliderArrows, 380);
+  }
+  window.addEventListener("resize", updateVideoSliderArrows, { passive: true });
 
   async function fetchVideoFeedPage(pageNum = 1, append = false, forceRefresh = false) {
     if (_esVideoBusy) return;
@@ -5082,6 +5126,6 @@
     setTimeout(() => toggleVirtualOfficeFullscreen(true), 400);
   }
 </script>
-<script defer src="./premium-ui.js?v=32"></script>
+<script defer src="./premium-ui.js?v=33"></script>
 </body>
 </html>
