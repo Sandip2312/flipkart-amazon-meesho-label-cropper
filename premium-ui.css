@@ -1334,3 +1334,458 @@ footer.es-footer {
   padding: 11px 14px !important;
   font-size: 0.78rem !important;
 }
+
+
+/* ============================================================================
+ *  v27 EXECUTIVE VISUAL REFINEMENT:
+ *  1) Wide Open Footer + Larger Crisp Fonts (Screenshot 1 Fix)
+ *  2) Framed 3D Showcase Board for "Our Products." (Screenshot 2 Fix)
+ *  3) Clean International SaaS Marketplace Cards (Screenshot 3 Fix)
+ * ============================================================================ */
+
+/* --- 1. WIDER, MORE OPEN & LARGER-FONT EXECUTIVE FOOTER --- */
+footer.es-footer {
+  padding: 68px 3.5% 34px !important;
+}
+.es-footer-wrap {
+  max-width: 1580px !important;
+  width: 100% !important;
+}
+.es-footer-grid {
+  grid-template-columns: 1.65fr 1fr 1fr 1.25fr !important;
+  gap: 48px !important;
+  padding-bottom: 44px !important;
+}
+.es-ft-logo {
+  height: 52px !important;
+  margin-bottom: 16px !important;
+}
+.es-ft-desc {
+  font-size: 0.98rem !important;
+  line-height: 1.7 !important;
+  max-width: 410px !important;
+  color: #cbd5e1 !important;
+  margin-bottom: 18px !important;
+}
+.es-ft-pill {
+  font-size: 0.8rem !important;
+  padding: 6px 13px !important;
+  color: #e0f2fe !important;
+}
+.es-ft-col h4 {
+  font-size: 0.94rem !important;
+  letter-spacing: 0.11em !important;
+  margin-bottom: 18px !important;
+}
+.es-ft-links {
+  gap: 12px !important;
+}
+.es-ft-links a {
+  font-size: 0.96rem !important;
+  color: #cbd5e1 !important;
+}
+.es-ft-contact-card {
+  padding: 20px !important;
+  border-radius: 16px !important;
+}
+.es-ft-contact-row {
+  font-size: 0.94rem !important;
+  margin-bottom: 10px !important;
+}
+.es-ft-wa-btn {
+  font-size: 0.92rem !important;
+  padding: 12px 16px !important;
+  margin-top: 10px !important;
+}
+.es-footer-bottom {
+  padding-top: 26px !important;
+}
+.es-ft-copy {
+  font-size: 0.92rem !important;
+}
+.es-ft-disclaimer {
+  font-size: 0.82rem !important;
+  max-width: 640px !important;
+  color: #94a3b8 !important;
+}
+
+/* --- 2. EXECUTIVE 3D ARCHITECTURAL SHOWCASE BOARD ("OUR PRODUCTS.") --- */
+.es-prod-pro-sec {
+  background: linear-gradient(180deg, #f8fafc 0%, #f1f5f9 100%) !important;
+  padding: 80px 4% !important;
+}
+.cf-showcase-board {
+  position: relative;
+  border-radius: 28px;
+  padding: 26px 24px 28px;
+  background:
+    radial-gradient(ellipse 64% 48% at 50% 0%, rgba(56, 189, 248, 0.20), transparent 68%),
+    radial-gradient(ellipse 46% 38% at 50% 92%, rgba(37, 99, 235, 0.18), transparent 70%),
+    linear-gradient(160deg, #080e1e 0%, #0f1b35 52%, #070c18 100%);
+  border: 1px solid rgba(148, 163, 184, 0.24);
+  box-shadow: 0 32px 76px rgba(2, 6, 23, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  overflow: hidden;
+}
+.cf-board-glow {
+  position: absolute;
+  top: -80px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 560px;
+  height: 220px;
+  background: radial-gradient(ellipse, rgba(56, 189, 248, 0.30), transparent 72%);
+  filter: blur(24px);
+  pointer-events: none;
+  z-index: 1;
+}
+.cf-board-floor {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 175px;
+  background:
+    radial-gradient(ellipse 36% 42% at 50% 42%, rgba(56, 189, 248, 0.26), transparent 74%),
+    linear-gradient(180deg, rgba(15, 23, 42, 0) 0%, rgba(3, 7, 18, 0.72) 100%);
+  border-top: 1px solid rgba(56, 189, 248, 0.12);
+  pointer-events: none;
+  z-index: 1;
+}
+.cf-showcase-board .cf-stage-wrap {
+  position: relative !important;
+  z-index: 4 !important;
+  max-width: 1180px !important;
+  height: 468px !important;
+  margin: 0 auto 18px !important;
+  perspective: 1450px !important;
+  overflow: visible !important;
+}
+.cf-showcase-board .cf-track {
+  transform-style: preserve-3d !important;
+}
+.cf-showcase-board .cf-card {
+  width: 268px !important;
+  min-height: 368px !important;
+  background: #ffffff !important;
+  border: 1.5px solid rgba(226, 232, 240, 0.9) !important;
+  border-radius: 20px !important;
+  padding: 16px 16px 15px !important;
+  box-shadow: 0 24px 54px rgba(2, 6, 23, 0.45) !important;
+  backface-visibility: hidden;
+  transition: transform 0.68s cubic-bezier(.22,.61,.36,1), opacity 0.62s ease, filter 0.55s ease, box-shadow 0.4s ease, border-color 0.4s ease !important;
+}
+.cf-showcase-board .cf-card.cf-center {
+  border: 2px solid #38bdf8 !important;
+  box-shadow: 0 32px 72px rgba(2, 6, 23, 0.62), 0 0 0 5px rgba(56, 189, 248, 0.16) !important;
+}
+.cf-showcase-board .cf-card img {
+  height: 164px !important;
+  background: #f8fafc !important;
+  border: 1px solid #eef2f6;
+  border-radius: 13px !important;
+  padding: 6px;
+}
+.cf-showcase-board .cf-card .cf-cat {
+  background: #eff6ff !important;
+  color: #1d4ed8 !important;
+  border: 1px solid #dbeafe;
+  font-size: 0.72rem !important;
+  padding: 3px 11px !important;
+}
+.cf-showcase-board .cf-card h4 {
+  font-size: 0.96rem !important;
+  color: #0f172a !important;
+  margin-bottom: 6px !important;
+}
+.cf-showcase-board .cf-card .cf-price {
+  font-size: 1.08rem !important;
+  color: #15803d !important;
+  margin-bottom: 10px !important;
+}
+.cf-showcase-board .cf-card .cf-wa-btn {
+  padding: 10px 12px !important;
+  border-radius: 11px !important;
+  font-size: 0.84rem !important;
+}
+.cf-board-dock {
+  position: relative;
+  z-index: 6;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+  max-width: 960px;
+  margin: 0 auto;
+  padding-top: 16px;
+  border-top: 1px solid rgba(148, 163, 184, 0.16);
+}
+.cf-dock-nav {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+}
+.cf-dock-arrow {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1px solid rgba(148, 163, 184, 0.34);
+  background: rgba(15, 23, 42, 0.85);
+  color: #f8fafc;
+  font-size: 1.1rem;
+  font-weight: 800;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.22s ease;
+}
+.cf-dock-arrow:hover {
+  background: #2563eb;
+  border-color: #38bdf8;
+  transform: translateY(-2px);
+}
+.cf-dock-wa {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 20px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(148, 163, 184, 0.3);
+  color: #f8fafc !important;
+  font-weight: 800;
+  font-size: 0.9rem;
+  transition: all 0.22s ease;
+}
+.cf-dock-wa:hover {
+  background: rgba(56, 189, 248, 0.2);
+  border-color: #38bdf8;
+}
+.cf-dock-adv {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 20px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #22c55e, #16a34a);
+  color: #ffffff !important;
+  font-size: 0.86rem;
+  font-weight: 800;
+  box-shadow: 0 10px 24px rgba(22, 163, 74, 0.3);
+  transition: transform 0.22s ease, box-shadow 0.22s ease;
+}
+.cf-dock-adv:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 30px rgba(22, 163, 74, 0.42);
+}
+@media (max-width: 720px) {
+  .cf-showcase-board { padding: 20px 14px 22px; border-radius: 22px; }
+  .cf-showcase-board .cf-stage-wrap { height: 425px !important; }
+  .cf-showcase-board .cf-card { width: 232px !important; min-height: 344px !important; }
+  .cf-board-dock { justify-content: center; }
+}
+
+/* --- 3. EXECUTIVE INTERNATIONAL SAAS MARKETPLACE CARDS ("CHOOSE YOUR MARKETPLACE.") --- */
+.es-mp-pro-sec {
+  background: #f8fafc !important;
+  border-top: 1px solid #e2e8f0;
+  border-bottom: 1px solid #e2e8f0;
+}
+.es-mp-pro-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 26px;
+}
+.es-mp-pro-card {
+  position: relative;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 22px;
+  padding: 28px 24px 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  cursor: pointer;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.05);
+  transition: transform 0.28s var(--es-ease), box-shadow 0.28s var(--es-ease), border-color 0.28s var(--es-ease);
+}
+.es-mp-pro-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+}
+.es-mp-pro-card.is-fk::before { background: linear-gradient(90deg, #2563eb, #38bdf8); }
+.es-mp-pro-card.is-amz::before { background: linear-gradient(90deg, #ea580c, #f59e0b); }
+.es-mp-pro-card.is-msh::before { background: linear-gradient(90deg, #9333ea, #ec4899); }
+
+.es-mp-pro-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 24px 52px rgba(15, 23, 42, 0.11);
+}
+.es-mp-pro-card.is-fk:hover { border-color: rgba(37, 99, 235, 0.45); }
+.es-mp-pro-card.is-amz:hover { border-color: rgba(234, 88, 12, 0.45); }
+.es-mp-pro-card.is-msh:hover { border-color: rgba(147, 51, 234, 0.45); }
+
+.es-mp-pro-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+.es-mp-pro-logo {
+  height: 30px;
+  width: auto;
+  max-width: 128px;
+  object-fit: contain;
+  display: block;
+}
+.es-mp-pro-badge {
+  font-size: 0.72rem;
+  font-weight: 800;
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: #f1f5f9;
+  color: #334155;
+  border: 1px solid #e2e8f0;
+  white-space: nowrap;
+}
+.es-mp-pro-card.is-fk .es-mp-pro-badge { background: #eff6ff; color: #1d4ed8; border-color: #dbeafe; }
+.es-mp-pro-card.is-amz .es-mp-pro-badge { background: #fff7ed; color: #c2410c; border-color: #fed7aa; }
+.es-mp-pro-card.is-msh .es-mp-pro-badge { background: #faf5ff; color: #7e22ce; border-color: #e9d5ff; }
+
+.es-mp-pro-title {
+  font-family: var(--es-display);
+  font-size: 1.48rem;
+  font-weight: 800;
+  color: #0f172a;
+  letter-spacing: -0.02em;
+  margin-bottom: 7px;
+}
+.es-mp-pro-sub {
+  font-size: 0.9rem;
+  color: #475569;
+  line-height: 1.55;
+  margin-bottom: 18px;
+}
+.es-mp-pro-stage {
+  background:
+    radial-gradient(#cbd5e1 1px, transparent 1px),
+    #f8fafc;
+  background-size: 16px 16px;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  padding: 18px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 18px;
+}
+.es-mp-pro-label {
+  width: 100%;
+  max-width: 248px;
+  background: #ffffff;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 12px;
+  padding: 12px;
+  box-shadow: 0 12px 26px rgba(15, 23, 42, 0.08);
+  transition: transform 0.3s var(--es-ease), box-shadow 0.3s var(--es-ease);
+}
+.es-mp-pro-card:hover .es-mp-pro-label {
+  transform: translateY(-4px);
+  box-shadow: 0 18px 34px rgba(15, 23, 42, 0.14);
+}
+.es-mp-lbl-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.68rem;
+  font-weight: 900;
+  letter-spacing: 0.03em;
+  border-bottom: 1.5px solid #e2e8f0;
+  padding-bottom: 6px;
+}
+.es-mp-lbl-bar span:first-child {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.es-mp-lbl-chip {
+  display: block;
+  border: 1px solid;
+  border-radius: 7px;
+  padding: 6px 6px;
+  font-size: 0.66rem;
+  font-weight: 800;
+  text-align: center;
+  letter-spacing: 0.02em;
+}
+.es-mp-pro-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 22px;
+}
+.es-mp-pro-list li {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #334155;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  line-height: 1.4;
+}
+.es-mp-pro-list li::before {
+  content: "✓";
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #dcfce7;
+  color: #15803d;
+  font-size: 0.72rem;
+  font-weight: 900;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.es-mp-pro-btn {
+  width: 100%;
+  padding: 13px 16px;
+  border-radius: 12px;
+  border: none;
+  color: #ffffff;
+  font-size: 0.9rem;
+  font-weight: 800;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: transform 0.22s ease, box-shadow 0.22s ease, filter 0.22s ease;
+}
+.es-mp-pro-btn.is-fk {
+  background: linear-gradient(135deg, #2563eb, #1d4ed8);
+  box-shadow: 0 8px 20px rgba(37, 99, 235, 0.26);
+}
+.es-mp-pro-btn.is-amz {
+  background: linear-gradient(135deg, #0f172a, #1e293b);
+  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.24);
+}
+.es-mp-pro-btn.is-msh {
+  background: linear-gradient(135deg, #9333ea, #be185d);
+  box-shadow: 0 8px 20px rgba(147, 51, 234, 0.26);
+}
+.es-mp-pro-btn:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.06);
+}
+@media (max-width: 980px) {
+  .es-mp-pro-grid { grid-template-columns: 1fr; max-width: 480px; margin: 0 auto; }
+}

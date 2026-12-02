@@ -31,7 +31,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,700;1,700&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Space+Grotesk:wght@600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./premium-ui.css?v=26" />
+  <link rel="stylesheet" href="./premium-ui.css?v=27" />
   <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin />
   <link rel="preconnect" href="https://unpkg.com" crossorigin />
 
@@ -966,97 +966,115 @@
   </section>
 
   <!-- SECTION 4: "CHOOSE YOUR MARKETPLACE" — EXACT REFERENCE "PICK A SILK" POSTER CARDS (00:10!) -->
-  <section id="choose-marketplace" class="es-sec es-sec-white">
+  <section id="choose-marketplace" class="es-sec es-mp-pro-sec">
     <div class="es-container">
-      <div class="es-sec-head left es-reveal">
-        <span class="es-sec-kicker">THREE MARKETPLACES · REAL BROWSER TOOLS</span>
-        <h2 class="es-sec-h2">Choose your <span class="es-italic-accent" style="color:#be185d;">Marketplace.</span></h2>
-        <p class="es-sec-lead">Click any poster card below to launch the real zero-upload shipping label cropper built for that marketplace.</p>
+      <div class="es-sec-head es-reveal" style="margin-bottom:44px;">
+        <span class="es-sec-kicker">THREE MARKETPLACES · ZERO-UPLOAD LOCAL TOOLS</span>
+        <h2 class="es-sec-h2">Choose your <span class="es-italic-accent" style="color:#2563eb;">Marketplace.</span></h2>
+        <p class="es-sec-lead">Select your marketplace below to launch the instant browser-local 4×6 shipping label cropper.</p>
       </div>
 
-      <div id="sec-tools-hub" class="es-mp-grid">
-        <!-- FLIPKART BOLD POSTER -->
-        <article class="es-mp-card es-mp-fk js-tilt es-reveal" onclick="openView('flipkart')">
-          <div>
-            <div class="es-mp-brand-row">
-              <span class="mp-wide-pill"><img src="./logo-flipkart-wide.png" alt="Flipkart" loading="lazy" /></span>
-              <span class="es-mp-crop-pill">✂️ FREE LABEL CROPPER</span>
+      <div id="sec-tools-hub" class="es-mp-grid es-mp-pro-grid">
+        <!-- FLIPKART EXECUTIVE SAAS CARD -->
+        <article class="es-mp-pro-card is-fk es-reveal" onclick="openView('flipkart')">
+          <div class="es-mp-pro-top">
+            <div class="es-mp-pro-head">
+              <img class="es-mp-pro-logo" src="./logo-flipkart-wide.png" alt="Flipkart" loading="lazy" />
+              <span class="es-mp-pro-badge">Free · 100% Local</span>
             </div>
-            <div class="es-mp-poster-headline">FLIPKART<br/>LABEL CROP</div>
-            <div class="es-mp-crop-tag">📄 Upload PDF ➔ Crop &amp; Split Single/Multi</div>
+            <h3 class="es-mp-pro-title">Flipkart Label Crop</h3>
+            <p class="es-mp-pro-sub">Crop A4 shipping PDFs into sharp 4×6 thermal labels with instant Single &amp; Multi-QTY separation.</p>
           </div>
-          <div class="es-mp-visual">
-            <div class="es-mini-label-mock">
-              <div style="display:flex;justify-content:space-between;align-items:center;font-size:0.64rem;font-weight:900;color:#1d4ed8;border-bottom:1.5px solid #0f172a;padding-bottom:4px;">
-                <span style="display:inline-flex;align-items:center;gap:4px;"><img class="mp-img mp-img-xs" src="./logo-flipkart-icon.png" alt="Flipkart" /> FLIPKART</span><span>4×6 CROP</span>
+
+          <div class="es-mp-pro-stage">
+            <div class="es-mp-pro-label">
+              <div class="es-mp-lbl-bar" style="color:#1d4ed8;">
+                <span><img class="mp-img mp-img-xs" src="./logo-flipkart-icon.png" alt="Flipkart" /> FLIPKART</span>
+                <span>4×6 THERMAL</span>
               </div>
-              <div class="es-lbl-barcode" style="height:24px;margin:7px 0;"></div>
-              <div style="background:#eff6ff;border:1px solid #93c5fd;border-radius:6px;padding:5px;font-size:0.68rem;font-weight:900;color:#1e3a8a;text-align:center;">SKU A→Z · 2 SEPARATE PDFs</div>
+              <div class="es-lbl-barcode" style="height:24px;margin:8px 0;"></div>
+              <div class="es-mp-lbl-chip" style="background:#eff6ff;color:#1d4ed8;border-color:#bfdbfe;">SKU A→Z · 2 SEPARATE PDFs</div>
             </div>
           </div>
-          <div class="es-mp-foot">
-            <p>Yahan se Flipkart shipping labels free crop karein — Tax Invoice auto-remove, SKU A→Z sort aur <strong>Single + Multi-QTY</strong> alag PDFs.</p>
-            <button type="button" id="dyn-mp-fk-btn" class="es-btn btn-es-plat-fk" style="width:100%;" onclick="event.stopPropagation();openView('flipkart');">
-              <span>✂️ CROP FLIPKART LABELS NOW</span><span class="es-arrow">→</span>
-            </button>
-          </div>
+
+          <ul class="es-mp-pro-list">
+            <li>Auto-remove Tax Invoice &amp; save 40% roll</li>
+            <li>Clean A→Z SKU sorting (ignores QTY prefix)</li>
+            <li>Separate Single &amp; Multi-QTY PDF downloads</li>
+          </ul>
+
+          <button type="button" id="dyn-mp-fk-btn" class="es-mp-pro-btn is-fk" onclick="event.stopPropagation();openView('flipkart');">
+            <span>Launch Flipkart Cropper</span><span class="es-arrow">→</span>
+          </button>
         </article>
 
-        <!-- AMAZON BOLD POSTER -->
-        <article class="es-mp-card es-mp-amz js-tilt es-reveal es-reveal-delay-1" onclick="openView('amazon')">
-          <div>
-            <div class="es-mp-brand-row">
-              <span class="mp-wide-pill"><img src="./logo-amazon-wide.png" alt="Amazon" loading="lazy" /></span>
-              <span class="es-mp-crop-pill">✂️ FREE LABEL CROPPER</span>
+        <!-- AMAZON EXECUTIVE SAAS CARD -->
+        <article class="es-mp-pro-card is-amz es-reveal es-reveal-delay-1" onclick="openView('amazon')">
+          <div class="es-mp-pro-top">
+            <div class="es-mp-pro-head">
+              <img class="es-mp-pro-logo" src="./logo-amazon-wide.png" alt="Amazon" loading="lazy" />
+              <span class="es-mp-pro-badge">Free · 100% Local</span>
             </div>
-            <div class="es-mp-poster-headline">AMAZON<br/>LABEL CROP</div>
-            <div class="es-mp-crop-tag">📄 Upload PDF ➔ 3X Big Bold SKU + QTY</div>
+            <h3 class="es-mp-pro-title">Amazon Label Crop</h3>
+            <p class="es-mp-pro-sub">Match Tax Invoice automatically, delete extra pages, and stamp 3X Big Bold SKU under every label.</p>
           </div>
-          <div class="es-mp-visual">
-            <div class="es-mini-label-mock">
-              <div style="display:flex;justify-content:space-between;align-items:center;font-size:0.64rem;font-weight:900;color:#c2410c;border-bottom:1.5px solid #0f172a;padding-bottom:4px;">
-                <span style="display:inline-flex;align-items:center;gap:4px;"><img class="mp-img mp-img-xs" src="./logo-amazon-icon.png" alt="Amazon" /> AMAZON</span><span>ATS · 4×6</span>
+
+          <div class="es-mp-pro-stage">
+            <div class="es-mp-pro-label">
+              <div class="es-mp-lbl-bar" style="color:#c2410c;">
+                <span><img class="mp-img mp-img-xs" src="./logo-amazon-icon.png" alt="Amazon" /> AMAZON</span>
+                <span>ATS · 4×6</span>
               </div>
-              <div class="es-lbl-barcode" style="height:22px;margin:6px 0;"></div>
-              <div style="background:#fef3c7;border:1.5px solid #0f172a;border-radius:6px;padding:5px;font-size:0.72rem;font-weight:900;color:#991b1b;text-align:center;">SKU: MASALA-500G<br/>QTY: 3 [ MULTI-QTY ]</div>
+              <div class="es-lbl-barcode" style="height:22px;margin:7px 0;"></div>
+              <div class="es-mp-lbl-chip" style="background:#fff7ed;color:#9a3412;border-color:#fed7aa;">SKU: MASALA-500G · QTY: 3 [MULTI]</div>
             </div>
           </div>
-          <div class="es-mp-foot">
-            <p>Yahan se Amazon labels free crop karein — Tax Invoice auto-delete, har label ke niche <strong>3X Big Bold SKU &amp; QTY</strong> aur Single/Multi split.</p>
-            <button type="button" id="dyn-mp-amz-btn" class="es-btn btn-es-plat-amz" style="width:100%;" onclick="event.stopPropagation();openView('amazon');">
-              <span>✂️ CROP AMAZON LABELS NOW</span><span class="es-arrow">→</span>
-            </button>
-          </div>
+
+          <ul class="es-mp-pro-list">
+            <li>Auto-match &amp; delete extra Tax Invoice pages</li>
+            <li>3X Big Bold SKU &amp; QTY box under every label</li>
+            <li>Separate Single &amp; Multi-QTY PDF + Excel CSV</li>
+          </ul>
+
+          <button type="button" id="dyn-mp-amz-btn" class="es-mp-pro-btn is-amz" onclick="event.stopPropagation();openView('amazon');">
+            <span>Launch Amazon Cropper</span><span class="es-arrow">→</span>
+          </button>
         </article>
 
-        <!-- MEESHO BOLD POSTER -->
-        <article class="es-mp-card es-mp-msh js-tilt es-reveal es-reveal-delay-2" onclick="openView('meesho')">
-          <div>
-            <div class="es-mp-brand-row">
-              <span class="mp-wide-pill"><img src="./logo-meesho-wide.png" alt="Meesho" loading="lazy" /></span>
-              <span class="es-mp-crop-pill">✂️ FREE LABEL CROPPER</span>
+        <!-- MEESHO EXECUTIVE SAAS CARD -->
+        <article class="es-mp-pro-card is-msh es-reveal es-reveal-delay-2" onclick="openView('meesho')">
+          <div class="es-mp-pro-top">
+            <div class="es-mp-pro-head">
+              <img class="es-mp-pro-logo" src="./logo-meesho-wide.png" alt="Meesho" loading="lazy" />
+              <span class="es-mp-pro-badge">Free · 100% Local</span>
             </div>
-            <div class="es-mp-poster-headline">MEESHO<br/>CROP + QR</div>
-            <div class="es-mp-crop-tag">📄 Upload PDF ➔ Brand Logo + Store QR</div>
+            <h3 class="es-mp-pro-title">Meesho Crop + QR</h3>
+            <p class="es-mp-pro-sub">Group labels by courier, sort cleanly by SKU, and auto-stamp your Brand Logo &amp; Follow Store QR.</p>
           </div>
-          <div class="es-mp-visual">
-            <div class="es-mini-label-mock">
-              <div style="display:flex;justify-content:space-between;align-items:center;font-size:0.64rem;font-weight:900;color:#7e22ce;border-bottom:1.5px solid #0f172a;padding-bottom:4px;">
-                <span style="display:inline-flex;align-items:center;gap:4px;"><img class="mp-img mp-img-xs" src="./logo-meesho-icon.png" alt="Meesho" /> MEESHO</span><span>VALMO</span>
+
+          <div class="es-mp-pro-stage">
+            <div class="es-mp-pro-label">
+              <div class="es-mp-lbl-bar" style="color:#7e22ce;">
+                <span><img class="mp-img mp-img-xs" src="./logo-meesho-icon.png" alt="Meesho" /> MEESHO</span>
+                <span>VALMO · 4×6</span>
               </div>
-              <div class="es-lbl-barcode" style="height:20px;margin:6px 0;"></div>
-              <div style="display:grid;grid-template-columns:1fr 1fr;gap:4px;border-top:1.5px solid #0f172a;padding-top:5px;font-size:0.62rem;font-weight:900;text-align:center;">
-                <span style="background:#f3e8ff;padding:4px;border-radius:4px;color:#6b21a8;">🎨 BRAND LOGO</span>
-                <span style="background:#fdf2f8;padding:4px;border-radius:4px;color:#9d174d;">▣ FOLLOW QR</span>
+              <div class="es-lbl-barcode" style="height:20px;margin:7px 0;"></div>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-top:4px;">
+                <span class="es-mp-lbl-chip" style="background:#faf5ff;color:#6b21a8;border-color:#e9d5ff;">BRAND LOGO</span>
+                <span class="es-mp-lbl-chip" style="background:#fdf2f8;color:#9d174d;border-color:#fbcfe8;">FOLLOW QR</span>
               </div>
             </div>
           </div>
-          <div class="es-mp-foot">
-            <p>Yahan se Meesho labels free crop karein — <strong>Courier + SKU Sort</strong>, alag Courier PDFs, plus aapka <strong>Brand Logo &amp; Store QR</strong>.</p>
-            <button type="button" id="dyn-mp-msh-btn" class="es-btn btn-es-plat-msh" style="width:100%;" onclick="event.stopPropagation();openView('meesho');">
-              <span>✂️ CROP MEESHO LABELS NOW</span><span class="es-arrow">→</span>
-            </button>
-          </div>
+
+          <ul class="es-mp-pro-list">
+            <li>Valmo, Delhivery &amp; Shadowfax separate PDFs</li>
+            <li>Auto-stamp Brand Logo + Follow Store QR</li>
+            <li>Clean A→Z SKU sort with zero address overlap</li>
+          </ul>
+
+          <button type="button" id="dyn-mp-msh-btn" class="es-mp-pro-btn is-msh" onclick="event.stopPropagation();openView('meesho');">
+            <span>Launch Meesho Cropper</span><span class="es-arrow">→</span>
+          </button>
         </article>
       </div>
     </div>
@@ -1236,21 +1254,31 @@
   </section>
 
   <!-- SECTION 9: 3D COVERFLOW "OUR PRODUCTS" SHOWCASE CAROUSEL -->
-  <section id="products-carousel-sec" class="prod-showcase-sec es-sec-white" style="max-width:none;padding:64px 5%;">
-    <div class="es-container">
-      <h2 class="sec-title">Our <span class="es-italic-accent" style="color:var(--indigo);font-size:1.15em;">Products.</span></h2>
-      <p class="sec-sub" style="margin-bottom:8px;">Interested in any product? Tap to enquire directly on WhatsApp!</p>
-      <div class="cf-stage-wrap" id="cf-stage-wrap" onmouseenter="stopAdsRotation()" onmouseleave="startAdsRotation()">
-        <div id="cf-track" class="cf-track"></div>
+  <section id="products-carousel-sec" class="prod-showcase-sec es-prod-pro-sec" style="max-width:none;">
+    <div class="es-container" style="max-width:1280px;">
+      <div class="es-sec-head es-reveal" style="margin-bottom:32px;">
+        <span class="es-sec-kicker">FEATURED BRANDS &amp; SELLER SHOWCASE</span>
+        <h2 class="es-sec-h2">Our <span class="es-italic-accent" style="color:#2563eb;">Products.</span></h2>
+        <p class="es-sec-lead">Explore verified partner products in 3D view — click any card to focus or enquire directly on WhatsApp.</p>
       </div>
-      <div class="prod-ctrl-bar">
-        <button class="es-btn btn-es-circle" onclick="rotateAdsManual(-1)" title="Previous Product">←</button>
-        <a id="cf-center-wa-pill" class="cf-nav-pill" href="https://wa.me/919724747690?text=Hello%20Sandip!%20Mujhe%20aapke%20products%20ke%20baare%20me%20enquiry%20karni%20hai." target="_blank" rel="noopener noreferrer">💬 +91 9724747690</a>
-        <button class="es-btn btn-es-circle" onclick="rotateAdsManual(1)" title="Next Product">→</button>
-      </div>
-      <div style="text-align:center;margin-top:12px;display:flex;justify-content:center;align-items:center;gap:10px;flex-wrap:wrap;">
-        <span id="car-timer-pill" class="car-timer-pill">⏱️ Auto-rotates every 4s</span>
-        <a class="btn btn-wa js-advertise-wa" style="padding:8px 16px;font-size:0.84rem;" href="https://wa.me/919724747690?text=Hello%20Sandip!%20Mujhe%20aapki%20website%20par%20apne%20products%20ki%20Ads%20run%20karwani%20hai.%20Please%20details%20batayein." target="_blank" rel="noopener noreferrer">📢 Apne Product Ki Ad Lagwayein (WhatsApp)</a>
+
+      <!-- EXECUTIVE 3D ARCHITECTURAL SHOWCASE BOARD -->
+      <div class="cf-showcase-board">
+        <div class="cf-board-glow" aria-hidden="true"></div>
+        <div class="cf-board-floor" aria-hidden="true"></div>
+
+        <div class="cf-stage-wrap" id="cf-stage-wrap" onmouseenter="stopAdsRotation()" onmouseleave="startAdsRotation()">
+          <div id="cf-track" class="cf-track"></div>
+        </div>
+
+        <div class="cf-board-dock">
+          <div class="cf-dock-nav">
+            <button type="button" class="cf-dock-arrow" onclick="rotateAdsManual(-1)" title="Previous Product" aria-label="Previous Product">←</button>
+            <a id="cf-center-wa-pill" class="cf-dock-wa" href="https://wa.me/919724747690?text=Hello%20Sandip!%20Mujhe%20aapke%20products%20ke%20baare%20me%20enquiry%20karni%20hai." target="_blank" rel="noopener noreferrer">💬 +91 9724747690</a>
+            <button type="button" class="cf-dock-arrow" onclick="rotateAdsManual(1)" title="Next Product" aria-label="Next Product">→</button>
+          </div>
+          <a class="cf-dock-adv js-advertise-wa" href="https://wa.me/919724747690?text=Hello%20Sandip!%20Mujhe%20aapki%20website%20par%20apne%20products%20ki%20Ads%20run%20karwani%20hai.%20Please%20details%20batayein." target="_blank" rel="noopener noreferrer">📢 Apne Product Ki Ad Lagwayein →</a>
+        </div>
       </div>
     </div>
   </section>
@@ -1659,7 +1687,7 @@
   <button type="button" onclick="acceptDpdpNotice()" style="background:#16a34a;color:#fff;border:none;border-radius:8px;padding:7px 12px;font-weight:800;font-size:0.78rem;cursor:pointer;white-space:nowrap;">OK, Got It</button>
 </div>
 
-<footer id="es-site-footer" class="es-footer">
+<footer id="es-site-footer" class="es-footer" data-no-ve="1">
   <div class="es-footer-wrap">
     <div class="es-footer-grid">
       <!-- Column 1: Official ES Brand Identity -->
@@ -1670,7 +1698,8 @@
         </p>
         <div class="es-ft-badges">
           <span class="es-ft-pill">🛡️ Zero PDF Upload</span>
-          <span class="es-ft-pill">🇮🇳 Made in Ahmedabad</span>
+          <span class="es-ft-pill">⚡ 100% Browser-Local</span>
+          <span class="es-ft-pill">✓ 203 DPI Vector Print</span>
         </div>
       </div>
 
@@ -3807,41 +3836,47 @@
       }
 
       const isMobile = window.innerWidth < 680;
-      const dx1 = isMobile ? 155 : 238;
-      const dx2 = isMobile ? 275 : 420;
+      const dx1 = isMobile ? 168 : 286;
+      const dx2 = isMobile ? 290 : 510;
 
       Array.from(track.children).forEach((cardEl, idx) => {
         const off = _getCircularOffset(idx, adRotationIndex, n);
         cardEl.classList.toggle("cf-center", off === 0);
         if (off === 0) {
-          cardEl.style.transform = "translate(-50%, -50%) translateX(0px) translateZ(60px) rotateY(0deg) scale(1.04)";
+          cardEl.style.transform = "translate(-50%, -50%) translateX(0px) translateZ(95px) rotateY(0deg) scale(1.02)";
           cardEl.style.opacity = "1";
+          cardEl.style.filter = "none";
           cardEl.style.zIndex = "30";
           cardEl.style.pointerEvents = "auto";
         } else if (off === -1) {
-          cardEl.style.transform = `translate(-50%, -50%) translateX(-${dx1}px) translateZ(-40px) rotateY(28deg) scale(0.86)`;
-          cardEl.style.opacity = "0.88";
+          cardEl.style.transform = `translate(-50%, -50%) translateX(-${dx1}px) translateZ(-45px) rotateY(34deg) scale(0.84)`;
+          cardEl.style.opacity = "0.86";
+          cardEl.style.filter = "brightness(0.92)";
           cardEl.style.zIndex = "20";
           cardEl.style.pointerEvents = "auto";
         } else if (off === 1) {
-          cardEl.style.transform = `translate(-50%, -50%) translateX(${dx1}px) translateZ(-40px) rotateY(-28deg) scale(0.86)`;
-          cardEl.style.opacity = "0.88";
+          cardEl.style.transform = `translate(-50%, -50%) translateX(${dx1}px) translateZ(-45px) rotateY(-34deg) scale(0.84)`;
+          cardEl.style.opacity = "0.86";
+          cardEl.style.filter = "brightness(0.92)";
           cardEl.style.zIndex = "20";
           cardEl.style.pointerEvents = "auto";
         } else if (off === -2) {
-          cardEl.style.transform = `translate(-50%, -50%) translateX(-${dx2}px) translateZ(-120px) rotateY(42deg) scale(0.70)`;
-          cardEl.style.opacity = isMobile ? "0" : "0.52";
+          cardEl.style.transform = `translate(-50%, -50%) translateX(-${dx2}px) translateZ(-165px) rotateY(48deg) scale(0.68)`;
+          cardEl.style.opacity = isMobile ? "0" : "0.46";
+          cardEl.style.filter = "brightness(0.76)";
           cardEl.style.zIndex = "10";
           cardEl.style.pointerEvents = isMobile ? "none" : "auto";
         } else if (off === 2) {
-          cardEl.style.transform = `translate(-50%, -50%) translateX(${dx2}px) translateZ(-120px) rotateY(-42deg) scale(0.70)`;
-          cardEl.style.opacity = isMobile ? "0" : "0.52";
+          cardEl.style.transform = `translate(-50%, -50%) translateX(${dx2}px) translateZ(-165px) rotateY(-48deg) scale(0.68)`;
+          cardEl.style.opacity = isMobile ? "0" : "0.46";
+          cardEl.style.filter = "brightness(0.76)";
           cardEl.style.zIndex = "10";
           cardEl.style.pointerEvents = isMobile ? "none" : "auto";
         } else {
           const dir = off < 0 ? -1 : 1;
-          cardEl.style.transform = `translate(-50%, -50%) translateX(${dir * (dx2 + 120)}px) translateZ(-200px) scale(0.55)`;
+          cardEl.style.transform = `translate(-50%, -50%) translateX(${dir * (dx2 + 150)}px) translateZ(-260px) scale(0.52)`;
           cardEl.style.opacity = "0";
+          cardEl.style.filter = "none";
           cardEl.style.zIndex = "1";
           cardEl.style.pointerEvents = "none";
         }
@@ -4188,6 +4223,6 @@
     setTimeout(() => toggleVirtualOfficeFullscreen(true), 400);
   }
 </script>
-<script defer src="./premium-ui.js?v=26"></script>
+<script defer src="./premium-ui.js?v=27"></script>
 </body>
 </html>
