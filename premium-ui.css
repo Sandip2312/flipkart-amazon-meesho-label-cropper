@@ -403,9 +403,9 @@ header.es-navbar .logo {
   max-width: 1120px; margin: 0 auto 20px;
   display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 14px; color: #fff;
 }
-/* Keeps clean space for Left/Right Floating Product Ads on wide desktops! */
+/* Full clean centered 3D Virtual Office stage (side ads only appear AFTER scrolling past 3D Office!) */
 #vo3d-section {
-  max-width: min(1140px, calc(100% - 390px));
+  max-width: 1180px;
   margin: 0 auto !important;
   padding: 0 !important;
   position: relative;
@@ -927,4 +927,410 @@ section[id], div[id="vo3d-band"], div[id="choose-marketplace"] {
   width: 36px;
   height: 36px;
   border-radius: 9px;
+}
+
+
+/* ============================================================================
+ *  v26 EXECUTIVE INTERNATIONAL SAAS POLISH + REAL ES LOGO + SMART SIDE ADS + WIDE FOOTER
+ * ============================================================================ */
+
+/* Real Finalized ES Brand Logo in Navbar */
+header.es-navbar .logo {
+  gap: 10px;
+  cursor: pointer;
+}
+.es-logo-img {
+  height: 30px;
+  width: auto;
+  display: block;
+  object-fit: contain;
+  filter: drop-shadow(0 2px 8px rgba(56, 189, 248, 0.28));
+  transition: transform 0.25s var(--es-ease);
+}
+header.es-navbar .logo:hover .es-logo-img {
+  transform: scale(1.05);
+}
+
+/* Calmer, cleaner International SaaS Hero (removes overcrowded neon clash!) */
+.es-hero {
+  background:
+    radial-gradient(ellipse 68% 52% at 16% 18%, rgba(37, 99, 235, 0.22), transparent 62%),
+    radial-gradient(ellipse 56% 48% at 86% 26%, rgba(14, 165, 233, 0.16), transparent 60%),
+    linear-gradient(180deg, #060b18 0%, #0a1226 65%, #070d1c 100%) !important;
+  padding: 114px 5% 42px !important;
+}
+.es-hero-inner {
+  max-width: 1200px !important;
+  gap: 48px !important;
+}
+.es-hero-title {
+  letter-spacing: -0.03em !important;
+  line-height: 1.06 !important;
+}
+.es-hero-support {
+  color: #cbd5e1 !important;
+  font-size: 1rem !important;
+}
+.es-float-card {
+  background: rgba(11, 19, 38, 0.86) !important;
+  border: 1px solid rgba(148, 163, 184, 0.22) !important;
+  box-shadow: 0 14px 30px rgba(2, 6, 23, 0.45) !important;
+}
+.es-marquee {
+  background: #070c1a !important;
+  border-color: rgba(148, 163, 184, 0.12) !important;
+  color: #94a3b8 !important;
+  padding: 11px 0 !important;
+}
+.es-marquee-track {
+  font-size: 0.76rem !important;
+  letter-spacing: 0.1em !important;
+}
+.es-sec {
+  padding: 88px 5%;
+}
+
+/* ----------------------------------------------------------------------------
+ * SMART SIDE ADS: Hidden on Hero, 3D Office & Footer — Visible ONLY in Empty
+ * Side Gutters After Scrolling Past 3D Virtual Office!
+ * ---------------------------------------------------------------------------- */
+.ad-rail-left,
+.ad-rail-right {
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+  transition: opacity 0.35s ease, transform 0.35s ease, visibility 0.35s ease !important;
+  z-index: 65 !important;
+}
+.ad-rail-left {
+  left: 16px !important;
+  width: 164px !important;
+  background: linear-gradient(180deg, #0f172a 0%, #111c36 100%) !important;
+  border: 1px solid rgba(56, 189, 248, 0.26) !important;
+  border-radius: 16px !important;
+  padding: 12px 11px !important;
+  box-shadow: 0 16px 38px rgba(2, 6, 23, 0.28) !important;
+  transform: translateY(-50%) translateX(-18px) !important;
+}
+.ad-rail-left img {
+  height: 114px !important;
+  border-radius: 10px !important;
+  border: 1px solid #e2e8f0 !important;
+}
+.ad-left-badge {
+  background: rgba(56, 189, 248, 0.16) !important;
+  color: #7dd3fc !important;
+  border: 1px solid rgba(56, 189, 248, 0.35) !important;
+  font-size: 0.64rem !important;
+  letter-spacing: 0.06em !important;
+}
+.ad-rail-left h4 {
+  font-size: 0.84rem !important;
+  color: #f8fafc !important;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.ad-rail-left p {
+  font-size: 0.72rem !important;
+  color: #94a3b8 !important;
+}
+.ad-left-wa {
+  background: linear-gradient(135deg, #22c55e, #16a34a) !important;
+  color: #ffffff !important;
+  font-size: 0.75rem !important;
+  padding: 8px 8px !important;
+  border-radius: 10px !important;
+  box-shadow: 0 6px 16px rgba(22, 163, 74, 0.28);
+}
+.ad-left-phone {
+  color: #cbd5e1 !important;
+  font-size: 0.72rem !important;
+}
+.ad-promote-mini {
+  color: #7dd3fc !important;
+  border-top: 1px solid rgba(148, 163, 184, 0.18) !important;
+  font-size: 0.68rem !important;
+}
+
+.ad-rail-right {
+  right: 16px !important;
+  top: 96px !important;
+  bottom: 98px !important;
+  width: 168px !important;
+  background: rgba(255, 255, 255, 0.96) !important;
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(148, 163, 184, 0.32) !important;
+  border-radius: 16px !important;
+  box-shadow: 0 14px 34px rgba(15, 23, 42, 0.14) !important;
+  transform: translateX(18px) !important;
+}
+.ad-right-hdr {
+  background: linear-gradient(135deg, #0b1224, #172554) !important;
+  padding: 10px 8px !important;
+  position: relative;
+}
+.ad-right-hdr h4 {
+  font-size: 0.82rem !important;
+  letter-spacing: 0.02em;
+}
+.ad-right-hdr span {
+  font-size: 0.66rem !important;
+  color: #93c5fd !important;
+}
+.ad-mini-prod {
+  border-radius: 10px !important;
+  border: 1px solid #e2e8f0 !important;
+  background: #f8fafc !important;
+}
+.ad-mini-prod .mp-btn {
+  background: linear-gradient(135deg, #22c55e, #16a34a) !important;
+  border-radius: 7px !important;
+  padding: 5px 6px !important;
+}
+.ad-right-foot .arf-ph {
+  color: #0f172a !important;
+  font-size: 0.72rem !important;
+}
+.ad-right-foot .arf-adv {
+  color: #2563eb !important;
+  text-decoration: none !important;
+}
+.ad-right-foot .arf-adv:hover {
+  text-decoration: underline !important;
+}
+
+/* Subtle Visitor Dismiss Button on Side Ads */
+.ad-rail-close {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(255, 255, 255, 0.14);
+  color: #e2e8f0;
+  font-size: 0.75rem;
+  font-weight: 800;
+  line-height: 1;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s ease, color 0.2s ease;
+  z-index: 4;
+}
+.ad-rail-close:hover {
+  background: rgba(239, 68, 68, 0.85);
+  color: #ffffff;
+}
+
+/* Active Visible State (Triggered by Smart Scroll + Gutter Width Guard!) */
+body.side-ads-visible .ad-rail-left {
+  opacity: 1 !important;
+  visibility: visible !important;
+  pointer-events: auto !important;
+  transform: translateY(-50%) translateX(0) !important;
+}
+body.side-ads-visible .ad-rail-right {
+  opacity: 1 !important;
+  visibility: visible !important;
+  pointer-events: auto !important;
+  transform: translateX(0) !important;
+}
+body.side-ads-dismissed .ad-rail-left,
+body.side-ads-dismissed .ad-rail-right,
+body.ads-disabled .ad-rail-left,
+body.ads-disabled .ad-rail-right,
+body.vo3d-fullscreen-active .ad-rail-left,
+body.vo3d-fullscreen-active .ad-rail-right {
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+  display: none !important;
+}
+
+/* Hard Responsive Safety Guard: Never show side rails if viewport < 1480px */
+@media (max-width: 1479px) {
+  .ad-rail-left, .ad-rail-right { display: none !important; }
+}
+
+/* ----------------------------------------------------------------------------
+ * EXECUTIVE 4-COLUMN WIDE SAAS FOOTER (Full Left-to-Right Space Utilization!)
+ * ---------------------------------------------------------------------------- */
+footer.es-footer {
+  background: linear-gradient(180deg, #070d1c 0%, #050914 100%) !important;
+  color: #94a3b8 !important;
+  text-align: left !important;
+  padding: 58px 5% 28px !important;
+  margin-top: 0 !important;
+  border-top: 1px solid rgba(148, 163, 184, 0.14) !important;
+  position: relative;
+  z-index: 20;
+}
+.es-footer-wrap {
+  max-width: 1240px;
+  margin: 0 auto;
+}
+.es-footer-grid {
+  display: grid;
+  grid-template-columns: 1.55fr 1fr 1fr 1.2fr;
+  gap: 36px;
+  padding-bottom: 38px;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+}
+.es-ft-logo {
+  height: 44px;
+  width: auto;
+  display: block;
+  margin-bottom: 14px;
+  object-fit: contain;
+}
+.es-ft-desc {
+  font-size: 0.87rem;
+  color: #94a3b8;
+  line-height: 1.65;
+  max-width: 340px;
+  margin-bottom: 16px;
+}
+.es-ft-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.es-ft-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  background: rgba(56, 189, 248, 0.1);
+  border: 1px solid rgba(56, 189, 248, 0.25);
+  color: #bae6fd;
+}
+.es-ft-col h4 {
+  font-family: var(--es-display);
+  font-size: 0.82rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: #f8fafc;
+  margin-bottom: 15px;
+}
+.es-ft-links {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.es-ft-links a {
+  color: #94a3b8;
+  font-size: 0.86rem;
+  font-weight: 600;
+  transition: color 0.2s ease, transform 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.es-ft-links a:hover {
+  color: #ffffff;
+  transform: translateX(3px);
+}
+.es-ft-contact-card {
+  background: rgba(15, 23, 42, 0.78);
+  border: 1px solid rgba(148, 163, 184, 0.18);
+  border-radius: 14px;
+  padding: 16px;
+}
+.es-ft-contact-row {
+  font-size: 0.84rem;
+  color: #cbd5e1;
+  margin-bottom: 8px;
+  line-height: 1.5;
+  word-break: break-word;
+}
+.es-ft-contact-row strong {
+  color: #ffffff;
+}
+.es-ft-wa-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  width: 100%;
+  margin-top: 8px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #2563eb, #0284c7);
+  color: #ffffff !important;
+  font-size: 0.82rem;
+  font-weight: 800;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.es-ft-wa-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 10px 24px rgba(37, 99, 235, 0.35);
+}
+.es-footer-bottom {
+  padding-top: 22px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+.es-ft-copy {
+  font-size: 0.82rem;
+  color: #cbd5e1;
+  line-height: 1.5;
+}
+.es-ft-copy strong {
+  color: #ffffff;
+}
+.es-ft-copy a {
+  color: #38bdf8;
+  font-weight: 700;
+}
+.es-ft-disclaimer {
+  font-size: 0.74rem;
+  color: #64748b;
+  max-width: 560px;
+  line-height: 1.5;
+  text-align: right;
+}
+
+@media (max-width: 980px) {
+  .es-footer-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 28px;
+  }
+  .es-ft-disclaimer {
+    text-align: left;
+    max-width: 100%;
+  }
+}
+@media (max-width: 600px) {
+  .es-footer-grid {
+    grid-template-columns: 1fr;
+    gap: 26px;
+  }
+  footer.es-footer {
+    padding: 44px 5% 26px !important;
+  }
+}
+
+/* Sleeker Non-Intrusive DPDP Privacy Toast */
+#dpdp-cookie-bar {
+  background: rgba(11, 18, 36, 0.94) !important;
+  backdrop-filter: blur(14px);
+  border: 1px solid rgba(148, 163, 184, 0.24) !important;
+  box-shadow: 0 16px 40px rgba(2, 6, 23, 0.45) !important;
+  border-radius: 14px !important;
+  max-width: 390px !important;
+  padding: 11px 14px !important;
+  font-size: 0.78rem !important;
 }

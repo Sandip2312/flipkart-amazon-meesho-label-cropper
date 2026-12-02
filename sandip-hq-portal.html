@@ -7,7 +7,9 @@
   <meta name="robots" content="noindex, nofollow, noarchive, nosnippet" />
   <meta name="referrer" content="no-referrer" />
   <meta http-equiv="Content-Security-Policy" content="default-src 'self' https:; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' https: data: blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests;" />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2716%27 fill=%27%230b1120%27/%3E%3Ctext x=%2750%25%27 y=%2754%25%27 dominant-baseline=%27middle%27 text-anchor=%27middle%27 font-size=%2734%27%3E%F0%9F%94%90%3C/text%3E%3C/svg%3E" />
+  <link rel="icon" href="./favicon.ico" sizes="any" />
+  <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
     body { background: #0b1120; color: #0f172a; min-height: 100vh; }
@@ -123,7 +125,8 @@
 <div id="login-screen">
   <div class="login-card">
     <div class="login-hdr">
-      <h1>🔐 Ecom Sandip — Private Admin HQ</h1>
+      <img src="./es-logo-horiz-dark.png" alt="Ecom Sandip" style="height:44px;width:auto;display:block;margin:0 auto 12px;object-fit:contain;" />
+      <h1>Private Admin Control HQ</h1>
       <p>Salted 5,000-Round SHA-256 + Email OTP MFA • Isolated URL</p>
     </div>
     <div class="login-body">
@@ -150,7 +153,8 @@
 <div id="admin-shell">
   <div class="sh-topbar">
     <div class="sh-brand">
-      <span>⚡ ECOM SANDIP HQ</span>
+      <img src="./es-logo-icon-dark.png" alt="ES" style="height:26px;width:auto;display:block;object-fit:contain;" />
+      <span>ECOM SANDIP HQ</span>
       <span class="sh-badge">ISOLATED ADMIN</span>
       <span id="adm-save-status" style="font-size:0.78rem;color:#94a3b8;font-weight:600;margin-left:8px;">Synced with Live Website</span>
     </div>
@@ -274,6 +278,11 @@
           <div class="f-group"><label>Main Hero Heading (H1)</label><input type="text" id="adm-hero-title" placeholder="THE FUTURE OF E-COMMERCE AUTOMATION" /></div>
           <div class="f-group"><label>Hero Subheading</label><input type="text" id="adm-hero-sub" placeholder="One Powerful Suite. Three Marketplaces. Unlimited Possibilities." /></div>
           <div class="f-group"><label>Hero Supporting Description</label><input type="text" id="adm-hero-support" placeholder="Smart Label Processing, Seller Automation & Custom Software Solutions – Everything Your Warehouse Needs." /></div>
+          <div class="f-group"><label>Wide Footer Brand Description</label><input type="text" id="adm-footer-tagline" placeholder="100% browser-local PDF label croppers, SKU sorting, Meesho QR stickers & custom warehouse automation software for Indian sellers." /></div>
+          <div style="margin-top:12px;padding:14px 16px;background:linear-gradient(135deg,#070d1c,#0f1c3a);border-radius:12px;border:1px solid #1e3a8a;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;">
+            <img src="./es-logo-horiz-dark.png" alt="Official ES Logo" style="height:38px;width:auto;display:block;" />
+            <span style="font-size:0.78rem;font-weight:700;color:#7dd3fc;">✅ Official ES Tech Monogram Active on Navbar, Footer, Admin HQ &amp; Favicon</span>
+          </div>
         </div>
         <div class="sh-card">
           <div class="sh-card-title">🛍️ Marketplace Poster Card Buttons (Flipkart / Amazon / Meesho)</div>
@@ -298,11 +307,18 @@
       <div id="atab-ads" class="sh-pane">
         <div class="sh-hdr"><div><h2>🛍️ Products, 3D Carousel &amp; Left/Right Ads</h2><p>Auto-fetch from Flipkart/Amazon/Meesho or add/edit products manually.</p></div></div>
         <div class="sh-card">
-          <div class="sh-card-title">⏱️ Carousel &amp; Left Floating Card Settings</div>
+          <div class="sh-card-title">⏱️ Smart Side Ads Placement, Empty-Gutter &amp; Carousel Settings</div>
           <div class="f-row-2" style="grid-template-columns:1fr 1fr 1fr;">
-            <div class="f-group"><label>Show Product Ads</label><select id="adm-ads-enabled"><option value="1">✅ ON</option><option value="0">❌ OFF</option></select></div>
+            <div class="f-group"><label>Show Product Ads (Master)</label><select id="adm-ads-enabled"><option value="1">✅ ON</option><option value="0">❌ OFF</option></select></div>
             <div class="f-group"><label>Auto-Rotate (Sec)</label><input type="number" id="adm-ads-interval" min="2" max="120" value="4" /></div>
             <div class="f-group"><label>Left Card Mode</label><select id="adm-left-mode"><option value="ROTATE_PRODUCTS">🔄 Auto-Rotate Products</option><option value="CUSTOM_PRODUCT">📌 Fixed Custom Product</option></select></div>
+          </div>
+          <div class="f-row-2" style="grid-template-columns:repeat(auto-fit,minmax(175px,1fr));background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:12px 12px 4px;margin-bottom:12px;">
+            <div class="f-group"><label>Side Ads Start Trigger</label><select id="adm-side-after-3d"><option value="1">✅ Only After 3D Office (Clean Hero)</option><option value="0">Always Show on Wide Desktop</option></select></div>
+            <div class="f-group"><label>Auto-Hide Near Footer</label><select id="adm-side-hide-footer"><option value="1">✅ ON (Never Overlap Footer)</option><option value="0">❌ OFF</option></select></div>
+            <div class="f-group"><label>Left Floating Side Ad</label><select id="adm-side-left-on" onchange="SITE_CFG.sections=SITE_CFG.sections||{};SITE_CFG.sections['ad-rail-left']=(this.value==='1');renderSectionsList();"><option value="1">✅ Show in Left Space</option><option value="0">❌ Hide Left Ad</option></select></div>
+            <div class="f-group"><label>Right Floating Side Ad</label><select id="adm-side-right-on" onchange="SITE_CFG.sections=SITE_CFG.sections||{};SITE_CFG.sections['ad-rail-right']=(this.value==='1');renderSectionsList();"><option value="1">✅ Show in Right Space</option><option value="0">❌ Hide Right Ad</option></select></div>
+            <div class="f-group"><label>Empty Gutter Min Width (px)</label><input type="number" id="adm-side-min-width" min="1360" max="1920" value="1560" title="Side ads only appear when screen width is wide enough to leave clean side margin space" /></div>
           </div>
           <div class="f-row-2">
             <div class="f-group"><label>Left Fixed Badge</label><input type="text" id="adm-left-badge" /></div>
@@ -455,6 +471,10 @@
     exeUrl: "https://github.com/Sandip2312/flipkart-amazon-meesho-label-cropper/releases/download/v1.0/Sandip_Ecom_Master_Suite.exe",
     leftAd: { mode: "ROTATE_PRODUCTS", badge: "FEATURED PRODUCT", title: "", desc: "", img: "" },
     adsEnabled: true,
+    sideAdsAfter3D: true,
+    sideAdsHideFooter: true,
+    sideAdsMinWidth: 1560,
+    footerTagline: "100% browser-local PDF label croppers, SKU sorting, Meesho QR stickers & custom warehouse automation software for Indian sellers.",
     adsIntervalSec: 4,
     adsPerSlide: 3,
     quotas: { guest: 1, user: 3 },
@@ -642,8 +662,14 @@
     document.getElementById("adm-left-desc").value = SITE_CFG.leftAd?.desc || "";
     document.getElementById("adm-left-img").value = SITE_CFG.leftAd?.img || "";
 
+    document.getElementById("adm-footer-tagline").value = SITE_CFG.footerTagline || "100% browser-local PDF label croppers, SKU sorting, Meesho QR stickers & custom warehouse automation software for Indian sellers.";
     document.getElementById("adm-ads-enabled").value = SITE_CFG.adsEnabled ? "1" : "0";
     document.getElementById("adm-ads-interval").value = SITE_CFG.adsIntervalSec || 4;
+    document.getElementById("adm-side-after-3d").value = (SITE_CFG.sideAdsAfter3D !== false) ? "1" : "0";
+    document.getElementById("adm-side-hide-footer").value = (SITE_CFG.sideAdsHideFooter !== false) ? "1" : "0";
+    document.getElementById("adm-side-left-on").value = (SITE_CFG.sections?.["ad-rail-left"] !== false) ? "1" : "0";
+    document.getElementById("adm-side-right-on").value = (SITE_CFG.sections?.["ad-rail-right"] !== false) ? "1" : "0";
+    document.getElementById("adm-side-min-width").value = Math.max(1360, Math.min(1920, Number(SITE_CFG.sideAdsMinWidth) || 1560));
     document.getElementById("adm-quota-guest").value = SITE_CFG.quotas?.guest ?? 1;
     document.getElementById("adm-quota-user").value = SITE_CFG.quotas?.user ?? 3;
 
@@ -660,7 +686,7 @@
       <div class="sh-sec-row">
         <span style="font-weight:700;font-size:0.86rem;">${s.label}</span>
         <label class="switch">
-          <input type="checkbox" ${vis[s.id] !== false ? "checked" : ""} onchange="SITE_CFG.sections=SITE_CFG.sections||{};SITE_CFG.sections['${s.id}']=this.checked;" />
+          <input type="checkbox" ${vis[s.id] !== false ? "checked" : ""} onchange="SITE_CFG.sections=SITE_CFG.sections||{};SITE_CFG.sections['${s.id}']=this.checked;if('${s.id}'==='ad-rail-left'){const x=document.getElementById('adm-side-left-on');if(x)x.value=this.checked?'1':'0';}if('${s.id}'==='ad-rail-right'){const x=document.getElementById('adm-side-right-on');if(x)x.value=this.checked?'1':'0';}" />
           <span class="slider"></span>
         </label>
       </div>`).join("");
@@ -947,8 +973,15 @@
       desc: document.getElementById("adm-left-desc").value.trim(),
       img: safeUrl(document.getElementById("adm-left-img").value.trim(), true)
     };
+    SITE_CFG.footerTagline = document.getElementById("adm-footer-tagline").value.trim() || SITE_CFG.footerTagline;
     SITE_CFG.adsEnabled = (document.getElementById("adm-ads-enabled").value === "1");
     SITE_CFG.adsIntervalSec = Math.max(2, Number(document.getElementById("adm-ads-interval").value) || 4);
+    SITE_CFG.sideAdsAfter3D = (document.getElementById("adm-side-after-3d").value === "1");
+    SITE_CFG.sideAdsHideFooter = (document.getElementById("adm-side-hide-footer").value === "1");
+    SITE_CFG.sideAdsMinWidth = Math.max(1360, Math.min(1920, Number(document.getElementById("adm-side-min-width").value) || 1560));
+    SITE_CFG.sections = SITE_CFG.sections || {};
+    SITE_CFG.sections["ad-rail-left"] = (document.getElementById("adm-side-left-on").value === "1");
+    SITE_CFG.sections["ad-rail-right"] = (document.getElementById("adm-side-right-on").value === "1");
     SITE_CFG.quotas = {
       guest: Math.max(0, Number(document.getElementById("adm-quota-guest").value ?? 1)),
       user: Math.max(1, Number(document.getElementById("adm-quota-user").value ?? 3))

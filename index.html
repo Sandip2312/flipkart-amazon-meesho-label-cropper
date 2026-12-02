@@ -3,7 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="theme-color" content="#0b1120" />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2716%27 fill=%27%230b1120%27/%3E%3Ctext x=%2750%25%27 y=%2754%25%27 dominant-baseline=%27middle%27 text-anchor=%27middle%27 font-size=%2736%27%3E%E2%9A%A1%3C/text%3E%3C/svg%3E" />
+  <link rel="icon" href="./favicon.ico" sizes="any" />
+  <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Ecom Sandip - Free Flipkart Label Crop &amp; Meesho QR Sticker &amp; Amazon Label Crop</title>
   <meta name="description" content="Ecom Sandip — Free browser-based PDF tools for Flipkart, Meesho &amp; Amazon sellers. Crop shipping labels, sort by SKU, download Single &amp; Multi-QTY PDFs separately, stamp Meesho QR Stickers &amp; Brand Logo, and print Amazon 3X Big Bold SKU." />
@@ -29,7 +31,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,700;1,700&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Space+Grotesk:wght@600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./premium-ui.css?v=25" />
+  <link rel="stylesheet" href="./premium-ui.css?v=26" />
   <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin />
   <link rel="preconnect" href="https://unpkg.com" crossorigin />
 
@@ -637,7 +639,7 @@
 <!-- 1. REFERENCE-STYLE FLOATING TRANSLUCENT PILL NAVIGATION BAR -->
 <header id="es-navbar" class="es-navbar" data-no-ve="1">
   <div class="logo" onclick="openView('home')">
-    <span class="es-logo-mark">⚡</span>
+    <img src="./es-logo-icon-dark.png" alt="Ecom Sandip Logo" class="es-logo-img" />
     <span id="dyn-brand-logo">ECOM SANDIP</span>
   </div>
 
@@ -674,7 +676,8 @@
 </div>
 
 <!-- LEFT FLOATING FEATURED PRODUCT CARD (Auto-Rotates Products OR Fixed Product) -->
-<aside id="ad-rail-left" class="ad-rail-left">
+<aside id="ad-rail-left" class="ad-rail-left" aria-label="Featured Product Ad">
+  <button type="button" class="ad-rail-close" onclick="dismissSideAdsForSession()" title="Hide side ads" aria-label="Hide side ads">×</button>
   <img id="ad-left-img" src="https://placehold.co/220x130/fff7ed/ea580c?text=Featured+Product" alt="Featured Product" />
   <span id="ad-left-badge" class="ad-left-badge">FEATURED PRODUCT</span>
   <h4 id="ad-left-title">MAAMAJISA Rajwadi Masala</h4>
@@ -685,9 +688,10 @@
 </aside>
 
 <!-- RIGHT FLOATING AUTO-ROTATING PRODUCT ADS SIDEBAR -->
-<aside id="ad-rail-right" class="ad-rail-right">
+<aside id="ad-rail-right" class="ad-rail-right" aria-label="Sponsored Products">
   <div class="ad-right-hdr">
-    <h4>Our Products</h4>
+    <button type="button" class="ad-rail-close" onclick="dismissSideAdsForSession()" title="Hide side ads" aria-label="Hide side ads">×</button>
+    <h4>Featured Picks</h4>
     <span>Tap any product to enquire</span>
   </div>
   <div id="ad-right-list" class="ad-right-list"></div>
@@ -828,14 +832,15 @@
 
         <div id="vo3d-loader">
           <div class="vo3d-spinner"></div>
-          <h2 style="font-size:1.22rem;font-weight:900;margin-bottom:5px;">🏢 Loading SANDIP ECOMM SANDIP 3D Office…</h2>
+          <h2 style="font-size:1.22rem;font-weight:900;margin-bottom:5px;">Loading ECOM SANDIP 3D Virtual Office…</h2>
           <p id="vo3d-loader-msg" style="color:#94a3b8;font-size:0.86rem;max-width:420px;">Opening Reception, Flipkart/Amazon/Meesho Departments &amp; Live Smart Warehouse…</p>
         </div>
 
         <div class="vo3d-hud-top">
           <div class="vo3d-pill-brand">
-            <span style="color:#38bdf8;">⚡ SANDIP ECOMM SANDIP</span>
-            <span style="font-size:0.66rem;background:#16a34a;color:#fff;padding:2px 7px;border-radius:999px;">LIVE 3D</span>
+            <img src="./es-logo-icon-dark.png" alt="ES" style="height:20px;width:auto;display:block;" />
+            <span style="color:#f8fafc;">ECOM SANDIP</span>
+            <span style="font-size:0.64rem;background:#16a34a;color:#fff;padding:2px 7px;border-radius:999px;">LIVE 3D</span>
           </div>
           <div class="vo3d-hud-btns">
             <button type="button" id="vo3d-voice-btn" class="vo3d-top-btn" onclick="vo3dAction('toggle_voice')">🔊 Voice ON</button>
@@ -1654,28 +1659,66 @@
   <button type="button" onclick="acceptDpdpNotice()" style="background:#16a34a;color:#fff;border:none;border-radius:8px;padding:7px 12px;font-weight:800;font-size:0.78rem;cursor:pointer;white-space:nowrap;">OK, Got It</button>
 </div>
 
-<footer>
-  <div style="display:flex;justify-content:center;flex-wrap:wrap;gap:14px;margin-bottom:8px;font-size:0.86rem;">
-    <a href="flipkart-crop.html" style="color:#93c5fd;font-weight:700;">Flipkart Crop</a>
-    <a href="meesho-qr-sticker.html" style="color:#f9a8d4;font-weight:700;">Meesho QR Sticker Tool</a>
-    <a href="meesho-crop.html" style="color:#d8b4fe;font-weight:700;">Meesho Label Crop &amp; Sort</a>
-    <a href="amazon-crop.html" style="color:#fdba74;font-weight:700;">Amazon Label Crop</a>
-    <a href="about.html" style="color:#cbd5e1;font-weight:700;">About Us</a>
+<footer id="es-site-footer" class="es-footer">
+  <div class="es-footer-wrap">
+    <div class="es-footer-grid">
+      <!-- Column 1: Official ES Brand Identity -->
+      <div class="es-ft-col">
+        <img src="./es-logo-horiz-dark.png" alt="Ecom Sandip — E-Commerce Automation &amp; Software Solutions" class="es-ft-logo" />
+        <p class="es-ft-desc">
+          <strong id="dyn-footer-brand" style="color:#f8fafc;">Ecom Sandip</strong> — <span id="dyn-footer-tagline">100% browser-local PDF label croppers, SKU sorting, Meesho QR stickers &amp; custom warehouse automation software for Indian sellers.</span>
+        </p>
+        <div class="es-ft-badges">
+          <span class="es-ft-pill">🛡️ Zero PDF Upload</span>
+          <span class="es-ft-pill">🇮🇳 Made in Ahmedabad</span>
+        </div>
+      </div>
+
+      <!-- Column 2: Marketplace Tools -->
+      <div class="es-ft-col">
+        <h4>Seller Tools</h4>
+        <ul class="es-ft-links">
+          <li><a href="flipkart-crop.html">Flipkart Label Crop</a></li>
+          <li><a href="amazon-crop.html">Amazon 3X SKU Crop</a></li>
+          <li><a href="meesho-crop.html">Meesho Label Crop &amp; Sort</a></li>
+          <li><a href="meesho-qr-sticker.html">Meesho QR Sticker Tool</a></li>
+          <li><a href="#vo3d-band" onclick="openView('home')">Live 3D Virtual Office</a></li>
+        </ul>
+      </div>
+
+      <!-- Column 3: Company & DPDP Legal -->
+      <div class="es-ft-col">
+        <h4>Company &amp; Legal</h4>
+        <ul class="es-ft-links">
+          <li><a href="about.html">About Ecom Sandip</a></li>
+          <li><a href="privacy-policy.html">Privacy Policy (DPDP)</a></li>
+          <li><a href="terms.html">Terms &amp; Conditions</a></li>
+          <li><a href="refund-policy.html">Refund &amp; Delivery Policy</a></li>
+          <li><a href="privacy-policy.html#grievance">Grievance Officer</a></li>
+        </ul>
+      </div>
+
+      <!-- Column 4: Direct Support & Custom Software -->
+      <div class="es-ft-col">
+        <h4>Support &amp; Custom Apps</h4>
+        <div class="es-ft-contact-card">
+          <div class="es-ft-contact-row">WhatsApp: <strong id="dyn-footer-phone">+91 9724747690</strong></div>
+          <div class="es-ft-contact-row">Email: <span id="dyn-footer-email">sandiprajput2312@gmail.com</span></div>
+          <div class="es-ft-contact-row" style="font-size:0.78rem;color:#94a3b8;margin-bottom:4px;">Need custom rack labels, combo SKU rules, or multi-PC GST billing?</div>
+          <a class="es-ft-wa-btn" href="https://wa.me/919724747690?text=Hello%20Sandip!%20Mujhe%20Ecom%20Sandip%20tools%20ya%20Custom%20Software%20ke%20baare%20me%20baat%20karni%20hai." target="_blank" rel="noopener noreferrer">💬 Contact on WhatsApp →</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="es-footer-bottom">
+      <div class="es-ft-copy">
+        <strong>Powered by Ecom Sandip</strong> — Developed &amp; Managed by <strong>Sandip Rajput</strong> (Ahmedabad, Gujarat, India) &nbsp;•&nbsp; <a href="https://wa.me/919724747690?text=Hello%20Sandip!%20Website%20ke%20baare%20me%20contact%20karna%20hai." target="_blank" rel="noopener noreferrer">+91 9724747690</a>
+      </div>
+      <div class="es-ft-disclaimer">
+        Independent Seller Utility: Flipkart, Amazon, and Meesho names &amp; logos are trademarks of their respective owners and are used solely to indicate label-format compatibility.
+      </div>
+    </div>
   </div>
-  <div style="display:flex;justify-content:center;flex-wrap:wrap;gap:14px;margin-bottom:12px;font-size:0.8rem;">
-    <a href="privacy-policy.html" style="color:#86efac;font-weight:700;">Privacy Policy (DPDP)</a>
-    <a href="terms.html" style="color:#94a3b8;font-weight:700;">Terms &amp; Conditions</a>
-    <a href="refund-policy.html" style="color:#94a3b8;font-weight:700;">Refund &amp; Delivery Policy</a>
-    <a href="privacy-policy.html#grievance" style="color:#fde047;font-weight:700;">Grievance Officer</a>
-  </div>
-  <p><strong id="dyn-footer-brand">Ecom Sandip</strong> — Free Flipkart Label Crop, Meesho QR Sticker &amp; Amazon Label Crop + Windows Seller Software</p>
-  <p style="margin-top:5px;">WhatsApp Support &amp; Custom Software: <strong id="dyn-footer-phone">+91 9724747690</strong> &nbsp;|&nbsp; Email: <span id="dyn-footer-email">sandiprajput2312@gmail.com</span></p>
-  <p style="margin-top:10px;padding-top:10px;border-top:1px solid #1e293b;font-size:0.8rem;color:#cbd5e1;">
-    ⚡ <strong>Powered by Ecom Sandip</strong> — Developed &amp; Managed by <strong>Sandip Rajput</strong> (Ahmedabad, Gujarat, India) &nbsp;|&nbsp; Contact: <a href="https://wa.me/919724747690?text=Hello%20Sandip!%20Website%20ke%20baare%20me%20contact%20karna%20hai." target="_blank" rel="noopener noreferrer" style="color:#38bdf8;font-weight:700;">+91 9724747690</a>
-  </p>
-  <p style="margin-top:6px;font-size:0.72rem;color:#64748b;">
-    Independent Seller Utility: Flipkart, Amazon, and Meesho names &amp; logos are trademarks of their respective owners and are used solely to indicate label-format compatibility.
-  </p>
 </footer>
 
 <!-- Floating Big WhatsApp Button -->
@@ -1861,6 +1904,7 @@
     }
     _currentViewName = valid;
     refreshQuotaUI();
+    if (typeof updateSmartSideAdsVisibility === "function") setTimeout(updateSmartSideAdsVisibility, 60);
   }
 
   function syncViewFromUrlHash() {
@@ -3445,6 +3489,10 @@
       img: "https://placehold.co/220x130/fff7ed/ea580c?text=MAAMAJISA+Spices"
     },
     adsEnabled: true,
+    sideAdsAfter3D: true,
+    sideAdsHideFooter: true,
+    sideAdsMinWidth: 1560,
+    footerTagline: "100% browser-local PDF label croppers, SKU sorting, Meesho QR stickers & custom warehouse automation software for Indian sellers.",
     adsIntervalSec: 4,
     adsPerSlide: 3,
     products: [
@@ -3548,7 +3596,8 @@
 
     const setTxt = (id, val) => { const el = document.getElementById(id); if (el && val) el.textContent = val; };
     setTxt("dyn-brand-logo", String(SITE_CFG.brandName || "ECOM SANDIP").replace(/^⚡\s*/, ""));
-    setTxt("dyn-footer-brand", SITE_CFG.brandName.replace(/^⚡\s*/, ""));
+    setTxt("dyn-footer-brand", String(SITE_CFG.brandName || "Ecom Sandip").replace(/^⚡\s*/, ""));
+    if (SITE_CFG.footerTagline) setTxt("dyn-footer-tagline", SITE_CFG.footerTagline);
     // Keep v23 luxury editorial hero typography intact while syncing brand, WA, ads, pricing & quotas!
 
     const wa10 = String(SITE_CFG.whatsapp || "9724747690").replace(/\D/g, "").slice(-10) || "9724747690";
@@ -3589,13 +3638,83 @@
     const activeProds = getActiveNonExpiredProducts();
     if (!SITE_CFG.adsEnabled || activeProds.length === 0) {
       document.body.classList.add("ads-disabled");
+      document.body.classList.remove("side-ads-visible");
       stopAdsRotation();
     } else {
       document.body.classList.remove("ads-disabled");
       renderCurrentAdSlide();
       startAdsRotation();
+      updateSmartSideAdsVisibility();
     }
   }
+
+  // Smart Side Ads Visibility Engine:
+  // 1) Never covers Hero or 3D Virtual Office (starts only AFTER scrolling past #vo3d-band!)
+  // 2) Only renders when viewport has genuine empty side gutter space (>= sideAdsMinWidth, default 1560px)
+  // 3) Automatically fades out before reaching the wide 4-column Footer so nothing overlaps!
+  let _sideAdsRafPending = false;
+  function dismissSideAdsForSession() {
+    document.body.classList.add("side-ads-dismissed");
+    document.body.classList.remove("side-ads-visible");
+    try { sessionStorage.setItem("es_side_ads_closed", "1"); } catch (e) {}
+  }
+
+  function updateSmartSideAdsVisibility() {
+    if (document.body.classList.contains("ads-disabled") || document.body.classList.contains("side-ads-dismissed") || document.body.classList.contains("vo3d-fullscreen-active")) {
+      document.body.classList.remove("side-ads-visible");
+      return;
+    }
+    const minW = Math.max(1360, Math.min(1920, Number(SITE_CFG.sideAdsMinWidth) || 1560));
+    if (window.innerWidth < minW) {
+      document.body.classList.remove("side-ads-visible");
+      return;
+    }
+
+    const after3D = (SITE_CFG.sideAdsAfter3D !== false);
+    const hideFooter = (SITE_CFG.sideAdsHideFooter !== false);
+
+    // Check Footer proximity (never overlap footer!)
+    if (hideFooter) {
+      const ftr = document.getElementById("es-site-footer") || document.querySelector("footer");
+      if (ftr) {
+        const fr = ftr.getBoundingClientRect();
+        if (fr.top < window.innerHeight - 36) {
+          document.body.classList.remove("side-ads-visible");
+          return;
+        }
+      }
+    }
+
+    // On Home view: wait until user scrolls past the 3D Virtual Office!
+    if (_currentViewName === "home" && after3D) {
+      const anchor = document.getElementById("vo3d-band") || document.getElementById("es-hero");
+      if (anchor && anchor.style.display !== "none") {
+        const rect = anchor.getBoundingClientRect();
+        // Show smoothly only after bottom of 3D Office has moved into top 38% of screen
+        if (rect.bottom > window.innerHeight * 0.38) {
+          document.body.classList.remove("side-ads-visible");
+          return;
+        }
+      }
+    }
+    document.body.classList.add("side-ads-visible");
+  }
+
+  function _scheduleSideAdsCheck() {
+    if (_sideAdsRafPending) return;
+    _sideAdsRafPending = true;
+    requestAnimationFrame(() => {
+      _sideAdsRafPending = false;
+      updateSmartSideAdsVisibility();
+    });
+  }
+  try {
+    if (sessionStorage.getItem("es_side_ads_closed") === "1") {
+      document.body.classList.add("side-ads-dismissed");
+    }
+  } catch (e) {}
+  window.addEventListener("scroll", _scheduleSideAdsCheck, { passive: true });
+  window.addEventListener("resize", _scheduleSideAdsCheck, { passive: true });
 
   function buildProductEnquiryLink(p) {
     const wa10 = String((p.wa && p.wa.replace(/\D/g, "").length === 10) ? p.wa : (SITE_CFG.whatsapp || "9724747690")).replace(/\D/g, "").slice(-10);
@@ -3934,6 +4053,7 @@
     _origApplySiteCfg();
     applySectionsAndQuotas();
     applyElementOverrides();
+    if (typeof updateSmartSideAdsVisibility === "function") updateSmartSideAdsVisibility();
   };
 
   // ============================================================================
@@ -4068,6 +4188,6 @@
     setTimeout(() => toggleVirtualOfficeFullscreen(true), 400);
   }
 </script>
-<script defer src="./premium-ui.js?v=25"></script>
+<script defer src="./premium-ui.js?v=26"></script>
 </body>
 </html>
